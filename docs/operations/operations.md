@@ -18,11 +18,11 @@ permalink: /docs/operations
 <dd>锁定的软件版本、Unity工程SHA、ROS2适配器SHA、工程结构、测试场景与记录目录</dd>
 
 <dt><a href="{% link docs/operations/procedures.md %}">可复现操作</a></dt>
-<dd>启动适配器（回环）、WASD键盘控制，以及测试场景运动验收、GNSS 核验、推进短脉冲与 IMU / LiDAR / TF 核验的已完成操作记录</dd>
+<dd>启动适配器（回环）、WASD键盘控制，以及测试场景运动验收、GNSS 核验、推进短脉冲、IMU / LiDAR / TF 核验与开源许可证审计的已完成操作记录</dd>
 
 <dt><a href="{% link docs/operations/verification.md %}">已有验证结果</a></dt>
-<dd>历史验证记录、推进力单位换算、测试场景运动验收、GNSS 三项结论、推进与转向离散短脉冲、IMU / LiDAR 与 TF 树核验、记录器局部验证、已知现象与验证边界</dd>
+<dd>历史验证记录、推进力单位换算、测试场景运动验收、GNSS 三项结论、推进与转向离散短脉冲、IMU / LiDAR 与 TF 树核验、开源许可证审计、记录器局部验证、已知现象与验证边界</dd>
 </dl>
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-11-27 · 状态: 2026-11-27 已纳入站点，记录阶段 1 IMU / LiDAR 与 TF 树核验及方案 A 临时根 TF 验证
+**页面元数据**: 文档整理日期 2026-11-29 · 状态: 2026-11-29 已纳入站点，记录阶段 1 开源许可证只读盘点与三类分类（存在明确缺口，不是验收通过）
