@@ -2,7 +2,7 @@
 title: 环境与工程锁定
 parent: 运行与验收
 nav_order: 1
-last_modified_date: 2026-11-27
+last_modified_date: 2026-11-29
 ---
 
 # 环境与工程锁定
@@ -28,9 +28,9 @@ last_modified_date: 2026-11-27
 | `uuv_sensor_msgs` | `afd677faeaf0f4909e069ad17c9ee34e9a670bae` | 原说明记为 ros2 分支；同样不是工作区 HEAD |
 
 {: .warning }
-许可证未逐仓库、逐资产核查，**不得把全部子模块和资源统一标成同一许可证**。首次复现按工程锁定版本，不升级 Unity 或相关包。
+2026-11-29 已完成开源许可证只读盘点与三类分类，**仍不得把全部子模块和资源统一标成同一许可证，也不得写成许可证已通过或可无条件再分发**。官方模块根 LICENSE 多为同一份 Apache-2.0（须保留声明），`uuv_sensor_msgs` 为 BSD，`marus2-proto` 与部分资产仍有缺口；Unity / HDRP 受引擎许可约束。详见 [已有验证结果 §开源许可证审计]({% link docs/operations/verification.md %}#开源许可证审计)。首次复现按工程锁定版本，不升级 Unity 或相关包。
 
-2026-11-25 GNSS 工作包第 0 段对本机做了只读核对，下列提交与已发布锁定一致。2026-11-26 23:55:29 PST，IMU / LiDAR / TF 工作包第 0 段再次只读核对了同一组完整提交，结果为 `ERRCOUNT=0`、`WARNCOUNT=0`，17 项核心文件全部 `HASH_OK`，13 个指定路径全部 `GIT_CLEAN`，当时 `PORT_30052 NO_LISTEN`。这不是新的锁定，也不是重新扫描整个工作区 HEAD：
+2026-11-25 GNSS 工作包第 0 段对本机做了只读核对，下列提交与已发布锁定一致。2026-11-26 23:55:29 PST，IMU / LiDAR / TF 工作包第 0 段再次只读核对了同一组完整提交，结果为 `ERRCOUNT=0`、`WARNCOUNT=0`，17 项核心文件全部 `HASH_OK`，13 个指定路径全部 `GIT_CLEAN`，当时 `PORT_30052 NO_LISTEN`。2026-11-29 00:18:47 PST，开源许可证工作包第 0 段再次只读核对了同一组完整提交，以及示例工程钉住的其余子模块与 `uuv_sensor_msgs`，结果为 `ERRCOUNT=0`、`WARNCOUNT=1`，Editor 未打开。这不是新的锁定，也不是重新扫描整个工作区 HEAD，更不是许可证已验收：
 
 | 仓库 | 提交 |
 | --- | --- |
@@ -74,6 +74,7 @@ marus2-example/
 | `$PROJECT_PATH` | Unity工程根目录 |
 | `$ROS2_WS` | ROS 2工作空间目录 |
 | `$BACKUP_PATH` | 本地备份目录 |
+| `$MARUS_EXAMPLE` | 示例工程根目录。本机默认对应 `$HOME/usv-projects/marus2-example`，与上文 `$PROJECT_PATH` 在本工程中指同一处 |
 
 步骤记录器 `UsvStepLog` 的 CSV 写在 `Application.persistentDataPath/usv-records`。2026-11-25 在本机示例工程中，该目录对应 `$HOME/.config/unity3d/LABUST/marus2-example/usv-records`。这是实测路径，不是新功能。该次 GNSS 核验没有打开 Recording，也没有把经纬高写入步骤记录 CSV。同日晚间的推进与转向三次会话在同一目录写下了三份新的步骤记录 CSV。2026-11-26 至 2026-11-27 的 IMU / LiDAR / TF 核验与方案 A 同样没有打开 Recording，也没有写新的步骤记录 CSV。
 
@@ -83,4 +84,4 @@ marus2-example/
 实际部署时请将占位符替换为您的实际路径。不要把个人主目录的绝对路径写进页面正文。
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-11-27 · 锁定版本表仍为 2026-11-24 交接记录，本次未重新扫描工作区 HEAD · 测试场景与 CSV 目录为 2026-11-25 本机实测补记 · 子模块提交已经 GNSS 第 0 段与 2026-11-26 IMU 第 0 段只读复核 · 推进会话以及其后 IMU / LiDAR / TF 会话仍使用同一测试场景；后者未写新的步骤记录 CSV · 状态: 2026-11-27 已纳入站点，记录阶段 1 IMU / LiDAR 与 TF 树核验及方案 A 临时根 TF 验证
+**页面元数据**: 文档整理日期 2026-11-29 · 锁定版本表仍为 2026-11-24 交接记录 · 测试场景与 CSV 目录为 2026-11-25 本机实测补记 · 子模块提交已经 GNSS、IMU 与 2026-11-29 许可证第 0 段只读复核 · 2026-11-29 更新许可证警告，并增补 `$MARUS_EXAMPLE` 占位符 · 状态: 2026-11-29 已纳入站点，记录阶段 1 开源许可证只读盘点与三类分类（存在明确缺口，不是验收通过）
