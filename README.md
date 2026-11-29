@@ -67,9 +67,9 @@ bundle exec jekyll serve --port 4001
 
 ## 📄 许可证
 
-- **文档内容**: 项目文档
 - **Just the Docs 主题**: MIT License（详见 [`LICENSE-just-the-docs.txt`](LICENSE-just-the-docs.txt)）
 - **第三方组件**: 详见 [`NOTICE`](NOTICE)
+- **文档内容**: 本仓库目前没有项目根 LICENSE。既有首页「源码遵循MIT许可证」与原先本页「文档内容: 项目文档」的表述不一致，已在 `docs/operations/verification.md` 的开源许可证审计专节记录。本轮不把文档内容改写成已确定的最终许可，也不新增根 `LICENSE` 文件。
 
 ## 🔗 相关链接
 
