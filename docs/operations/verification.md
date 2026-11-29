@@ -2,7 +2,7 @@
 title: 已有验证结果
 parent: 运行与验收
 nav_order: 2
-last_modified_date: 2026-11-27
+last_modified_date: 2026-11-29
 ---
 
 # 已有验证结果
@@ -28,6 +28,7 @@ last_modified_date: 2026-11-27
 | IMU / LiDAR 与 TF 树 | 2026-11-26 至 2026-11-27 在同一测试场景中，静止、无推力、不开 Recording、不保存场景的条件下，核对了 `/marus_boat/imu`、`/marus_boat/lidar` 与 `/tf` 的类型、发布者、消息头时间戳间隔、首帧结构与 12.01 s 静止样本；源码 / Prefab 只读解释了默认仅 3 条 `/tf` 边、缺少 `map -> marus_boat/base_link` 的原因。方案 A 临时在测试场景根实例挂 `TfStreamerGrpc`，6.02 s 内测到第 4 条边，且 `tf2_ros` 全链路 `LOOKUP_OK`；退出 Play 不保存，官方 Prefab 与测试场景 SHA256 与第 0 段一致。详见 [§IMU / LiDAR 与 TF 树核验](#imu-lidar-tf-树核验) | 仅测试场景、静止与临时挂载。不得写成 IMU / LiDAR 已标定或精度已通过，也不得把设定频率写成已测频率。方案 A 未持久写入官方 Prefab 或已保存测试场景。相机 / 声呐流、运动态联动与正式 `ros2 topic hz` 均未做。原始终端全文不作为本站公开附件 | 已记录（本机实测；精度未评价；方案 A 仅为临时验证） |
 | GPS 精度 / 频率 / 坐标 | 2026-11-25 测试场景已记录三项结论：发布频率与设定不一致（消息头间隔约 0.0400 s，对应约 25.000 Hz，设定为 100 Hz）；坐标系约定已部分核对；数值正确性按当时条件无法核验 | 不得把话题有消息、协方差、`isRTK` / 状态枚举，或与同一套 `Unity2Geo` 换算链的互相比对升级为定位已验收。墙钟接收频率未测到。详见 [§GNSS / GPS 精度、发布频率与坐标系约定](#gnss-gps-约定核验) | 已记录（本机实测；精度无法核验） |
 | 步骤记录器局部行为 | 1153 纯逻辑 196 项检查；原工程经脚本 1220 升级后编译 0 错误、61 警告且未进入 Play；隔离工程手动阶段与四次自动计划已审阅通过 | 合成记录。不是真实 `AddForce`、推进器、水动力、ROS、训练或实艇验收。活动会话直接退出 Editor 的 `OnApplicationQuit` 分支未单测。该范围说明不否定其后测试场景中的真实施力记录 | 局部已验证 |
+| 开源许可证审计 | 2026-11-29 只读盘点（`ERRCOUNT=0`，`WARNCOUNT=1`，Editor 未打开）核对了锁定提交、根 LICENSE 哈希与包内声明，并完成三类分类。官方模块根 LICENSE 多为同一份 Apache-2.0（须保留许可证与版权声明），`uuv_sensor_msgs` 为 BSD 3-Clause；`marus2-proto`、部分资产与嵌入文件仍有缺口；Unity / HDRP 受引擎许可约束。详见 [§开源许可证审计](#开源许可证审计) | 只读盘点与分类，**不是**许可证已通过，也**不是**可无条件再分发。不得把全部仓库与资产写成同一许可证已验收。工作区差异只作边界记录。粉色地形、Vulkan 水体警告与 `RNG_CS.compute` 缺 kernel 不归因于许可证 | 已记录（只读分类；存在明确缺口，未验收通过） |
 
 ---
 
@@ -534,9 +535,119 @@ yaw = atan2(fwd_x, fwd_z)
 - 相机与声呐话题、图像或声呐流
 - 把根 TF 持久写入官方 Prefab 或已保存测试场景
 - 正式 `ros2 topic hz`（本轮墙钟数字来自 Python 采样）
-- 许可证审计
+- 许可证审计（这是本 IMU / LiDAR / TF 工作包当时未做的项。该项已由 2026-11-29 的只读审计工作包另行记录，见 [§开源许可证审计](#开源许可证审计)；不是本节当时完成的，也不等于许可证已通过）
 
 阶段 1 总体仍保持进行中。下一步工作包待定，本节不授权新的试验。
+
+---
+
+## 开源许可证审计 {#开源许可证审计}
+
+整理日期：2026-11-29，时区 America/Los_Angeles（PST，UTC-8）。性质：只读盘点与分类草案。本轮不进入 Unity Play，不启动或停止 ROS / 适配器，不修改工程或资产，也不安装或替换依赖。
+
+结论只写到这一句：**已完成只读盘点与三类分类，存在明确缺口。** 不得写成许可证已通过，也不得写成可以无条件再分发。阶段 1 总体仍为进行中。粉色地形、Vulkan 水体缓冲警告、`RNG_CS.compute` 缺少 `#pragma kernel` 仍按 [已知问题清单]({% link docs/issues/known-issues.md %}) 保持未关闭、未归因，**不把它们归因于许可证**。
+
+### 测了什么、没测什么
+
+本轮只做了两件事：
+
+1. 第 0 段本机只读盘点：核对锁定提交、子模块 gitlink / HEAD、`LICENSE` 与清单文件哈希，并列出本机 PackageCache / 工作区差异。Editor 未打开。
+2. 第 1 段只读分类：按「可再分发（附条件）」「仅内部研究或受引擎许可约束」「未知待补」归类，不以缺失的 LICENSE 猜测为 Apache-2.0。
+
+本轮没有做：法律意见或对外再分发批准；摘录用户机器上 PackageCache / 编辑器目录里的 `LICENSE.md` 原文并写成「本机副本许可已核实」；为 `usv-docs` 新增项目根 LICENSE，或把首页法律表述改成已确定的最终许可；盘点全部传递依赖或整个 ROS 2 Jazzy 发行版；修理或重新归因渲染已知问题。
+
+### 第 0 段：本机只读盘点
+
+时间：2026-11-29 00:18:47 PST。结果：`ERRCOUNT=0`，`WARNCOUNT=1`。Unity Editor 未打开。这不是新的提交锁定，也不是对整个工作区 HEAD 的全面「干净」声明。
+
+六个已发布锁定提交，以及示例工程钉住的 10 个子模块 gitlink / HEAD，均与已发布锁定表一致：
+
+| 仓库 | 完整提交 SHA |
+| --- | --- |
+| example | `0f9ec3f8a4a30126bcbed8ddbf90800fafa33f06` |
+| core | `747bcee11adfa0f4bbd60db698b24794ab5581c8` |
+| sensors | `c88714d750d0b0d99dcfde77694ec5f37d407ec5` |
+| sensors-grpc | `485146512c8011a1586570d635e8f240ee43f667` |
+| proto | `807af27a08b242748232c6ef87f0d68a675d2040` |
+| adapter | `7af7a0b492bb8c55948a2c839a9f077b7cfe4173` |
+| communications | `2b696845c275df58138d2e50ae8d6b475589ca82` |
+| communications-grpc | `a620504e6a1f5f14d7d4be25e5ab53a09cfd8c5b` |
+| data-generation | `0071130f40180e99fbd9931e0f3901f48ee211ab` |
+| metocean | `922d6eb944f23f062db1304d431dc3e5693d47ec` |
+| visualization | `60f94f440932979f746b54c3edc59de53e59ff25` |
+| visualization-grpc | `ace1dd8a77e5617c69868eeb9832576d4f0ca1aa` |
+| `uuv_sensor_msgs` | `afd677faeaf0f4909e069ad17c9ee34e9a670bae` |
+| 适配器所钉 python proto | `ba41c776f845365f9f09edbb291eb658206bfba3` |
+
+根 `LICENSE` 与清单核对：
+
+- example、core、sensors、sensors-grpc、adapter，以及 communications、communications-grpc、data-generation、metocean、visualization、visualization-grpc 的根 `LICENSE` 均为同一份 Apache License 2.0，SHA256 `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4`。这些仓库均无根级 `NOTICE`。适配器 `package.xml` 与 `setup.py` 声明 `Apache-2.0`。
+- `uuv_sensor_msgs` 根 `LICENSE` 为 BSD 3-Clause，SHA256 `39062aaa27a62a98d519e078b17190c70f365492b6fb5622cc1ca57d4f83eedb`；`package.xml` 为 `license=BSD`。
+- `marus2-proto`（`807af27a08b242748232c6ef87f0d68a675d2040`）与适配器 python proto（`ba41c776f845365f9f09edbb291eb658206bfba3`）均无 `LICENSE` / `NOTICE` / SPDX。
+- `$MARUS_EXAMPLE/Packages/manifest.json`、`packages-lock.json`、`ProjectSettings/ProjectVersion.txt`（`6000.5.11f1`）与 `.gitmodules` 均为 `HASH_OK`。`manifest.json` 声明 HDRP `17.5.0`。
+- `$MARUS_EXAMPLE/Assets/marus2-modules/marus2-core/Plugins/MathNet/MathNet.Numerics.dll` 已 LFS 展开（1,689,600 B，sha256 `7ba1539fe94a12c0c0466415e16d0557684cee579afce1301f7c6760feef7696`），该目录无随附 LICENSE。
+- 本机 `$MARUS_EXAMPLE/Library/PackageCache` 中，newtonsoft-json、HDRP、protobuf、grpc.net.client 有 `LICENSE.md`；`com.cysharp.yetanotherhttphandler` 为 0 个许可文件。本文**没有**摘录这些本机 `LICENSE.md` 原文。
+- Unity Editor `6000.5.11f1` 目录浅扫（`maxdepth 3`）未找到文件名含 LICENSE / EULA 的项。这只说明未找到文本副本，**不得**写成「无许可」。
+
+工作区差异只作边界记录，不自动修理，也**不写成许可证结论**：5 个航标 JPG、`island_terrain.asset` 相对 HEAD 有差异；`marus2-core` 存在记录器补丁造成的工作区改动；另有已发布文档记载的未跟踪测试场景 `Assets/Scenes/ExampleScene_Stage1MotionAcceptance.unity`。
+
+### 第 1 段：三类分类
+
+分类口径：只有树内（或本机已核实的官方声明）存在明确许可文本时，才进入「可再分发（附条件）」，并且必须写明保留义务。缺失 LICENSE 的项一律不猜成 Apache-2.0。上游公开条款若尚未用本机文件原文复核，须明确标注。
+
+#### 可再分发（附条件）
+
+这不是无条件再分发。
+
+| 范围 | 依据与条件 |
+| --- | --- |
+| 上列 11 个官方模块（example、core、sensors、sensors-grpc、adapter 及 6 个子模块） | 根 LICENSE 为同一份 Apache-2.0，哈希已核。再分发须向接收方提供许可证副本，保留版权与归属声明，修改过的文件须注明变更。无根级 `NOTICE`，因此目前不因仓库根 NOTICE 触发 Apache §4(d)；已有源码头（典型为 Copyright 2022 LABUST）仍须保留。该根许可**不自动覆盖**同树中无单独声明的资产，或另有内嵌条款的文件 |
+| `uuv_sensor_msgs` | BSD 3-Clause，哈希与 `package.xml` 已核。须保留版权声明、条件清单与免责声明，不得用版权人或贡献者名称背书。这与上述 Apache-2.0 **不是**同一许可证 |
+| `CLZF2.cs`（`$MARUS_EXAMPLE/Assets/marus2-modules/marus2-sensors/Runtime/Lidar/PcdUtils/CLZF2.cs`，哈希 `d929b1e8838b1725ceb2c223083698249c0b4124a0b3d9dfcbc2c6c73f115bc1`） | 文件顶部有 LABUST 2022 Apache 头，随后另有完整 BSD 风格条款。若再分发该文件，**两类条件都要满足**，不得只引用仓库根 Apache-2.0 |
+| `com.unity.nuget.newtonsoft-json` `3.2.2`、`org.nuget.google.protobuf` `3.25.1`、`org.nuget.grpc.net.client` `2.60.0` | 本机 PackageCache 有 `LICENSE.md`，但本轮未摘录原文。分类依据是上游公开条款（分别为 MIT、BSD 风格、Apache-2.0），**待用本机文件复核**，不得写成「本机副本许可已核实」 |
+
+#### 仅内部研究或受引擎许可约束
+
+| 范围 | 依据与条件 |
+| --- | --- |
+| Unity Editor `6000.5.11f1` | 专有引擎许可，不是开源许可证。本机浅扫未找到 LICENSE / EULA 文本副本，只说明未找到副本，不写成「无许可」 |
+| HDRP `17.5.0`（含其 Water System 等包内能力）及同系列 Unity 包 | 官方包文档指向 Unity Companion License：须持有有效 Unity 引擎许可，才可随用该引擎创作的内容分发；禁止用于竞争分析或开发竞争产品。本机 PackageCache 有 `LICENSE.md`，未摘录原文。不是 Apache-2.0 |
+
+#### 未知待补
+
+补齐随附材料或完成本机原文复核之前，不能写成可再分发，也不得猜成 Apache-2.0。
+
+| 范围 | 缺口 |
+| --- | --- |
+| `marus2-proto` 与适配器 python proto | 无 LICENSE / NOTICE / SPDX。不能因为同组织其他仓库是 Apache-2.0 就推断这两个提交 |
+| `$MARUS_EXAMPLE/Assets/Models/`（Yamaha 快艇、航标、地形、艇体模型与贴图）与 `$MARUS_EXAMPLE/Assets/Materials/`（水体、岩石材质） | 无单独 LICENSE。航标 JPG 与 `island_terrain.asset` 相对 HEAD 的差异只记录，不作为许可证结论 |
+| `T200-V16.asset` 等曲线数据 | `T200.cs` 有 LABUST Apache 头，但曲线资产无厂商来源或第三方许可说明。**不要把资产数据写成已随该文件头取得 Apache-2.0** |
+| `MathNet.Numerics.dll` | 本机已展开且内容哈希与官方 LFS 指针一致，但缺随附 LICENSE；未核对本机副本与上游版本声明。即使上游常见为 MIT，在未核对这一份二进制的官方许可文本之前仍为未知待补 |
+| `RNG_CS.compute` 等无头计算着色器，以及 core 中若干无头 `.cs` | 文件位于 Apache-2.0 仓库内，这一事实不足以把无头文件径自写成已声明 Apache-2.0。可记为：仓库根许可存在，但该文件自身无头，待补声明。不把缺 `#pragma kernel` 归因于许可证 |
+| `com.cysharp.yetanotherhttphandler` `1.11.5` | 上游公开为 MIT，且常带 `THIRD-PARTY-NOTICES`；但本机 PackageCache 为 0 个许可文件。不能仅凭上游网页写成「本机副本许可已核实」 |
+| 本站 `usv-docs` | 有 Just the Docs 的 MIT 副本（`LICENSE-just-the-docs.txt`）与 `NOTICE`，**没有**项目根 LICENSE。既有 `index.md` 写「源码遵循MIT许可证」，`README.md` 对文档内容只写「项目文档」，二者不一致。主题 MIT 不能自动当成文档正文的项目 LICENSE。本轮不把文档内容改写成已确定的最终许可 |
+
+传递依赖（适配器 `requirements.txt`、lock 中未点名的其余 NuGet / System.* 包）以及整个 ROS 2 Jazzy 发行版，本轮未逐项闭合，仍视为待补。
+
+### 文档仓库声明的建议改法（本轮不落实为最终许可）
+
+建议在用户另行批准后再做，而不是由本稿擅自确定最终许可：
+
+1. 为 `usv-docs` 增加项目根 `LICENSE`，或用单独、明确的一段把「文档内容许可」与 Just the Docs 主题的 MIT 分开书写。
+2. 统一 `index.md` 与 `README.md` 的表述，避免一边写成「源码遵循 MIT」，一边只写「项目文档」。
+3. 在上述文件补齐并经审阅之前，任何页面都不要把文档内容写成「已确定的最终许可」。
+
+本稿对首页 / README 只做了最小澄清：去掉把文档源码说成已确定 MIT 的概括，改为记录主题 MIT、缺少项目根 LICENSE，以及上述不一致，并指向本节。没有新增根 `LICENSE` 文件，也没有选定最终许可。
+
+### 本项尚未覆盖
+
+- 用本机 PackageCache / 编辑器目录中的许可文件原文，完成对待复核项的摘录核对
+- 为无 LICENSE 的 proto、模型 / 材质、T200 数据来源、MathNet 与无头源文件补齐官方声明
+- 确定并另批 `usv-docs` 的项目根 LICENSE 与统一法律表述
+- 盘点全部传递依赖与 ROS 2 Jazzy 各包许可证
+- 任何形式的「许可证已通过」或对外再分发批准
+
+阶段 1 总体仍保持进行中。本节不授权新的工程试验。
 
 ---
 
@@ -552,7 +663,7 @@ yaw = atan2(fwd_x, fwd_z)
 
 2026-11-25 测试场景在运动验收、其后 GNSS 核验，以及同日晚间推进与转向三次 Play 中均再次出现粉色地形与上述 Vulkan 警告，不作为新错误，也未自动消失。上述会话的 Console 错误计数均为 0；推进与转向三次 Play 各有 4 条既知 Vulkan 警告。这些现象不作为 GNSS 包或推进核验的失败条件。详见 [已知问题清单]({% link docs/issues/known-issues.md %})。
 
-2026-11-26 至 2026-11-27 的 IMU / LiDAR 与 TF 核验是另一次静止、无推力采样，不是对上述粉色地形或 Console 条目的复测。本轮没有把渲染或 Console 现象写成新的结论。IMU 消息头时间戳间隔再次测到严格 25.000 Hz，与 GNSS 设定 100 Hz、实测约 25.000 Hz 的现象同构；原因仍未拆开。默认 `/tf` 只有 3 条传感器边、没有 `map -> marus_boat/base_link`，已由源码 / Prefab 只读核对与方案 A 临时验证分开记录，见 [IMU / LiDAR 与 TF 树核验](#imu-lidar-tf-树核验)。
+2026-11-26 至 2026-11-27 的 IMU / LiDAR 与 TF 核验是另一次静止、无推力采样，不是对上述粉色地形或 Console 条目的复测。本轮没有把渲染或 Console 现象写成新的结论。 2026-11-29 的开源许可证只读审计同样不是对这些渲染或 Console 条目的复测，也不把它们归因于许可证；分类时只记录了 `RNG_CS.compute` 等文件是否有许可声明，见 [开源许可证审计](#开源许可证审计)。IMU 消息头时间戳间隔再次测到严格 25.000 Hz，与 GNSS 设定 100 Hz、实测约 25.000 Hz 的现象同构；原因仍未拆开。默认 `/tf` 只有 3 条传感器边、没有 `map -> marus_boat/base_link`，已由源码 / Prefab 只读核对与方案 A 临时验证分开记录，见 [IMU / LiDAR 与 TF 树核验](#imu-lidar-tf-树核验)。
 
 {: .warning }
 现象影响待查，**未归因于显卡驱动**。
@@ -581,6 +692,7 @@ yaw = atan2(fwd_x, fwd_z)
 > - **GNSS / GPS 精度、发布频率与坐标系约定**: 2026-11-25 同日稍后本机实测。整理时按回传终端与截图原数抄录，未改数，也未把纬度差换算成米作为结论
 > - **推进与转向闭环核验（离散短脉冲）**: 2026-11-25 同日晚间本机实测。整理时对照已上传三份 CSV 复核了字节数、SHA256、行数、指令组与离散点数值，不设通过阈值
 > - **IMU / LiDAR 与 TF 树核验**: 2026-11-26 至 2026-11-27 本机实测，含第 0 段只读锁定核验、第 1 段短时结构抽查、第 2 段 12.01 s 静止采样，以及方案 A 临时根 TF 验证。整理时按回传终端原数抄录，未改数，不设通过阈值。原始终端全文不作为本站公开附件
+> - **开源许可证审计**: 2026-11-29 只读盘点与三类分类。结论是已完成盘点并存在明确缺口，不是验收通过
 > - **已知现象**: 迁移自原 `results.md` §已知现象；同日补记再次出现，未改归因。2026-11-27 仅交叉引用 IMU 25.000 Hz 与默认 TF 边集，不把本轮写成对粉色地形或 Console 的复测
 > - **验证边界说明**: 迁移自原 `results.md` §验证边界说明，并区分历史基线与本次实测
 > - **记录器局部验证**: 2026-11-25 已审阅证据。原始终端、Console 全文与 Editor.log 不作为公开附件。本节正文除范围提示外保持原样
@@ -680,4 +792,4 @@ yaw = atan2(fwd_x, fwd_z)
 | `lifecycle-disable` | `lcd20261125T121130Z-1053849` | Editor.log `4c88329a7e25eb89cdbcda9566a1146ce34a7572e4db7c3889233504914f6361`；证据 JSON `940a5a9631e6884dc30764dff216f32b09a411f0334f123d3c4a8bc87ad3de65`；两份新 CSV 的内容哈希同为 `037e3640138b35e8cfbf1ccc27e8f96d7c6808f145df1748ae3570fb393c232a`（文本相同，不是同一文件） |
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-11-27 · 历史验证记录、公式与历史数值仍为 2026-11-24 交接基线，未改写原记录值 · 阶段 1 测试场景运动验收全文、GNSS 三项结论与推进转向离散短脉冲保持已发布正文 · 记录器局部验证正文除范围提示外保持已审阅原文，原始日志未作为公开附件 · 2026-11-26 至 2026-11-27 增补 IMU / LiDAR 与 TF 树核验及方案 A 临时根 TF 验证专节 · 状态: 2026-11-27 已纳入站点，记录阶段 1 IMU / LiDAR 与 TF 树核验及方案 A 临时根 TF 验证
+**页面元数据**: 文档整理日期 2026-11-29 · 历史验证记录、公式与历史数值仍为 2026-11-24 交接基线，未改写原记录值 · 阶段 1 测试场景运动验收全文、GNSS 三项结论、推进转向离散短脉冲、IMU / LiDAR 与 TF 树核验及方案 A、记录器局部验证均保持已发布正文与旧锚点 · 2026-11-29 增补开源许可证审计专节 · 状态: 2026-11-29 已纳入站点，记录阶段 1 开源许可证只读盘点与三类分类（存在明确缺口，不是验收通过）
