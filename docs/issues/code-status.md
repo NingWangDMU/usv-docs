@@ -2,7 +2,7 @@
 title: 源码与状态限定
 parent: 问题与记录
 nav_order: 2
-last_modified_date: 2026-11-29
+last_modified_date: 2026-11-30
 ---
 
 # 源码与状态限定
@@ -55,12 +55,14 @@ last_modified_date: 2026-11-29
 
 2026-11-26 至 2026-11-27 的 IMU / LiDAR 与 TF 树核验再次复用同一测试场景：第 0 段只读锁定核验确认测试场景仍只额外关闭 `ASV Primitive Controller`，官方 `marus_boat.prefab` SHA256 为 `e6c360556aa27b0db5aa16b2189f02407840d0b9542a8404e833065828ae56b7`，测试场景 SHA256 为 `bf9b90fe917277b916c7772bf9ad08f1c5cd6e521a1bf7399796851676106c4a`。第 1、2 段无推力、不开 Recording、不保存场景、不对 Prefab 执行 Apply。方案 A 仅在该测试场景的 `marus_boat` 根实例上临时挂载 `TfStreamerGrpc`，退出 Play 时不保存，也不对 Prefab 执行 Apply；收尾时上述两个 SHA256 与第 0 段逐字节一致。因此方案 A 不能读成已保存测试场景或官方 Prefab 已被改写。
 
-运动记录、CSV 与显式归零证据见 [已有验证结果 §阶段 1 测试场景运动验收]({% link docs/operations/verification.md %}#阶段-1-测试场景运动验收)。同日晚间的推进与转向离散短脉冲见 [已有验证结果 §推进与转向闭环核验]({% link docs/operations/verification.md %}#推进与转向闭环核验)。GNSS 三项结论见 [已有验证结果 §GNSS / GPS 精度、发布频率与坐标系约定]({% link docs/operations/verification.md %}#gnss-gps-约定核验)。IMU / LiDAR 与 TF 树核验及方案 A 收尾哈希见 [已有验证结果 §IMU / LiDAR 与 TF 树核验]({% link docs/operations/verification.md %}#imu-lidar-tf-树核验)。
+2026-11-30 的对称持续施力三次 Play 再次复用同一测试场景：发送了持续对称指令与（除会话 B 外）显式三零，但同样未覆盖保存原 `ExampleScene`，未对 Prefab 执行 Apply，退出 Play 时不保存。第 0 段只读核验的测试场景与官方 Prefab SHA256 与上文相同。第 0 段 `WARNCOUNT=2` 记录了 example 工作树脏与 core 中 1153 记录钩子脏，只记录、不自动改，也**不**把这一点写成记录器已修好，更不授权在本包重开钩子整改。
+
+运动记录、CSV 与显式归零证据见 [已有验证结果 §阶段 1 测试场景运动验收]({% link docs/operations/verification.md %}#阶段-1-测试场景运动验收)。同日晚间的推进与转向离散短脉冲见 [已有验证结果 §推进与转向闭环核验]({% link docs/operations/verification.md %}#推进与转向闭环核验)。GNSS 三项结论见 [已有验证结果 §GNSS / GPS 精度、发布频率与坐标系约定]({% link docs/operations/verification.md %}#gnss-gps-约定核验)。IMU / LiDAR 与 TF 树核验及方案 A 收尾哈希见 [已有验证结果 §IMU / LiDAR 与 TF 树核验]({% link docs/operations/verification.md %}#imu-lidar-tf-树核验)。对称持续施力对照见 [已有验证结果 §对称持续施力对照]({% link docs/operations/verification.md %}#对称持续施力对照)。
 
 {: .note-title }
 > 内容来源
 >
-> 迁移自原 `known-issues.md` §源码与工作区状态限定说明。记录器升级与隔离边界为 2026-11-25 增补。测试场景与原场景边界为同日运动验收补记，并补记同日 GNSS 与推进会话均未保存、未 Apply Prefab。2026-11-26 至 2026-11-27 再补记 IMU / LiDAR / TF 会话与方案 A 均未保存、未 Apply，且收尾 SHA256 与第 0 段一致。2026-11-29 再补记许可证只读盘点所见到的工作区边界，不改历史限定
+> 迁移自原 `known-issues.md` §源码与工作区状态限定说明。记录器升级与隔离边界为 2026-11-25 增补。测试场景与原场景边界为同日运动验收补记，并补记同日 GNSS 与推进会话均未保存、未 Apply Prefab。2026-11-26 至 2026-11-27 再补记 IMU / LiDAR / TF 会话与方案 A 均未保存、未 Apply，且收尾 SHA256 与第 0 段一致。2026-11-29 再补记许可证只读盘点所见到的工作区边界，不改历史限定。2026-11-30 再补记对称持续施力三次会话均未保存、未 Apply，且第 0 段脏标记只记录、不自动改
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-11-29 · 历史三文件限定仍为交接记录 · 记录器 1220 升级与隔离边界、测试场景另存与 Prefab 未 Apply 保持已发布正文 · 2026-11-29 更新许可证一行，并补记只读盘点见到的工作区边界 · 状态: 2026-11-29 已纳入站点，记录阶段 1 开源许可证只读盘点与三类分类（存在明确缺口，不是验收通过）
+**页面元数据**: 文档整理日期 2026-11-30 · 历史三文件限定仍为交接记录 · 记录器 1220 升级与隔离边界、测试场景另存与 Prefab 未 Apply 保持已发布正文 · 2026-11-29 许可证工作区边界保持已发布正文 · 2026-11-30 补记对称持续施力会话未保存、未 Apply，以及第 0 段 `WARNCOUNT=2` 只记录脏标记 · 状态: 2026-11-30 已纳入站点，记录阶段 1 对称持续施力对照（窗口规则修订）。不是记录器已修好，也不重开钩子整改
