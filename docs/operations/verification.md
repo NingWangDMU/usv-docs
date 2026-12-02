@@ -2,7 +2,7 @@
 title: 已有验证结果
 parent: 运行与验收
 nav_order: 2
-last_modified_date: 2026-11-30
+last_modified_date: 2026-12-02
 ---
 
 # 已有验证结果
@@ -25,10 +25,11 @@ last_modified_date: 2026-11-30
 | 本地键盘 | `ASVPrimitiveController` 直接改 `Transform`，WASD 有效 | 非物理路径；需焦点与 `activeAgent` | 已验证 |
 | 艇体速度 / 位移 | 2026-11-25 测试场景已记录到与非零脉冲施力窗对应的前向速度与位移；同一次运行中的显式三零把请求推力清为 0 N，并新开零力保持窗。同日稍后另有多档前向、左右单侧、艏侧与对称倒车的离散短脉冲记录。2026-11-30 又记录了约 9.06–9.40 s 的对称持续施力窗口内的前向速度与位移。运动幅度只作对照，不是通过标准 | 仅测试场景；不评价动力学精度；CSV 不能单独证明刚体名为 `marus_boat`；超时停力不等于清零 `LastForceRequest`。不得写成动力学已验证或完整曲线已验收。详见 [§阶段 1 测试场景运动验收](#阶段-1-测试场景运动验收)、[§推进与转向闭环核验](#推进与转向闭环核验) 与 [§对称持续施力对照](#对称持续施力对照) | 已记录（本机实测；精度未评价） |
 | 推进与转向离散短脉冲 | 同日稍后三份 CSV 记录了对称前向 0.12/0.18/0.24/0.36、左右单侧 0.24、艏侧 0.24 与对称倒车 −0.12，每次后均有显式三零。通道绑定为 0=左、1=右、2=艏。请求推力与 T200-V16 离散点对照见专节 | 只是短脉冲离散点核对，不是全曲线或动力学精度验收；未做 `[0.12, −0.12, 0]`；`velX` 与 `posX` 的差异未解释清楚。详见 [§推进与转向闭环核验](#推进与转向闭环核验) | 已记录（本机实测；精度未评价） |
-| 对称持续施力对照（窗口规则修订） | 2026-11-29 17:50:07 PST 第 0 段只读核验 `ERRCOUNT=0`，`WARNCOUNT=2`（只记录，不自动改）。第 1 段三次 Play 锁定三份 CSV。原第 2 段在 `HASH_OK` 后按设计打印 `RESULT FAIL_STAGE2_INPUTS`。窗口规则修订后的生产跑打印 `RESULT STAGE2_WINDOW_REV_REPORT`：左右力与已发布短脉冲对照档在 6 位小数上一致，施力窗约 9.06–9.40 s，并记录了末段前向速度与位移。详见 [§对称持续施力对照](#对称持续施力对照) | 描述性对照，不是动力学 / 完整曲线 / 许可证通过，也不是记录器已修好。窗口规则修订是方案变更。平台标签为方案建议，用户目视未说明。未做 `[0.12, −0.12, 0]` | 已记录（本机实测；精度未评价；不是验收通过） |
+| 对称持续施力对照（窗口规则修订） | 2026-11-29 17:50:07 PST 第 0 段只读核验 `ERRCOUNT=0`，`WARNCOUNT=2`（只记录，不自动改）。第 1 段三次 Play 锁定三份 CSV。原第 2 段在 `HASH_OK` 后按设计打印 `RESULT FAIL_STAGE2_INPUTS`。窗口规则修订后的生产跑打印 `RESULT STAGE2_WINDOW_REV_REPORT`：左右力与已发布短脉冲对照档在 6 位小数上一致，施力窗约 9.06–9.40 s，并记录了末段前向速度与位移。详见 [§对称持续施力对照](#对称持续施力对照) | 描述性对照，不是动力学 / 完整曲线 / 许可证通过，也不是当时已把记录器修好。窗口规则修订是方案变更。其后 2026-12-02 修订版的本机验收见 [§记录器修订版 rev-20261202-1220](#记录器修订版-rev-20261202-1220)，并不改写本节作为 2026-11-30 记录的原第 2 段失败即停结论。平台标签为方案建议，用户目视未说明。未做 `[0.12, −0.12, 0]` | 已记录（本机实测；精度未评价；不是验收通过） |
 | IMU / LiDAR 与 TF 树 | 2026-11-26 至 2026-11-27 在同一测试场景中，静止、无推力、不开 Recording、不保存场景的条件下，核对了 `/marus_boat/imu`、`/marus_boat/lidar` 与 `/tf` 的类型、发布者、消息头时间戳间隔、首帧结构与 12.01 s 静止样本；源码 / Prefab 只读解释了默认仅 3 条 `/tf` 边、缺少 `map -> marus_boat/base_link` 的原因。方案 A 临时在测试场景根实例挂 `TfStreamerGrpc`，6.02 s 内测到第 4 条边，且 `tf2_ros` 全链路 `LOOKUP_OK`；退出 Play 不保存，官方 Prefab 与测试场景 SHA256 与第 0 段一致。详见 [§IMU / LiDAR 与 TF 树核验](#imu-lidar-tf-树核验) | 仅测试场景、静止与临时挂载。不得写成 IMU / LiDAR 已标定或精度已通过，也不得把设定频率写成已测频率。方案 A 未持久写入官方 Prefab 或已保存测试场景。相机 / 声呐流、运动态联动与正式 `ros2 topic hz` 均未做。原始终端全文不作为本站公开附件 | 已记录（本机实测；精度未评价；方案 A 仅为临时验证） |
 | GPS 精度 / 频率 / 坐标 | 2026-11-25 测试场景已记录三项结论：发布频率与设定不一致（消息头间隔约 0.0400 s，对应约 25.000 Hz，设定为 100 Hz）；坐标系约定已部分核对；数值正确性按当时条件无法核验 | 不得把话题有消息、协方差、`isRTK` / 状态枚举，或与同一套 `Unity2Geo` 换算链的互相比对升级为定位已验收。墙钟接收频率未测到。详见 [§GNSS / GPS 精度、发布频率与坐标系约定](#gnss-gps-约定核验) | 已记录（本机实测；精度无法核验） |
-| 步骤记录器局部行为 | 1153 纯逻辑 196 项检查；原工程经脚本 1220 升级后编译 0 错误、61 警告且未进入 Play；隔离工程手动阶段与四次自动计划已审阅通过 | 合成记录。不是真实 `AddForce`、推进器、水动力、ROS、训练或实艇验收。活动会话直接退出 Editor 的 `OnApplicationQuit` 分支未单测。该范围说明不否定其后测试场景中的真实施力记录 | 局部已验证 |
+| 步骤记录器局部行为 | 1153 纯逻辑 196 项检查；原工程经升级脚本 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py`（1043→1153，不是其后的记录器修订版 rev-20261202-1220）升级后，当时 GUI Console 记录为编译 0 错误、61 警告且未进入 Play；隔离工程手动阶段与四次自动计划已审阅通过 | 合成记录。不是真实 `AddForce`、推进器、水动力、ROS、训练或实艇验收。活动会话直接退出 Editor 的 `OnApplicationQuit` 分支未单测。该范围说明不否定其后测试场景中的真实施力记录。这里的 61 个警告是当时 GUI Console 计数，与 2026-12-02 无头编译日志里的 `warning CS*` 行数不是同一证据类型，不能 1:1 对比。其后修订版见下一行 | 局部已验证 |
+| 记录器修订版 rev-20261202-1220 | 2026-12-02 本机四道验收均通过：Ubuntu Mono 纯 C# 508 项检查；由 `apply_usv_upgrade_1153_to_1220_rev20261202.py` 在原工程增量应用 3 个 Runtime 源文件；Unity 6000.5.11f1 无头编译 `error CS*` 为 0；一次 Play + ROS2 实采中，启动阶段空 `corrId` 施力行为 0，并写入 6 条 `force_hold_expired`。详见 [§记录器修订版 rev-20261202-1220](#记录器修订版-rev-20261202-1220) | 仅一次 Play 实采，仅该测试场景。不是动力学 / 完整曲线 / 许可证通过，也不表示记录器全部问题已关闭。未在其他场景、官方 `ExampleScene` 或实艇上核验。CSV 与 CLI 计数差仍待核。阻尼辨识仍延后 | 已记录（本机四道验收通过；范围有边界） |
 | 开源许可证审计 | 2026-11-29 只读盘点（`ERRCOUNT=0`，`WARNCOUNT=1`，Editor 未打开）核对了锁定提交、根 LICENSE 哈希与包内声明，并完成三类分类。官方模块根 LICENSE 多为同一份 Apache-2.0（须保留许可证与版权声明），`uuv_sensor_msgs` 为 BSD 3-Clause；`marus2-proto`、部分资产与嵌入文件仍有缺口；Unity / HDRP 受引擎许可约束。详见 [§开源许可证审计](#开源许可证审计) | 只读盘点与分类，**不是**许可证已通过，也**不是**可无条件再分发。不得把全部仓库与资产写成同一许可证已验收。工作区差异只作边界记录。粉色地形、Vulkan 水体警告与 `RNG_CS.compute` 缺 kernel 不归因于许可证 | 已记录（只读分类；存在明确缺口，未验收通过） |
 
 ---
@@ -656,7 +657,7 @@ yaw = atan2(fwd_x, fwd_z)
 
 整理日期：2026-11-30，时区 Asia/Shanghai（CST，UTC+8）。第 0 段本机只读核验打印的 `DATE_LOCAL` 为 2026-11-29 17:50:07 PST（America/Los_Angeles，UTC−8；合 2026-11-30 09:50:07 Asia/Shanghai）。第 1 段三份锁定 CSV 的文件名时间戳按本站既有约定视为 UTC：会话 A `20261130_022620`、会话 B `20261130_023311`、会话 C `20261130_024515`，分别合 2026-11-30 10:26 / 10:33 / 10:45 Asia/Shanghai，也即 2026-11-29 18:26 / 18:33 / 18:45 PST。会话 C 文件修改时间为 2026-11-30 10:50 Asia/Shanghai（= 2026-11-29 18:50 PST）。下文凡引用这些时刻，都带时区，不把仿真 `fixedTime_s` 与墙钟强行对齐，也不把 PST 与 Asia/Shanghai 混写成同一套本地时间。
 
-性质：**本机实测的描述性对照**，仅测试场景。三次 Play 都走 ROS 话题 `/marus_boat/pwm_out`，退出 Play 时均未保存场景，未覆盖官方 `ExampleScene`，未对 Prefab 执行 Apply。这是「全推力曲线 / 动力学核验」工作包第 0、1、2 段已经做完记录后的文档整理，**不是**动力学精度通过，**不是**完整 *C*(*u*) 曲线通过，**不是**许可证通过，也**不是**记录器已修好。窗口规则修订是对照方案变更：原第 2 段脚本按设计因启动空 `corrId` 力行打印 `RESULT FAIL_STAGE2_INPUTS` 并失败即停，这一判断仍然成立，不得写成原脚本被强制通过，或记录器缺陷已消除。不设通过或失败阈值，也不使用未经核实的稳态闭合公式（例如 *v* = *F* / *c*）。阶段 1 总体仍为进行中。本节不授权新的工程试验，也不授权重开运动记录补丁整改。
+性质：**本机实测的描述性对照**，仅测试场景。三次 Play 都走 ROS 话题 `/marus_boat/pwm_out`，退出 Play 时均未保存场景，未覆盖官方 `ExampleScene`，未对 Prefab 执行 Apply。这是「全推力曲线 / 动力学核验」工作包第 0、1、2 段已经做完记录后的文档整理，**不是**动力学精度通过，**不是**完整 *C*(*u*) 曲线通过，**不是**许可证通过，也**不是**记录器已修好。窗口规则修订是对照方案变更：原第 2 段脚本按设计因启动空 `corrId` 力行打印 `RESULT FAIL_STAGE2_INPUTS` 并失败即停，这一判断仍然成立，不得写成原脚本被强制通过，或记录器缺陷已消除。不设通过或失败阈值，也不使用未经核实的稳态闭合公式（例如 *v* = *F* / *c*）。阶段 1 总体仍为进行中。本节作为 2026-11-30 工作包，不授权新的工程试验，也不授权在当时重开运动记录补丁整改。2026-12-02 已在另行批准的工作包中完成修订版验收，见 [§记录器修订版 rev-20261202-1220](#记录器修订版-rev-20261202-1220)；那一次验收不改写本节原第 2 段失败即停的历史结论。
 
 平台是否在 Scene / Game 视图里看起来已经走平，**用户未说明**。脚本为阅读方便给出的平台标签均为 `yes`，这只是方案建议，**不得**写成用户目视报告，也不得写成验收通过。其中 0.06 档的 `yes` 表示接近零的速度保持平坦，不是有推力的巡航。
 
@@ -736,7 +737,7 @@ T200-V16 资产 SHA256 `cb44f16d711ad0a644894245a961a913602a67288a7b1c58eee4405e
 
 原离线对照包 zip SHA256 `c16d3a2e14c77151ed0c37284734ef2b7e193fc3ed4b2781c1970fe20671b7f7`（本轮未覆盖）。原辅助脚本 `stage2_dynamics_offline_compare.py` SHA256 `81f3c5569e842e4f37a498ddbf2570d4d3fa2960d293107e487900fa969c8fec`。生产跑在三份 CSV 均 `HASH_OK` 之后，打印 `RESULT FAIL_STAGE2_INPUTS`（会话 A：力记录缺少 `corrId`）。失败即停是原门控的设计，不要描述成已被修正。
 
-诊断（只记录，不是「已经修好」）：空 `corrId` 力行只出现在进入 Play 后的 0.00–0.20 s，并且全部早于该会话首条 `input`；首条指令之后的力行都有 `corrId`。原因是 1153 钩子：`Thruster.FixedUpdate` 在 `TimeSinceForceRequest <= 0.2f` 时写 `force_before` / `force_after`，启动时 `TimeSinceForceRequest` 默认为 0；缓存为空时 `LastCorrId` 返回空串。`motion_pre_solve` 在整个会话里 `corrId` 为空，是既有的按船体 `rbInstanceId` 对齐方式，不是原脚本失败的原因。记录钩子整改是另一项工作，本包不重开。
+诊断（只记录，不是「已经修好」）：空 `corrId` 力行只出现在进入 Play 后的 0.00–0.20 s，并且全部早于该会话首条 `input`；首条指令之后的力行都有 `corrId`。原因是 1153 钩子：`Thruster.FixedUpdate` 在 `TimeSinceForceRequest <= 0.2f` 时写 `force_before` / `force_after`，启动时 `TimeSinceForceRequest` 默认为 0；缓存为空时 `LastCorrId` 返回空串。`motion_pre_solve` 在整个会话里 `corrId` 为空，是既有的按船体 `rbInstanceId` 对齐方式，不是原脚本失败的原因。记录钩子整改在当时是另一项工作，本包（2026-11-30）不重开。2026-12-02 已在另行批准的工作包中，把记录器从 1153 增量升级为修订版 rev-20261202-1220，并完成本机四道验收；该次实采中，`force_before` / `force_after` / `force_hold_expired` 的空 `corrId` 行数为 0。这不改写上面作为 2026-11-30 记录的原第 2 段失败即停结论，也没有重跑原离线对照脚本。详见 [§记录器修订版 rev-20261202-1220](#记录器修订版-rev-20261202-1220)。
 
 ### 窗口规则修订与生产对照报告
 
@@ -835,6 +836,8 @@ CSV 批次次数与第 1 段 CLI 回传不完全一致，以本次 CSV 为准，
 
 「对称持续施力对照（窗口规则修订）」为 2026-11-29 至 2026-11-30 的本机实测与描述性对照，依据第 0 段只读核验、三份锁定 CSV 与窗口规则修订生产日志整理，不设通过阈值。第 0 段时间为 2026-11-29 17:50:07 PST；会话 C 文件修改时间为 2026-11-30 10:50 Asia/Shanghai。CSV 只以可移植路径和 SHA256 标识，原始文件与生产日志全文不作为本站公开附件。原第 2 段 `RESULT FAIL_STAGE2_INPUTS` 按设计仍然成立。这不是动力学、完整曲线或许可证通过，也不是记录器已修好。
 
+「记录器修订版 rev-20261202-1220」为 2026-12-02 的本机实测，时区 Asia/Shanghai（CST，UTC+8）。依据纯 C# 508 项检查、原工程三文件增量应用、Unity 6000.5.11f1 无头编译日志，以及一次 Play + ROS2 实采 CSV 整理。CSV、备份目录与 Editor.log 只以可移植路径和 SHA256 标识，原始文件与日志全文不作为本站公开附件。这不是动力学、完整曲线或许可证通过，也不表示记录器全部问题已关闭。
+
 {: .note-title }
 > 内容来源
 >
@@ -849,13 +852,14 @@ CSV 批次次数与第 1 段 CLI 回传不完全一致，以本次 CSV 为准，
 > - **对称持续施力对照（窗口规则修订）**: 2026-11-29 至 2026-11-30 本机实测。整理时按第 0 段锁定结果、三份 CSV 的字节数 / SHA256，以及窗口规则修订生产日志原数抄录，未改数，不设通过阈值。原第 2 段失败即停仍按设计记录。原始 CSV 与生产日志全文不作为本站公开附件
 > - **已知现象**: 迁移自原 `results.md` §已知现象；同日补记再次出现，未改归因。2026-11-27 仅交叉引用 IMU 25.000 Hz 与默认 TF 边集，不把本轮写成对粉色地形或 Console 的复测
 > - **验证边界说明**: 迁移自原 `results.md` §验证边界说明，并区分历史基线与本次实测
-> - **记录器局部验证**: 2026-11-25 已审阅证据。原始终端、Console 全文与 Editor.log 不作为公开附件。本节正文除范围提示外保持原样
+> - **记录器局部验证**: 2026-11-25 已审阅证据。原始终端、Console 全文与 Editor.log 不作为公开附件。本节历史结论保持原样，仅把当时的升级脚本写全名为 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py`，以免与修订版 rev-20261202-1220 混淆
+> - **记录器修订版 rev-20261202-1220**: 2026-12-02 本机实测。整理时按已验收的四道门禁原数抄录，未改数。原始 CSV、备份目录与 Editor.log 全文不作为本站公开附件
 
 ---
 
 ## 记录器局部验证
 
-整理日期：2026-11-25，时区 America/Los_Angeles（PST，UTC-8）。本节只记录自研步骤记录器的局部验证。带 `Z` 的时间是 UTC，换算 PST 时减 8 小时。CSV 与 run id 里的时间戳同样是 UTC。版本名（1043、1153、1220、0055、1317）只是标识，不能据名称推算日期。
+整理日期：2026-11-25，时区 America/Los_Angeles（PST，UTC-8）。本节只记录自研步骤记录器的局部验证。带 `Z` 的时间是 UTC，换算 PST 时减 8 小时。CSV 与 run id 里的时间戳同样是 UTC。版本名（1043、1153、1220、0055、1317）只是标识，不能据名称推算日期。这里的 1220 指当时用于 1043→1153 的升级脚本 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py`，**不是** 2026-12-02 的记录器修订版 rev-20261202-1220。后者见 [§记录器修订版 rev-20261202-1220](#记录器修订版-rev-20261202-1220)。请不要把二者都简称成「脚本 1220」。
 
 路径只用占位符：`$MARUS_EXAMPLE`（原示例工程）、`$ISOLATION_PROJECT`（独立隔离工程）、`$UNITY_EDITOR`（本机 Unity 6000.5.11f1）、`$EVIDENCE_DIR` 与 `$RECORDS_DIR`（该隔离工程对应的证据目录与 CSV 目录）。本轮隔离验证不依赖 `$ROS2_WS`。
 
@@ -875,7 +879,7 @@ CSV 批次次数与第 1 段 CLI 回传不完全一致，以本次 CSV 为准，
 
 ### 原工程应用与编译
 
-升级脚本 1220 已在 `$MARUS_EXAMPLE` 执行 1043→1153：终端成功，退出码 0，生成新备份。四份记录器相关源码与 1153 一致，`.meta` 与 `BoatPhysics` 未改。随后该原工程在 Unity 6000.5.11f1 下编译成功：**0 个错误、61 个警告，未进入 Play**。证据类型是 Console 截图和 Editor.log，不是只有 Console 文字。61 个警告保留在记录中。脚本身份与这次执行记录都已审阅，见下方证据索引。
+升级脚本 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py` 已在 `$MARUS_EXAMPLE` 执行 1043→1153：终端成功，退出码 0，生成新备份。四份记录器相关源码与 1153 一致，`.meta` 与 `BoatPhysics` 未改。随后该原工程在 Unity 6000.5.11f1 下编译成功：**0 个错误、61 个警告，未进入 Play**。证据类型是 GUI Console 截图和 Editor.log，不是只有 Console 文字。61 个警告保留在记录中。这是当时的 GUI Console 计数，与 2026-12-02 无头编译日志里的 `warning CS*` 行数不是同一证据类型，不能 1:1 对比。脚本身份与这次执行记录都已审阅，见下方证据索引。
 
 ### 隔离工程手动阶段
 
@@ -919,7 +923,7 @@ CSV 批次次数与第 1 段 CLI 回传不完全一致，以本次 CSV 为准，
 
 本索引只列已审阅、且适合公开引用的最终身份和文件哈希。SHA256 均写全 64 位。原始日志已审阅，不附带个人路径发布。
 
-当前身份：生产记录器包 `usv-step-recorder-rev-20261124-1153`；在原工程实际执行成功的升级脚本 1220；隔离驱动包 `usv-recorder-isolation-review-20261124-1317`（其中记录器源码为 1153 原样复制）；Editor 运行器最终包装 `usv-recorder-editor-runner-review-20261125-0055`。
+当前身份（本节，2026-11-25）：生产记录器包 `usv-step-recorder-rev-20261124-1153`；在原工程实际执行成功的升级脚本 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py`（1043→1153）；隔离驱动包 `usv-recorder-isolation-review-20261124-1317`（其中记录器源码为 1153 原样复制）；Editor 运行器最终包装 `usv-recorder-editor-runner-review-20261125-0055`。2026-12-02 起，原工程已增量升级到记录器修订版 rev-20261202-1220，见下一节。
 
 | 对象 | SHA256 |
 | --- | --- |
@@ -934,7 +938,7 @@ CSV 批次次数与第 1 段 CLI 回传不完全一致，以本次 CSV 为准，
 | 运行器最终包装 `usv-recorder-editor-runner-review-20261125-0055.zip` | `4fb57729c5612d7005acb72e31e9e6c851723d22a615fc9c237f420a1a19e86a` |
 | `UsvIsolationEditorRunner.cs` | `894e62d7e70a2c610d672b2f68c8117021b0a81aaa3f6d6b493cea2d7fb8d34d` |
 | `UsvIsolationEditorRunner.cs.meta` | `d1ec3645244ae5e1c076b01d6dda8916157d9a38430818de057dee3f762a6aa7` |
-| 已在原工程实际执行的升级脚本 1220 | `8a5a0418dc497d5d0febdc78eb6a023066de0e59bb0061d0a03e50b0c89ff36e` |
+| 已在原工程实际执行的升级脚本 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py`（1043→1153） | `8a5a0418dc497d5d0febdc78eb6a023066de0e59bb0061d0a03e50b0c89ff36e` |
 
 隔离驱动包中的记录器源码与上表 1153 的 `UsvMotionRecorder.cs`、`UsvMotionRecorder.cs.meta`、`UsvStepLog.cs`、`UsvStepLog.cs.meta` 哈希一致。
 
@@ -945,5 +949,139 @@ CSV 批次次数与第 1 段 CLI 回传不完全一致，以本次 CSV 为准，
 | `dedup-two-bodies` | `dtb20261125T120126Z-2667013543` | Editor.log `55e6c1ef129a6d52d4e3f51532618531ba6e806f6741672cda6df63f8d90ee47`；证据 JSON `43b75dfd3aa1a2a42cb518017a84c1c4f3d6ea33b6a7eb71be9815ee7b0624d6`；新 CSV `3bcada39385abca32f90678533a70f09ab5108235beca9aa47b68cbc7b633d66` |
 | `lifecycle-disable` | `lcd20261125T121130Z-1053849` | Editor.log `4c88329a7e25eb89cdbcda9566a1146ce34a7572e4db7c3889233504914f6361`；证据 JSON `940a5a9631e6884dc30764dff216f32b09a411f0334f123d3c4a8bc87ad3de65`；两份新 CSV 的内容哈希同为 `037e3640138b35e8cfbf1ccc27e8f96d7c6808f145df1748ae3570fb393c232a`（文本相同，不是同一文件） |
 
+---
+
+## 记录器修订版 rev-20261202-1220 {#记录器修订版-rev-20261202-1220}
+
+整理日期：2026-12-02，时区 Asia/Shanghai（CST，UTC+8）。下列数字与哈希均为当天在本机 Ubuntu 24.04、Unity 6000.5.11f1（编辑器修订标识 `5c3a1087d8e4`，不是 SHA256）上的**本机实测**，不是打开本页时的实时复查。
+
+路径只用占位符：`$MARUS_EXAMPLE`（默认 `$HOME/usv-projects/marus2-example`）、`$ROS2_WS`（默认 `$HOME/marus2_ws`）、`$RECORDS`（`$HOME/.config/unity3d/LABUST/marus2-example/usv-records`）。
+
+### 命名区分（请先读这一段）
+
+历史文档里出现过「脚本 1220」或「升级脚本 1220」。那是 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py`，作用是把记录器从 1043 应用到 **1153**，对应生产包 `usv-step-recorder-rev-20261124-1153`。它**不是**本节的记录器修订版。
+
+本节记录的是记录器修订版 **rev-20261202-1220**，生产包为 `usv-step-recorder-rev-20261202-1220`，升级脚本为 `apply_usv_upgrade_1153_to_1220_rev20261202.py`（1153→1220）。下文一律写全名加修订号，不再使用可能混淆的简称「脚本 1220」。
+
+### 测了什么、没测什么
+
+本轮验收了四件事：修订版的纯 C# 检查、在原示例工程上只增量替换 3 个 Runtime 源文件、Unity 无头编译为零报错，以及在既有测试场景里做一次 Play + ROS2 实采，核对应消除的启动空 `corrId` 施力行，以及 0.20 s 保持窗到期时写出的 `force_hold_expired` 事件。
+
+本轮**没有**把这件事写成：
+
+- 动力学精度已通过，或完整推进曲线 *C*(*u*) 已验收
+- 许可证已通过，或可无条件再分发
+- 记录器全部问题都已关闭
+- 长时训练、多次复现试验，或其他场景 / 官方 `ExampleScene` / 实艇上的核验
+- 重跑 2026-11-30 的原离线对照脚本，或把当时的 `RESULT FAIL_STAGE2_INPUTS` 改写成「已被强制通过」
+- 阻尼辨识；此前另整理的动力学精度对照报告仍只在本地暂存，未纳入本页
+
+### 修订范围
+
+生产包 `usv-step-recorder-rev-20261202-1220.zip` 为 145569 字节，SHA256 `fdfce72f3e37ec6d622e993dbb7e36fa83eb2ca2932500555f0f3708675e814b`。相对 1153，只改了 3 个 Runtime 源文件：
+
+| 对象 | SHA256（修订版 rev-20261202-1220） | 1153 对照（取自该修订包清单，不是估写） |
+| --- | --- | --- |
+| `Thruster.cs` | `ae96cfdc645678e6b0aae6ffeb84c1c75090a72d8b1875e5d2af7ea457499f55` | `7e9d23a540f9dbd1fc067695014e8c68b9717dd143f01bee8e2014ccdac44945` |
+| `UsvMotionRecorder.cs` | `a5df6f050374c8d26ba83a08caa8830ff9da063055fadf9ddd12de75175368c5` | `fc7f35018f1b1e15bc9eeb8027d9b5042982538efbbf473e0f9769c907ab0b7e` |
+| `UsvStepLog.cs` | `9f9b8e394530779cc4d744881d3d1ecbe3ea00436c71d00ac4c218a1e04b123b` | `b5806710400aa7fb92a194c132a8e38175a31e61066172d3e03cb243a7f8d5c7` |
+
+下列项保持原样，本轮没有改写官方约定或 1153 已落地的接口选择：
+
+- 官方 `TimeSinceForceRequest` 初值仍为 `0.0f`，保持窗仍为 `<= 0.2f`
+- `AddForceAtPosition` 的调用顺序未改
+- `BoatPhysics.cs` 仍是 1153 的钩子副本，`ThrusterController.cs` 未改
+- 全部 6 个相关 `.meta` 的 GUID 未改
+- 仍使用 `EntityId` / `ulong`
+- 冻结的 33 列表头未改
+
+新事件复用已有列 `recordType` / `phase`，取值为 `force_hold_expired` / `hold_expired_stop_apply`。它在某个推进器的保持状态从「仍在保持」变为「已经到期」时写一次，且该推进器当时有非空 `corrId`；行内携带到期前最后保持的 `forceReq_N`，**不得**把这条事件当成显式三零。
+
+33 列表头（与 1153 冻结表头一致）为：
+
+`eventSeq,step,fixedTime_s,recordType,phase,corrId,pairId,thrusterIndex,thrusterInstanceId,rbInstanceId,inputValue,forceReq_N,forceX_N,forceY_N,forceZ_N,forcePosX_m,forcePosY_m,forcePosZ_m,frame,unit,posX_m,posY_m,posZ_m,rotX,rotY,rotZ,rotW,velX_m_s,velY_m_s,velZ_m_s,angVelX_rad_s,angVelY_rad_s,angVelZ_rad_s`
+
+### 四道验收
+
+#### 1. Ubuntu Mono 纯 C# 检查
+
+508 项检查全部通过，`OBSERVED_EXIT_CODE=0`。测试文件里有 2 条无害的 CS0219 警告，已记录，不构成失败。508 与此前 1153 的 196、1043 的 162 分属不同修订版，不能互相替代。
+
+#### 2. 原工程三文件增量应用
+
+在本机 `$MARUS_EXAMPLE` 执行升级脚本 `apply_usv_upgrade_1153_to_1220_rev20261202.py`（31798 字节，SHA256 `751315680230162c736b500023d81b33e5266296f17b6811e739786bd8d2ff34`）。结果为 `RESULT=SUCCESS`，`OBSERVED_EXIT_CODE=0`。工程外备份在 `$HOME/usv-patch-backups/marus2-core-from-1153-to-1220-20261202_131311-25e2ca`。8 个见证文件（`ThrusterController.cs`、1153 钩子副本 `BoatPhysics.cs`，以及全部 6 个相关 `.meta`）应用前后逐字节不变；工程内没有 `.rej` / `.orig` 残留。
+
+另有 172 项合成套件在准备该脚本的环境中全部通过。那是合成目录上的测试，**不是**这次在用户 Ubuntu 工程上的正式应用本身。
+
+#### 3. Unity 无头编译
+
+使用 Unity 6000.5.11f1，参数为 `-batchmode -nographics -quit`，退出码 0。日志记录了一次真实脚本编译（`AssetDatabase: script compilation time: 4.087416s`）。`error CS*` 为 0。本轮 3 个修订版 rev-20261202-1220 源文件为 0 个警告。同一份日志里共有 50 行来自 MARUS 原有模块的既有 `warning CS*`。
+
+完整日志在工程外：`$HOME/usv-patch-backups/unity-compile-check-1220-mFIIvFkK/Editor.log`（1027 行，119620 字节）。
+
+请把两类警告计数分开读：1153 时期在 GUI Console 记下的是「0 个错误、61 个警告」；本次是无头模式 Editor.log 里的 `warning CS*` 行数 50。证据类型不同，**不能 1:1 对比**，也不能据此写成警告已经减少或增多。该次编译检查未进入 Play，也未保存场景。
+
+#### 4. 一次 Play + ROS2 实采
+
+场景仍是 `Assets/Scenes/ExampleScene_Stage1MotionAcceptance.unity`，SHA256 `bf9b90fe917277b916c7772bf9ad08f1c5cd6e521a1bf7399796851676106c4a`。会话结束后该哈希仍与基线逐字节一致，场景没有被保存。
+
+{: .important }
+该测试场景里，`UsvMotionRecorder` 的 `Recording` 复选框默认是关闭的（序列化为 `recording: 0`）。若进入 Play 前不在 Inspector 中勾选，就不会生成新的 CSV。勾选后不要保存场景，以免把默认开关写进场景文件。退出 Play 时如出现保存提示，选择不保存。
+
+本次实采的操作顺序（本机实测记录，不是新的试验授权）为：
+
+1. 在 `$ROS2_WS` 启动适配器，不设置 `ROS_DOMAIN_ID`：
+   `ros2 launch marus2_ros_adapter ros2_server_launch.py server_ip:=127.0.0.1 server_port:=30052`
+2. 在上述测试场景中勾选 `Recording` 后进入 Play，先静默约 3 秒，不发布任何指令
+3. 发布约 2 秒的小推力后直接停发，再等 2 秒：
+   `timeout -s INT 2 ros2 topic pub -r 10 --wait-matching-subscriptions 1 --max-wait-time-secs 10 --qos-reliability reliable --qos-durability volatile /marus_boat/pwm_out std_msgs/msg/Float32MultiArray '{data: [0.12, 0.12, 0.0]}'`
+4. 再发布一次显式三零：
+   `ros2 topic pub --once --wait-matching-subscriptions 1 --max-wait-time-secs 10 --keep-alive 1 --qos-reliability reliable --qos-durability volatile /marus_boat/pwm_out std_msgs/msg/Float32MultiArray '{data: [0.0, 0.0, 0.0]}'`
+5. 退出 Play，不保存场景，然后停止适配器
+
+新 CSV 为 `$RECORDS/usv_step_20261202_062345_651_5fd024a805f24f9ebc63e791b7303141.csv`，412108 字节，1708 行数据，SHA256 `9dcd871020b5509df5be17c8d0ac29497bf54dd40abbe65b466342cbe439c50e`。文件名中的 `20261202_062345` 按本站既有约定视为 UTC（合 2026-12-02 14:23:45 Asia/Shanghai）。下面的时刻是 CSV 中的 `fixedTime_s`（仿真时间），不是墙钟。
+
+行类计数：`motion_pre_solve` 1138；`input` 与 `force_request` 为 42:42；`force_before` 与 `force_after` 为 240:240；`force_hold_expired` 为 6。33 列表头与上一节冻结表头一致。
+
+启动空 `corrId`：第一条 `input` 出现在 `12.720000` s；在此之前的 637 行全部是 `motion_pre_solve`。`force_before` / `force_after` / `force_hold_expired` 中空 `corrId` 的行数为 **0**。对照：修订版 1153 在 2026-11-30 的持续施力会话里，每个会话都有 66 条启动阶段空 `corrId` 力行。
+
+保持窗到期事件：
+
+- 最后一条非零推力输入在 `13.880000` s，`corrId` 为 `80b67af54b024504b339f6afaa0969de`
+- `14.099990` s 出现 3 条 `force_hold_expired` / `hold_expired_stop_apply`，`forceReq_N` 分别为 `0.000000`、`1.961417`、`1.961417`
+- 显式三零输入在 `16.839990` s，`corrId` 为 `23891da3947445a98d6133aa5f082939`
+- `17.059990` s 再出现 3 条同类事件，`forceReq_N` 均为 `0.000000`
+
+`1.961417` N 与此前已发布的输入 `0.12` 短脉冲请求推力在 6 位小数上相同，这里只作对照，不另写成新的曲线验收。到期事件携带的是到期前最后保持的请求推力，不得把 `force_hold_expired` 当成显式三零。
+
+### 本项尚未覆盖
+
+- 只做了一次 Play 实采，不是长时训练，也不是重复复现试验
+- 未在其他场景、官方 `ExampleScene` 或实艇上核验
+- 未重跑 2026-11-30 的原离线对照脚本；当时的 `RESULT FAIL_STAGE2_INPUTS` 仍是那一次的历史记录
+- 此前观察到的 CSV 与 CLI 计数差仍待核，本轮不做结论
+- 阻尼辨识仍延后；动力学精度对照报告未纳入本页
+- 活动会话仍打开时直接退出 Editor 的 `OnApplicationQuit` 分支，仍未单独测试
+
+阶段 1 总体仍保持进行中。本节不授权新的试验。
+
+### 证据索引
+
+SHA256 均写全 64 位。原始日志已审阅，不附带个人路径发布。
+
+| 对象 | SHA256 或标识 |
+| --- | --- |
+| 生产记录器包 `usv-step-recorder-rev-20261202-1220.zip`（145569 字节） | `fdfce72f3e37ec6d622e993dbb7e36fa83eb2ca2932500555f0f3708675e814b` |
+| 升级脚本 `apply_usv_upgrade_1153_to_1220_rev20261202.py`（31798 字节） | `751315680230162c736b500023d81b33e5266296f17b6811e739786bd8d2ff34` |
+| `Thruster.cs` | `ae96cfdc645678e6b0aae6ffeb84c1c75090a72d8b1875e5d2af7ea457499f55` |
+| `UsvMotionRecorder.cs` | `a5df6f050374c8d26ba83a08caa8830ff9da063055fadf9ddd12de75175368c5` |
+| `UsvStepLog.cs` | `9f9b8e394530779cc4d744881d3d1ecbe3ea00436c71d00ac4c218a1e04b123b` |
+| 测试场景 `Assets/Scenes/ExampleScene_Stage1MotionAcceptance.unity`（会话前后一致） | `bf9b90fe917277b916c7772bf9ad08f1c5cd6e521a1bf7399796851676106c4a` |
+| 实采 CSV `usv_step_20261202_062345_651_5fd024a805f24f9ebc63e791b7303141.csv`（412108 字节，1708 行数据） | `9dcd871020b5509df5be17c8d0ac29497bf54dd40abbe65b466342cbe439c50e` |
+| 无头编译日志 | `$HOME/usv-patch-backups/unity-compile-check-1220-mFIIvFkK/Editor.log`（1027 行，119620 字节） |
+| 工程外备份目录 | `$HOME/usv-patch-backups/marus2-core-from-1153-to-1220-20261202_131311-25e2ca` |
+
+未改文件的 1153 对照哈希见上一节证据索引，以及修订包清单中的 `ThrusterController.cs` `51fe7d4763b1d9878768fafe17ea4c2d13337b65e8c3a3eed2dd9f1973fe4615`、1153 钩子副本 `BoatPhysics.cs` `e4aad7ce765149a03cc76c03ada50a7fddb789c1f2a512791f5f1fb201694653`；相关 `.meta` 与上一节已公布值一致。
+
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-11-30 · 时区标注见新专节 · 历史验证记录、公式与历史数值仍为 2026-11-24 交接基线，未改写原记录值 · 阶段 1 测试场景运动验收全文、GNSS 三项结论、推进转向离散短脉冲、IMU / LiDAR 与 TF 树核验及方案 A、开源许可证审计、记录器局部验证均保持已发布正文与旧锚点 · 2026-11-30 增补对称持续施力对照（窗口规则修订）专节 · 状态: 2026-11-30 已纳入站点，记录阶段 1 对称持续施力对照（窗口规则修订）。记录描述性对照，不是动力学 / 完整曲线 / 许可证通过，也不是记录器已修好
+**页面元数据**: 文档整理日期 2026-12-02 · 时区标注见各专节 · 历史验证记录、公式与历史数值仍为 2026-11-24 交接基线，未改写原记录值 · 阶段 1 测试场景运动验收全文、GNSS 三项结论、推进转向离散短脉冲、IMU / LiDAR 与 TF 树核验及方案 A、开源许可证审计均保持已发布正文与旧锚点 · 2026-11-30 对称持续施力对照专节保持为当时的描述性对照，并补记指向 2026-12-02 修订版的交叉引用，不改写原第 2 段失败即停结论 · 记录器局部验证的历史结论保持原样，仅把当时的升级脚本写全名，以免与修订版 rev-20261202-1220 混淆 · 2026-12-02 增补记录器修订版 rev-20261202-1220 专节 · 状态: 审阅稿，尚未发布。记录本机四道验收，不是动力学 / 完整曲线 / 许可证通过，也不表示记录器全部问题已关闭
