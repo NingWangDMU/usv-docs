@@ -22,6 +22,7 @@ redirect_to: /usv-docs/docs/operations/verification
 - **对称持续施力对照（窗口规则修订）**（2026-11-30 增补，不是本旧页原有锚点）→ [已有验证结果 §对称持续施力对照]({% link docs/operations/verification.md %}#对称持续施力对照)
 - **记录器局部验证**（2026-11-25 增补，不是本旧页原有锚点）→ [已有验证结果 §记录器局部验证]({% link docs/operations/verification.md %}#记录器局部验证)
 - **记录器修订版 rev-20261202-1220**（2026-12-02 增补，不是本旧页原有锚点）→ [已有验证结果 §记录器修订版 rev-20261202-1220]({% link docs/operations/verification.md %}#记录器修订版-rev-20261202-1220)
+- **表观纵荡阻尼辨识（rev-20261202-1220）**（2026-12-03 增补，不是本旧页原有锚点）→ [表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/dynamics-rev-20261202-1220.md %})；验证页入口见 [已有验证结果 §表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/verification.md %}#表观纵荡阻尼辨识rev-20261202-1220)
 
 ## 锚点映射
 
@@ -38,6 +39,7 @@ redirect_to: /usv-docs/docs/operations/verification
 | 对称持续施力对照（新章节） | [已有验证结果 §对称持续施力对照]({% link docs/operations/verification.md %}#对称持续施力对照) |
 | 记录器局部验证（新章节） | [已有验证结果 §记录器局部验证]({% link docs/operations/verification.md %}#记录器局部验证) |
 | 记录器修订版 rev-20261202-1220（新章节） | [已有验证结果 §记录器修订版 rev-20261202-1220]({% link docs/operations/verification.md %}#记录器修订版-rev-20261202-1220) |
+| 表观纵荡阻尼辨识（rev-20261202-1220）（新章节） | [表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/dynamics-rev-20261202-1220.md %})；验证页入口见 [已有验证结果 §表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/verification.md %}#表观纵荡阻尼辨识rev-20261202-1220) |
 
 正在自动跳转到 [已有验证结果]({% link docs/operations/verification.md %})…
 
@@ -52,4 +54,4 @@ redirect_to: /usv-docs/docs/operations/verification
 ---
 
 {: .metadata }
-**兼容页**: 文档整理日期 2026-12-02 · 旧锚点跳转保持不变 · 增补记录器修订版 rev-20261202-1220 章节入口 · 状态: 旧URL兼容跳转页。审阅稿，尚未发布
+**兼容页**: 文档整理日期 2026-12-03，Asia/Shanghai（UTC+8） · 旧锚点跳转保持不变 · 增补表观纵荡阻尼辨识专页入口 · 状态: 旧URL兼容跳转页。审阅稿，尚未发布
