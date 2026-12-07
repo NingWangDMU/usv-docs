@@ -27,7 +27,7 @@ permalink: /docs/operations
 <dd>阶段 A 冻结基线、阶段 B 首轮纵荡套件、定向补采、阶段 C 离线重算与两项机理只读诊断。记录门禁与表观系数，不是动力学及格，也不回写 Prefab</dd>
 
 <dt><a href="{% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %}">Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）</a></dt>
-<dd>S6 回调组诊断三轮重复摘要：pre_enable_only；H7 覆盖分类与越线波动。验证摘要草稿，不是动力学 PASS，也不放宽门禁</dd>
+<dd>S6 回调组诊断三轮重复摘要：pre_enable_only；H7 覆盖分类与越线与否对照。验证摘要草稿，不是动力学 PASS，也不放宽门禁</dd>
 </dl>
 
 {: .metadata }
