@@ -181,44 +181,59 @@
 }
 
 
-// Roadmap "开发阶段": keep stage-1 phrase ("原版最小闭环") on one line via
-// nowrap-phrase + U+2060 in markdown; size columns so a 1280px pane shows
-// 验收要点 and 状态 without needing a wide first column (11rem was ~176px).
+// Roadmap "开发阶段": fit the table to the content pane (width: 100%,
+// no rem floor). First column is 11rem so "1. 原版最小闭环" stays on one
+// line (pass5 real Chrome ~176px). Mid columns may wrap; 状态 stays visible.
+// Keep markdown U+2060 + inline nowrap-phrase (pass4/pass5). Do not shrink
+// the first column with min-width: 0 — table-layout:fixed ignored that.
 .main-content table.roadmap-stages {
   table-layout: fixed;
-  width: max(100%, 46rem);
+  width: 100%;
 }
 
-.main-content table.roadmap-stages th,
-.main-content table.roadmap-stages td {
+.main-content table.roadmap-stages th:nth-child(2),
+.main-content table.roadmap-stages td:nth-child(2),
+.main-content table.roadmap-stages th:nth-child(3),
+.main-content table.roadmap-stages td:nth-child(3),
+.main-content table.roadmap-stages th:nth-child(4),
+.main-content table.roadmap-stages td:nth-child(4) {
   min-width: 0;
 }
 
-.main-content table.roadmap-stages th:nth-child(1),
-.main-content table.roadmap-stages td:nth-child(1) {
-  width: 18%;
-  min-width: 7.5rem; // floor ≈ "1. 原版最小闭环" + padding
+.main-content table.roadmap-stages th:first-child,
+.main-content table.roadmap-stages td:first-child {
+  width: 11rem;
+  min-width: 11rem;
+  // Override inherited td { overflow-wrap: break-word }, which still
+  // split 「闭 / 环」 in real Chrome when the cell was ~120–130px.
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  overflow: visible;
 }
 
 .main-content table.roadmap-stages th:nth-child(2),
 .main-content table.roadmap-stages td:nth-child(2) {
-  width: 22%;
+  width: 18%;
 }
 
 .main-content table.roadmap-stages th:nth-child(3),
 .main-content table.roadmap-stages td:nth-child(3) {
-  width: 16%;
+  width: 14%;
 }
 
+// 验收要点 takes the remainder and may wrap; do not nowrap this column.
 .main-content table.roadmap-stages th:nth-child(4),
 .main-content table.roadmap-stages td:nth-child(4) {
-  width: 30%;
+  width: auto;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .main-content table.roadmap-stages th:nth-child(5),
 .main-content table.roadmap-stages td:nth-child(5) {
-  width: 14%;
-  min-width: 4.5rem;
+  width: 6.5rem;
+  min-width: 6.5rem;
   white-space: nowrap;
 }
 
