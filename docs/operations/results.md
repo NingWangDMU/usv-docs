@@ -23,7 +23,7 @@ redirect_to: /usv-docs/docs/operations/verification
 - **记录器局部验证**（2026-11-25 增补，不是本旧页原有锚点）→ [已有验证结果 §记录器局部验证]({% link docs/operations/verification.md %}#记录器局部验证)
 - **记录器修订版 rev-20261202-1220**（2026-12-02 增补，不是本旧页原有锚点）→ [已有验证结果 §记录器修订版 rev-20261202-1220]({% link docs/operations/verification.md %}#记录器修订版-rev-20261202-1220)
 - **表观纵荡阻尼辨识（rev-20261202-1220）**（2026-12-03 增补，不是本旧页原有锚点）→ [表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/dynamics-rev-20261202-1220.md %})；验证页入口见 [已有验证结果 §表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/verification.md %}#表观纵荡阻尼辨识rev-20261202-1220)
-- **Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）**（2026-12-07 增补）→ [专页]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %})
+- **Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）**（2026-12-07 增补）→ [专页]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %})；验证页入口见 [已有验证结果 §Stage-1C A-Hold · A3-R8-S6 三轮对照]({% link docs/operations/verification.md %}#stage1c-a-hold-a3r8-s6-三轮对照)
 
 ## 锚点映射
 
