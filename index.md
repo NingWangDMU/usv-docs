@@ -40,8 +40,9 @@ permalink: /
 ### ⚙️ 运行与验收
 - [环境与工程锁定]({% link docs/operations/environment.md %}) - Unity 6000.5.11f1、ROS2 Jazzy、锁定SHA
 - [可复现操作]({% link docs/operations/procedures.md %}) - 启动适配器、WASD控制、测试场景运动、GNSS、推进短脉冲、IMU / LiDAR / TF 与对称持续施力对照的已完成记录
-- [已有验证结果]({% link docs/operations/verification.md %}) - 历史验证记录、单位换算、测试场景运动验收、GNSS 三项结论、推进与转向离散短脉冲、IMU / LiDAR 与 TF 树核验、开源许可证审计、对称持续施力对照、记录器修订版 rev-20261202-1220、表观纵荡阻尼辨识入口
+- [已有验证结果]({% link docs/operations/verification.md %}) - 历史验证记录、单位换算、测试场景运动验收、GNSS 三项结论、推进与转向离散短脉冲、IMU / LiDAR 与 TF 树核验、开源许可证审计、对称持续施力对照、记录器修订版 rev-20261202-1220、表观纵荡阻尼辨识入口、S6 三轮对照入口
 - [表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/dynamics-rev-20261202-1220.md %}) - 阶段 A 冻结、阶段 B 首轮纵荡套件、定向补采与阶段 C 离线重算（记录门禁与表观系数，不是动力学及格）
+- [Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %}) - S6 回调组诊断三轮重复摘要（验证草稿；不是动力学 PASS，也不放宽门禁）
 
 ### ⚠️ 问题与记录
 - [已知问题清单]({% link docs/issues/known-issues.md %}) - 渲染异常、GNSS / IMU 频率与设定不一致、数值正确性无法核验、推进曲线与动力学精度未验收、官方示例默认 TF 树不含根边、开源许可证未全部核实；速度 / 位移已记录但精度未评价
@@ -71,4 +72,4 @@ permalink: /
 - 欢迎通过 [GitHub Issues](https://github.com/NingWangDMU/usv-docs/issues) 反馈
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-12-03，Asia/Shanghai（UTC+8） · 已发布的运动、GNSS、推进、IMU / LiDAR / TF、许可证、2026-11-30 对称持续施力对照与 2026-12-02 记录器修订版 rev-20261202-1220 记录保持不变 · 状态: 审阅稿，尚未发布。增补表观纵荡阻尼辨识阶段汇总（不是动力学 / 完整曲线 / 许可证通过，也不回写 Prefab，也不表示记录器全部问题已关闭）。已上线的记录器修订版段落若仍写「审阅稿，尚未发布」，建议在真正发布本更新时顺手改为已纳入站点，不在本草案里假装已经改过
+**页面元数据**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 已发布的运动、GNSS、推进、IMU / LiDAR / TF、许可证、2026-11-30 对称持续施力对照与 2026-12-02 记录器修订版 rev-20261202-1220 记录保持不变 · 状态: 审阅稿，尚未发布。增补表观纵荡阻尼辨识阶段汇总；2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口（验证摘要草稿，尚未发布；不是动力学 PASS）。已上线的记录器修订版段落若仍写「审阅稿，尚未发布」，建议在真正发布本更新时顺手改为已纳入站点，不在本草案里假装已经改过
