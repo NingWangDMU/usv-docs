@@ -1,7 +1,7 @@
 ---
 title: 可复现操作
 parent: 运行与验收
-nav_order: 3
+nav_order: 2
 last_modified_date: 2026-11-30
 ---
 

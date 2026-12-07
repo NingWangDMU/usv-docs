@@ -1,0 +1,5 @@
+{%- comment -%}
+  Override of the theme's favicon include: the repository ships favicon.svg
+  (no favicon.ico), so link the SVG explicitly to avoid a /favicon.ico 404.
+{%- endcomment -%}
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">

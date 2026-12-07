@@ -11,7 +11,7 @@ permalink: /docs/architecture
 
 本章节介绍Unity无人艇工程的项目目标、系统架构、数据流设计和物理单位定义。
 
-## 章节内容
+## 本章页面
 
 <dl>
 <dt><a href="{% link docs/architecture/overview.md %}">项目总览</a></dt>

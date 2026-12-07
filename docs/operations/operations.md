@@ -11,7 +11,7 @@ permalink: /docs/operations
 
 本章节提供环境配置信息、可复现操作步骤和已有验证结果。
 
-## 章节内容
+## 本章页面
 
 <dl>
 <dt><a href="{% link docs/operations/environment.md %}">环境与工程锁定</a></dt>
@@ -23,12 +23,12 @@ permalink: /docs/operations
 <dt><a href="{% link docs/operations/verification.md %}">已有验证结果</a></dt>
 <dd>历史验证记录、推进力单位换算、测试场景运动验收、GNSS 三项结论、推进与转向离散短脉冲、IMU / LiDAR 与 TF 树核验、开源许可证审计、对称持续施力对照、记录器局部验证、记录器修订版 rev-20261202-1220、表观纵荡阻尼辨识入口、已知现象与验证边界</dd>
 
-<dt><a href="{% link docs/operations/dynamics-rev-20261202-1220.md %}">表观纵荡阻尼辨识（rev-20261202-1220）</a></dt>
+<dt><a href="{% link docs/operations/dynamics-rev-20261202-1220.md %}">表观纵荡阻尼辨识（<span class="nowrap-id">rev‑20261202‑1220</span>）</a></dt>
 <dd>阶段 A 冻结基线、阶段 B 首轮纵荡套件、定向补采、阶段 C 离线重算与两项机理只读诊断。记录门禁与表观系数，不是动力学及格，也不回写 Prefab</dd>
 
-<dt><a href="{% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %}">Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）</a></dt>
-<dd>S6 回调组诊断三轮重复摘要：pre_enable_only；H7 覆盖分类与越线波动。验证摘要草稿，不是动力学 PASS，也不放宽门禁</dd>
+<dt><a href="{% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %}">Stage-1C A-Hold · <span class="nowrap-id">A3‑R8‑S6</span> 三轮对照（R1/R2/R3）</a></dt>
+<dd>S6 回调组诊断三轮重复摘要：pre_enable_only；H7 覆盖分类与越线与否对照。验证摘要草稿，不是动力学 PASS，也不放宽门禁</dd>
 </dl>
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 状态: 审阅稿，尚未发布。增补表观纵荡阻尼辨识入口；2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口（验证摘要草稿，尚未发布；不是动力学 PASS，也不放宽门禁）
+**页面元数据**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 状态: 已发布（2026-12-07，PR #15）。增补表观纵荡阻尼辨识入口；2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口（验证摘要草稿；不是动力学 PASS，也不放宽门禁）

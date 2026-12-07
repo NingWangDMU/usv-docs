@@ -1,7 +1,7 @@
 ---
 title: 已有验证结果
 parent: 运行与验收
-nav_order: 2
+nav_order: 3
 last_modified_date: 2026-12-07
 ---
 
@@ -31,7 +31,7 @@ last_modified_date: 2026-12-07
 | 步骤记录器局部行为 | 1153 纯逻辑 196 项检查；原工程经升级脚本 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py`（1043→1153，不是其后的记录器修订版 rev-20261202-1220）升级后，当时 GUI Console 记录为编译 0 错误、61 警告且未进入 Play；隔离工程手动阶段与四次自动计划已审阅通过 | 合成记录。不是真实 `AddForce`、推进器、水动力、ROS、训练或实艇验收。活动会话直接退出 Editor 的 `OnApplicationQuit` 分支未单测。该范围说明不否定其后测试场景中的真实施力记录。这里的 61 个警告是当时 GUI Console 计数，与 2026-12-02 无头编译日志里的 `warning CS*` 行数不是同一证据类型，不能 1:1 对比。其后修订版见下一行 | 局部已验证 |
 | 记录器修订版 rev-20261202-1220 | 2026-12-02 本机四道验收均通过：Ubuntu Mono 纯 C# 508 项检查；由 `apply_usv_upgrade_1153_to_1220_rev20261202.py` 在原工程增量应用 3 个 Runtime 源文件；Unity 6000.5.11f1 无头编译 `error CS*` 为 0；一次 Play + ROS2 实采中，启动阶段空 `corrId` 施力行为 0，并写入 6 条 `force_hold_expired`。详见 [§记录器修订版 rev-20261202-1220](#记录器修订版-rev-20261202-1220) | 仅一次 Play 实采，仅该测试场景。不是动力学 / 完整曲线 / 许可证通过，也不表示记录器全部问题已关闭。未在其他场景、官方 `ExampleScene` 或实艇上核验。CSV 与 CLI 计数差仍待核。阻尼辨识仍延后 | 已记录（本机四道验收通过；范围有边界） |
 | 表观纵荡阻尼辨识（rev-20261202-1220） | 2026-12-02 至 2026-12-03：阶段 A 冻结 8 项对象；阶段 B 首轮纵荡套件 `B0`–`B3` 加空跑保留件；首轮因过渡窗过长未能完成正式干净衰减辨识；随后定向补采 `B1-0.24`（27 点）与 `B1-0.48`（109 点）通过记录门禁，可选倒车 `B3` 补采记录门禁通过但主口径 `n_clean_coast = 0`；正式联合干净衰减 136 点 \(\alpha_1=0.687653\)、\(\alpha_2=0.477850\)、\(c_1=206.2959\)、\(c_2=143.3551\)（\(m=300\,\mathrm{kg}\)）；正式双向交叉验证外推 RMSE `0.000235 m/s` / R² `0.999874`、内插 RMSE `0.000020 m/s` / R² `0.999939`。完整表、配图与两项机理诊断见 [表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/dynamics-rev-20261202-1220.md %})，本页只作入口 | `PASS_QC_RECORD_ONLY` 只是记录门禁，不设动力学及格线。`T200` / `forceReq_N` 保持 license-pending。不回写 Prefab。差动 `B4` 暂缓。可选倒车 `B3` 补采已执行并收尾（记录门禁通过，主口径 `n_clean_coast = 0`，不纳入正式干净衰减样本）。不混入 Target A 或 GNSS 脱敏等未合并事项。未在官方 `ExampleScene` 或实艇上核验 | 已记录（表观系数与交叉验证已整理；不是动力学通过） |
-| Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3） | 2026-12-07：同一 S6 配置（`pre_enable_only` / `cb_trace` / `cb_group_mode=default`）独立三轮。R1 `hold_end` 窗长 5.013 s、窗内 max `recv_gap` 0.1699 未 trip、thr0.05 为 23/23 not_blocked；R2 `FAIL_STOP`/`hold_aborted` 窗长 3.991 s、窗内 0.2126 trip、14/14 not_blocked；R3 `hold_end` 窗长 5.007 s、窗内 0.1307 未 trip、18/18 not_blocked；三轮 `recv_ts` 相邻间隙 max ≈0.0503–0.0504 s（无 >0.10）。完整表与预登记口径见 [Stage-1C A-Hold · A3-R8-S6 三轮对照]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %})，本页只作入口 | 验证摘要草稿，**不是**动力学 PASS / 修复 / 根因。`RESULT_OK=True` 不是 PASS。门禁未放宽。`T200` / `forceReq_N` 许可未决。采样开销未验证，不得当根因。只允许写「H7 作主因持续被削弱；N=3，仍弱」与「越线像门限附近自然波动」 | 已记录（三轮对照已整理；审阅稿尚未发布） |
+| Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3） | 2026-12-07：同一 S6 配置（`pre_enable_only` / `cb_trace` / `cb_group_mode=default`）独立三轮。R1 `hold_end` 窗长 5.013 s、窗内 max `recv_gap` 0.1699 未 trip、thr0.05 为 23/23 not_blocked；R2 `FAIL_STOP`/`hold_aborted` 窗长 3.991 s、窗内 0.2126 trip、14/14 not_blocked；R3 `hold_end` 窗长 5.007 s、窗内 0.1307 未 trip、18/18 not_blocked；三轮 `recv_ts` 相邻间隙 max ≈0.0503–0.0504 s（无 >0.10）。完整表与预登记口径见 [Stage-1C A-Hold · A3-R8-S6 三轮对照]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %})，本页只作入口 | 验证摘要草稿，**不是**动力学 PASS / 修复 / 根因。`RESULT_OK=True` 不是 PASS。门禁未放宽。`T200` / `forceReq_N` 许可未决。采样开销未验证，不得当根因。只允许写「H7 作主因持续被削弱；N=3，仍弱」与「越线像门限附近自然波动」 | 已记录（三轮对照已整理；2026-12-07 随 PR #15 发布） |
 | 开源许可证审计 | 2026-11-29 只读盘点（`ERRCOUNT=0`，`WARNCOUNT=1`，Editor 未打开）核对了锁定提交、根 LICENSE 哈希与包内声明，并完成三类分类。官方模块根 LICENSE 多为同一份 Apache-2.0（须保留许可证与版权声明），`uuv_sensor_msgs` 为 BSD 3-Clause；`marus2-proto`、部分资产与嵌入文件仍有缺口；Unity / HDRP 受引擎许可约束。详见 [§开源许可证审计](#开源许可证审计) | 只读盘点与分类，**不是**许可证已通过，也**不是**可无条件再分发。不得把全部仓库与资产写成同一许可证已验收。工作区差异只作边界记录。粉色地形、Vulkan 水体警告与 `RNG_CS.compute` 缺 kernel 不归因于许可证 | 已记录（只读分类；存在明确缺口，未验收通过） |
 
 ---
@@ -755,17 +755,20 @@ T200-V16 资产 SHA256 `cb44f16d711ad0a644894245a961a913602a67288a7b1c58eee4405e
 
 左右两路请求推力相同，艏侧保持 0。有已发布短脉冲对照的档位上，持续施力的 `forceReq_N` 与已发布值在打印的 6 位小数上相差 0（`minus_prior=0.000000` N）。0.48、0.72、1.00 没有短脉冲对照，读数落在 T200 近邻区间内、稍高于下沿，只记录、不当作通过。0.06 位于官方零关键点区间（约 −0.09000057 至 +0.10999930），力为 0，这是死区预期，不得当成应当产生推力。对照用的 T200 近邻点来自第 0 段只读关键点乘 9.80665，不是本机对 Unity `AnimationCurve.Evaluate` 的现场重测；曲线数据许可证仍待补，不得写成 Apache-2.0。
 
-| 档位 | 会话 | 左右单路 `forceReq_N`（N） | T200 近邻（N） | 已发布短脉冲（N） | 施力窗（s） | 末段 2 s 前向速度均值（m/s） | 施力窗前向位移 dZ（m） | 三零 | 平台标签 |
+| 档位 | 会话 | 左右 `forceReq_N`（N） | T200 近邻（N） | 短脉冲（N） | 施力窗（s） | 末段 2s velZ（m/s） | 窗内 dZ（m） | 三零 | 平台 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| 0.12 | A | 1.961417 | 1.961330 / 2.451662 | 1.961417 | 9.4000 | 0.018751 | 0.150115 | 已确认 | yes |
-| 0.18 | B | 6.374398 | 6.374322 / 7.354988 | 6.374398 | 9.2800 | 0.060580 | 0.478230 | 未确认 | yes |
-| 0.24 | C | 11.768060 | 11.767980 / 12.748645 | 11.768060 | 9.3399 | 0.110690 | 0.881789 | 已确认 | yes |
-| 0.36 | C | 26.968430 | 26.968287 / 28.439285 | 26.968430 | 9.2800 | 0.248342 | 1.962576 | 已确认 | yes |
-| 0.48 | C | 45.110740 | 45.110590 / 46.581587 | 无 | 9.3800 | 0.407204 | 3.268758 | 已确认 | yes |
-| 0.72 | C | 86.789090 | 86.788853 / 88.259850 | 无 | 9.0800 | 0.749366 | 5.876054 | 已确认 | yes |
-| −0.12 | C | −2.451649 | −2.451662 / −2.451662 | −2.451649 | 9.0600 | −0.022834 | −0.167116 | 已确认 | yes |
-| 0.06 | C | 0.000000 | 0.000000 / 0.000000 | 无 | 9.3200 | −0.000001 | −0.000098 | 已确认 | yes |
-| 1.00 | C | 143.177200 | 143.177090 / 143.667422 | 无 | 9.2200 | 1.195587 | 9.598750 | 已确认 | yes |
+| <span class="nowrap">0.12</span> | A | <span class="nowrap">1.961417</span> | <span class="nowrap">1.961330</span><br><span class="nowrap">2.451662</span> | <span class="nowrap">1.961417</span> | <span class="nowrap">9.4000</span> | <span class="nowrap">0.018751</span> | <span class="nowrap">0.150115</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.18</span> | B | <span class="nowrap">6.374398</span> | <span class="nowrap">6.374322</span><br><span class="nowrap">7.354988</span> | <span class="nowrap">6.374398</span> | <span class="nowrap">9.2800</span> | <span class="nowrap">0.060580</span> | <span class="nowrap">0.478230</span> | <span class="nowrap">未确认</span> | yes |
+| <span class="nowrap">0.24</span> | C | <span class="nowrap">11.768060</span> | <span class="nowrap">11.767980</span><br><span class="nowrap">12.748645</span> | <span class="nowrap">11.768060</span> | <span class="nowrap">9.3399</span> | <span class="nowrap">0.110690</span> | <span class="nowrap">0.881789</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.36</span> | C | <span class="nowrap">26.968430</span> | <span class="nowrap">26.968287</span><br><span class="nowrap">28.439285</span> | <span class="nowrap">26.968430</span> | <span class="nowrap">9.2800</span> | <span class="nowrap">0.248342</span> | <span class="nowrap">1.962576</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.48</span> | C | <span class="nowrap">45.110740</span> | <span class="nowrap">45.110590</span><br><span class="nowrap">46.581587</span> | 无 | <span class="nowrap">9.3800</span> | <span class="nowrap">0.407204</span> | <span class="nowrap">3.268758</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.72</span> | C | <span class="nowrap">86.789090</span> | <span class="nowrap">86.788853</span><br><span class="nowrap">88.259850</span> | 无 | <span class="nowrap">9.0800</span> | <span class="nowrap">0.749366</span> | <span class="nowrap">5.876054</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">−0.12</span> | C | <span class="nowrap">−2.451649</span> | <span class="nowrap">−2.451662</span><br><span class="nowrap">−2.451662</span> | <span class="nowrap">−2.451649</span> | <span class="nowrap">9.0600</span> | <span class="nowrap">−0.022834</span> | <span class="nowrap">−0.167116</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.06</span> | C | <span class="nowrap">0.000000</span> | <span class="nowrap">0.000000</span><br><span class="nowrap">0.000000</span> | 无 | <span class="nowrap">9.3200</span> | <span class="nowrap">−0.000001</span> | <span class="nowrap">−0.000098</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">1.00</span> | C | <span class="nowrap">143.177200</span> | <span class="nowrap">143.177090</span><br><span class="nowrap">143.667422</span> | 无 | <span class="nowrap">9.2200</span> | <span class="nowrap">1.195587</span> | <span class="nowrap">9.598750</span> | <span class="nowrap">已确认</span> | yes |
+{: .force-compare }
+
+表头缩写（仅排版，含义不变）：**短脉冲** = 已发布短脉冲；**末段 2s velZ** = 末段 2 s 前向速度均值；**窗内 dZ** = 施力窗前向位移 dZ；**平台** = 平台标签（方案建议，不是验收）。T200 近邻上下沿改为两行显示；数字与「已确认 / 未确认」加 nowrap，避免中间断行，必要时整表横向滚动。**数字与含义未改。**
 
 施力窗按 CSV 实际 `force_before` / `force_after` 起止计算，约 9.06–9.40 s，**不要写成 10.0 s**。位移取该档施力窗内的 `dZ`（生产日志打印值）。0.06 档的位移与末段速度都接近零；这里的平台标签 `yes` 只表示近零平坦，不是有推力巡航。平台标签均为方案建议，不是验收。
 
@@ -1108,9 +1111,9 @@ SHA256 均写全 64 位。原始日志已审阅，不附带个人路径发布。
 
 [Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %})
 
-2026-12-07 在同一 S6 测量配置下完成 R3，并与 R1/R2 离线对照。R3 保持窗 11:44:54.887–11:44:59.894 CST，窗长 5.007 s，`hold_end`，窗内 max `recv_gap` 0.130696 s（未 trip）；thr 0.05 为 18/18 not_blocked。【本机实测】+【云端电脑离线】
+2026-12-07 在同一 S6 测量配置下完成 R3，并与 R1/R2 离线对照。R3 保持窗 11:44:54.887–11:44:59.894 CST（UTC+8），窗长 5.007 s，`hold_end`，窗内 max `recv_gap` 0.130696 s（未 trip）；thr 0.05 为 18/18 not_blocked。【本机实测】+【云端电脑离线】
 
-按预登记口径只写：三次独立观察一致，迟到时互斥组基本空着，H7 作主因持续被削弱，N=3 仍弱；越线与否像门限附近自然波动，三轮仍不足以定规律。本稿是验证摘要草稿，**发布需另批**。
+按预登记口径只写：三次独立观察一致，迟到时互斥组基本空着，H7 作主因持续被削弱，N=3 仍弱；越线与否像门限附近自然波动，三轮仍不足以定规律。本节对应的专页是验证摘要草稿，已于 2026-12-07 随 PR #15 发布；发布不是动力学 PASS，门禁未放宽。
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 时区标注见各专节 · 历史验证记录、公式与历史数值仍为 2026-11-24 交接基线，未改写原记录值 · 阶段 1 测试场景运动验收全文、GNSS 三项结论、推进转向离散短脉冲、IMU / LiDAR 与 TF 树核验及方案 A、开源许可证审计均保持已发布正文与旧锚点 · 2026-11-30 对称持续施力对照专节保持为当时的描述性对照，并补记指向 2026-12-02 修订版的交叉引用，不改写原第 2 段失败即停结论 · 记录器局部验证的历史结论保持原样，仅把当时的升级脚本写全名，以免与修订版 rev-20261202-1220 混淆 · 2026-12-02 记录器修订版专节保持原验收正文，仅在「本项尚未覆盖」末尾加历史状态说明 · 2026-12-03 增补表观纵荡阻尼辨识入口专节并指向独立页面 · 2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口专节并指向独立页面 · 状态: 审阅稿，尚未发布。不是动力学 / 完整曲线 / 许可证通过，也不回写 Prefab，也不表示记录器全部问题已关闭
+**页面元数据**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 时区标注见各专节 · 历史验证记录、公式与历史数值仍为 2026-11-24 交接基线，未改写原记录值 · 阶段 1 测试场景运动验收全文、GNSS 三项结论、推进转向离散短脉冲、IMU / LiDAR 与 TF 树核验及方案 A、开源许可证审计均保持已发布正文与旧锚点 · 2026-11-30 对称持续施力对照专节保持为当时的描述性对照，并补记指向 2026-12-02 修订版的交叉引用，不改写原第 2 段失败即停结论 · 记录器局部验证的历史结论保持原样，仅把当时的升级脚本写全名，以免与修订版 rev-20261202-1220 混淆 · 2026-12-02 记录器修订版专节保持原验收正文，仅在「本项尚未覆盖」末尾加历史状态说明 · 2026-12-03 增补表观纵荡阻尼辨识入口专节并指向独立页面 · 2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口专节并指向独立页面 · 状态: 已发布（2026-12-07，PR #15）。不是动力学 / 完整曲线 / 许可证通过，也不回写 Prefab，也不表示记录器全部问题已关闭

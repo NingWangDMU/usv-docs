@@ -43,6 +43,7 @@
   text-align: center;
   overflow-x: auto;
 }
+
 .formula > math { display: none; }
 .formula-html { margin: 0; font-size: 1.25em; }
 .formula-html sub { font-size: 0.75em; }
@@ -80,9 +81,279 @@
     white-space: nowrap;
     max-width: calc(100vw - 3.5rem);
   }
-  
+
   .site-header {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
   }
+}
+
+// Tables: let long inline code (SHA256, identifiers, paths) wrap inside
+// cells instead of forcing the whole table into horizontal scroll and
+// squeezing short columns. Only wrapping changes; no content is hidden.
+.main-content td code,
+.main-content th code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+// Theme default is min-width 7.5rem per cell. Multi-column evidence
+// tables still overflow a 1280px content pane at 4.5rem; tighten further
+// and let long headers wrap. First column stays a bit wider for labels.
+.main-content table {
+  font-size: 0.92em;
+}
+
+.main-content td,
+.main-content th {
+  min-width: 3.25rem;
+  padding: 0.4rem 0.55rem;
+  // Prefer not breaking CJK mid-glyph or digit runs mid-number.
+  // Long Latin identifiers still wrap via overflow-wrap at soft points;
+  // SHA256 etc. keep wrapping through the code rule above. Wide tables
+  // may scroll horizontally instead of squeezing tokens apart.
+  overflow-wrap: break-word;
+  word-break: keep-all;
+  hyphens: none;
+  vertical-align: top;
+}
+
+.main-content td:first-child,
+.main-content th:first-child {
+  min-width: 6rem;
+}
+
+// Make the theme's horizontal scroll region easier to notice when a
+// wide table still exceeds the pane (scrollbar + light edge cue).
+.main-content .table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  border: 1px solid rgba(11, 12, 17, 0.1);
+  background-color: #fff;
+}
+
+.main-content .table-wrapper::-webkit-scrollbar {
+  height: 10px;
+}
+
+.main-content .table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(11, 12, 17, 0.28);
+  border-radius: 5px;
+}
+
+// Prefer breaking long nav / TOC titles at spaces or middle dots, not
+// inside hyphenated experiment IDs like A3-R8-S6 when width allows.
+.nav-list-link,
+.main-content .text-delta + ul a,
+.main-content dt a {
+  hyphens: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+// Keep Latin/digit experiment IDs from splitting on ASCII hyphens when
+// the surrounding Chinese title wraps.
+.nowrap-id {
+  white-space: nowrap;
+}
+
+// Hard nowrap for evidence digits / short status labels in wide tables.
+.main-content .nowrap {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+// Stage / title fragments that must stay on one line inside narrow cells.
+// td { overflow-wrap: break-word } is inherited and can still split CJK
+// mid-glyph when the cell is narrower than the phrase; override it here
+// with higher specificity and an inline-block box.
+.main-content td .nowrap-phrase,
+.main-content .nowrap-phrase {
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  display: inline-block;
+  max-width: none;
+}
+
+
+// Roadmap "开发阶段": width 100% (no rem floor). Pass8 real Chrome kept
+// 闭环 / five columns / headers / keep-all, but the date range in
+// 验收要点 split after "2026-" and stage-1 row height was ~312px.
+// Pass9: slightly give width to 验收要点 from 阶段 / 交付 so the
+// nowrap date range and four-item list lay flatter; tighten .cell-list
+// without going unreadable. 阶段 9rem still fits nowrap "1. 原版最小闭环"
+// (~117px with padding); "0. 基础环境与工程获取" may wrap at <wbr>.
+// 交付 7.25rem stays above pass7 ~100px so 「工程/记录」wrap at <wbr>.
+// Remainder goes to 验收要点. 状态 stays nowrap. Do not inherit td
+// break-word. Do not change .force-compare.
+.main-content table.roadmap-stages {
+  table-layout: fixed;
+  width: 100%;
+  max-width: 100%;
+  // Theme default is border-collapse: separate; the spacing ate ~12px
+  // that should go to 验收要点, and with scrollbar-gutter: stable the
+  // wrapper reported a spurious 14px horizontal overflow.
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.main-content .table-wrapper:has(table.roadmap-stages) {
+  scrollbar-gutter: auto;
+}
+
+.main-content table.roadmap-stages th:nth-child(2),
+.main-content table.roadmap-stages td:nth-child(2),
+.main-content table.roadmap-stages th:nth-child(3),
+.main-content table.roadmap-stages td:nth-child(3),
+.main-content table.roadmap-stages th:nth-child(4),
+.main-content table.roadmap-stages td:nth-child(4) {
+  min-width: 0;
+}
+
+.main-content table.roadmap-stages th:first-child,
+.main-content table.roadmap-stages td:first-child {
+  width: 9rem;
+  min-width: 9rem;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  overflow: visible;
+}
+
+.main-content table.roadmap-stages th:nth-child(2),
+.main-content table.roadmap-stages td:nth-child(2) {
+  // 内容: lists need enough width to stay relatively flat (t936u),
+  // not a tall stack of mid-phrase wraps. Still narrower than 验收要点.
+  // 9.5rem leaves ~10.75rem for 验收要点 in a 724px pane.
+  width: 9.5rem;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.main-content table.roadmap-stages th:nth-child(3),
+.main-content table.roadmap-stages td:nth-child(3) {
+  // 交付 is short; 7.25rem (116px) stays above pass7 (~100px) so
+  // 「工程/记录」can wrap at <wbr> without mid-glyph breaks, and
+  // yields ~12px to 验收要点.
+  width: 7.25rem;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.main-content table.roadmap-stages th:nth-child(4),
+.main-content table.roadmap-stages td:nth-child(4) {
+  // 验收要点 takes the remainder (pass8 ~182px; pass9 aims ~210px+)
+  // so the nowrap date range can stay one token and the four-item
+  // list can be read in fewer lines, without overflowing the pane.
+  width: auto;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.main-content table.roadmap-stages th:nth-child(5),
+.main-content table.roadmap-stages td:nth-child(5) {
+  width: 7rem;
+  min-width: 7rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.main-content table.roadmap-stages ul.cell-list {
+  margin: 0;
+  padding: 0 0 0 1em;
+  list-style-type: disc;
+}
+
+.main-content table.roadmap-stages ul.cell-list li {
+  margin: 0.08em 0;
+  padding: 0;
+  line-height: 1.35;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+// Keep date ranges and section-link titles in 验收要点 as one token
+// (ASCII hyphens otherwise wrap mid-date). If the token is wider than
+// the remaining space on a line, the whole box moves to the next line.
+// Scoped here so global .nowrap in .force-compare is unchanged.
+.main-content table.roadmap-stages .nowrap {
+  display: inline-block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  max-width: none;
+}
+
+// Symmetric continuous-thrust compare (verification): 10 numeric-ish columns.
+// Fit a 1280 content pane (~724px) so 平台 is visible; digits stay nowrap.
+.main-content table.force-compare {
+  table-layout: fixed;
+  width: 45rem;
+  font-size: 0.86em;
+}
+
+.main-content table.force-compare th,
+.main-content table.force-compare td {
+  min-width: 0;
+  padding: 0.35rem 0.4rem;
+}
+
+.main-content table.force-compare th:nth-child(1),
+.main-content table.force-compare td:nth-child(1) { width: 3.6rem; }
+.main-content table.force-compare th:nth-child(2),
+.main-content table.force-compare td:nth-child(2) { width: 2.6rem; }
+.main-content table.force-compare th:nth-child(3),
+.main-content table.force-compare td:nth-child(3) { width: 5.6rem; }
+.main-content table.force-compare th:nth-child(4),
+.main-content table.force-compare td:nth-child(4) { width: 5.6rem; }
+.main-content table.force-compare th:nth-child(5),
+.main-content table.force-compare td:nth-child(5) { width: 4.4rem; }
+.main-content table.force-compare th:nth-child(6),
+.main-content table.force-compare td:nth-child(6) { width: 4rem; }
+.main-content table.force-compare th:nth-child(7),
+.main-content table.force-compare td:nth-child(7) { width: 5rem; }
+.main-content table.force-compare th:nth-child(8),
+.main-content table.force-compare td:nth-child(8) { width: 4rem; }
+.main-content table.force-compare th:nth-child(9),
+.main-content table.force-compare td:nth-child(9) { width: 3.4rem; }
+.main-content table.force-compare th:nth-child(10),
+.main-content table.force-compare td:nth-child(10) { width: 2.8rem; }
+
+// Layout polish: diagrams, code panes, status/callout boxes.
+.diagram {
+  padding: 0.25rem 0 0.5rem;
+}
+
+.legend {
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(11, 12, 17, 0.08);
+  border-radius: 4px;
+  background: rgba(11, 12, 17, 0.02);
+}
+
+.main-content div.highlighter-rouge,
+.main-content figure.highlight {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.main-content .important,
+.main-content .warning,
+.main-content .note {
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.main-content .metadata {
+  line-height: 1.55;
 }
