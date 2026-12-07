@@ -25,7 +25,10 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/dynamics-rev-20261202-1220.md %}">表观纵荡阻尼辨识（rev-20261202-1220）</a></dt>
 <dd>阶段 A 冻结基线、阶段 B 首轮纵荡套件、定向补采、阶段 C 离线重算与两项机理只读诊断。记录门禁与表观系数，不是动力学及格，也不回写 Prefab</dd>
+
+<dt><a href="{% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %}">Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）</a></dt>
+<dd>S6 回调组诊断三轮重复摘要：pre_enable_only；H7 覆盖分类与越线波动。验证摘要草稿，不是动力学 PASS，也不放宽门禁</dd>
 </dl>
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-12-03，Asia/Shanghai（UTC+8） · 状态: 审阅稿，尚未发布。增补表观纵荡阻尼辨识入口（记录门禁与表观系数，不是动力学 / 完整曲线 / 许可证通过，也不回写 Prefab）
+**页面元数据**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 状态: 审阅稿，尚未发布。增补表观纵荡阻尼辨识入口；2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口（验证摘要草稿，尚未发布；不是动力学 PASS，也不放宽门禁）
