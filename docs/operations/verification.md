@@ -757,17 +757,17 @@ T200-V16 资产 SHA256 `cb44f16d711ad0a644894245a961a913602a67288a7b1c58eee4405e
 
 | 档位 | 会话 | 左右 `forceReq_N`（N） | T200 近邻（N） | 短脉冲（N） | 施力窗（s） | 末段 2s velZ（m/s） | 窗内 dZ（m） | 三零 | 平台 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| 0.12 | A | 1.961417 | 1.961330<br>2.451662 | 1.961417 | 9.4000 | 0.018751 | 0.150115 | 已确认 | yes |
-| 0.18 | B | 6.374398 | 6.374322<br>7.354988 | 6.374398 | 9.2800 | 0.060580 | 0.478230 | 未确认 | yes |
-| 0.24 | C | 11.768060 | 11.767980<br>12.748645 | 11.768060 | 9.3399 | 0.110690 | 0.881789 | 已确认 | yes |
-| 0.36 | C | 26.968430 | 26.968287<br>28.439285 | 26.968430 | 9.2800 | 0.248342 | 1.962576 | 已确认 | yes |
-| 0.48 | C | 45.110740 | 45.110590<br>46.581587 | 无 | 9.3800 | 0.407204 | 3.268758 | 已确认 | yes |
-| 0.72 | C | 86.789090 | 86.788853<br>88.259850 | 无 | 9.0800 | 0.749366 | 5.876054 | 已确认 | yes |
-| −0.12 | C | −2.451649 | −2.451662<br>−2.451662 | −2.451649 | 9.0600 | −0.022834 | −0.167116 | 已确认 | yes |
-| 0.06 | C | 0.000000 | 0.000000<br>0.000000 | 无 | 9.3200 | −0.000001 | −0.000098 | 已确认 | yes |
-| 1.00 | C | 143.177200 | 143.177090<br>143.667422 | 无 | 9.2200 | 1.195587 | 9.598750 | 已确认 | yes |
+| <span class="nowrap">0.12</span> | A | <span class="nowrap">1.961417</span> | <span class="nowrap">1.961330</span><br><span class="nowrap">2.451662</span> | <span class="nowrap">1.961417</span> | <span class="nowrap">9.4000</span> | <span class="nowrap">0.018751</span> | <span class="nowrap">0.150115</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.18</span> | B | <span class="nowrap">6.374398</span> | <span class="nowrap">6.374322</span><br><span class="nowrap">7.354988</span> | <span class="nowrap">6.374398</span> | <span class="nowrap">9.2800</span> | <span class="nowrap">0.060580</span> | <span class="nowrap">0.478230</span> | <span class="nowrap">未确认</span> | yes |
+| <span class="nowrap">0.24</span> | C | <span class="nowrap">11.768060</span> | <span class="nowrap">11.767980</span><br><span class="nowrap">12.748645</span> | <span class="nowrap">11.768060</span> | <span class="nowrap">9.3399</span> | <span class="nowrap">0.110690</span> | <span class="nowrap">0.881789</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.36</span> | C | <span class="nowrap">26.968430</span> | <span class="nowrap">26.968287</span><br><span class="nowrap">28.439285</span> | <span class="nowrap">26.968430</span> | <span class="nowrap">9.2800</span> | <span class="nowrap">0.248342</span> | <span class="nowrap">1.962576</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.48</span> | C | <span class="nowrap">45.110740</span> | <span class="nowrap">45.110590</span><br><span class="nowrap">46.581587</span> | 无 | <span class="nowrap">9.3800</span> | <span class="nowrap">0.407204</span> | <span class="nowrap">3.268758</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.72</span> | C | <span class="nowrap">86.789090</span> | <span class="nowrap">86.788853</span><br><span class="nowrap">88.259850</span> | 无 | <span class="nowrap">9.0800</span> | <span class="nowrap">0.749366</span> | <span class="nowrap">5.876054</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">−0.12</span> | C | <span class="nowrap">−2.451649</span> | <span class="nowrap">−2.451662</span><br><span class="nowrap">−2.451662</span> | <span class="nowrap">−2.451649</span> | <span class="nowrap">9.0600</span> | <span class="nowrap">−0.022834</span> | <span class="nowrap">−0.167116</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">0.06</span> | C | <span class="nowrap">0.000000</span> | <span class="nowrap">0.000000</span><br><span class="nowrap">0.000000</span> | 无 | <span class="nowrap">9.3200</span> | <span class="nowrap">−0.000001</span> | <span class="nowrap">−0.000098</span> | <span class="nowrap">已确认</span> | yes |
+| <span class="nowrap">1.00</span> | C | <span class="nowrap">143.177200</span> | <span class="nowrap">143.177090</span><br><span class="nowrap">143.667422</span> | 无 | <span class="nowrap">9.2200</span> | <span class="nowrap">1.195587</span> | <span class="nowrap">9.598750</span> | <span class="nowrap">已确认</span> | yes |
 
-表头缩写（仅排版，含义不变）：**短脉冲** = 已发布短脉冲；**末段 2s velZ** = 末段 2 s 前向速度均值；**窗内 dZ** = 施力窗前向位移 dZ；**平台** = 平台标签（方案建议，不是验收）。T200 近邻上下沿改为两行显示，数字未改。
+表头缩写（仅排版，含义不变）：**短脉冲** = 已发布短脉冲；**末段 2s velZ** = 末段 2 s 前向速度均值；**窗内 dZ** = 施力窗前向位移 dZ；**平台** = 平台标签（方案建议，不是验收）。T200 近邻上下沿改为两行显示；数字与「已确认 / 未确认」加 nowrap，避免中间断行，必要时整表横向滚动。**数字与含义未改。**
 
 施力窗按 CSV 实际 `force_before` / `force_after` 起止计算，约 9.06–9.40 s，**不要写成 10.0 s**。位移取该档施力窗内的 `dZ`（生产日志打印值）。0.06 档的位移与末段速度都接近零；这里的平台标签 `yes` 只表示近零平坦，不是有推力巡航。平台标签均为方案建议，不是验收。
 
