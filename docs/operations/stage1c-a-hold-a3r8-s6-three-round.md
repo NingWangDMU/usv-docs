@@ -120,7 +120,7 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 ## 6. NOTE（简写）
 
 - 编排器控制台在 trace 写完后出现过 `Destroyable` 类异常（R1 也有）——NOTE，【未验证】。
-- 适配器 SIGINT 后端口约 6 s 释放，进程暮留约 1–2 分钟再退出（R1/R2/R3 同类）——NOTE。【本机实测】
+- 适配器 SIGINT 后端口约 6 s 释放，进程残留约 1–2 分钟再退出（R1/R2/R3 同类）——NOTE。【本机实测】
 - Unity `dvl_probe` 行数 0（三轮相同）——NOTE。【本机实测】
 - R3 `pwm_cadence` 的 `send_gap` 几乎全空，不影响门禁用的 `recv_gap`——NOTE。【云端电脑离线】
 - `T200` / `forceReq_N` 许可仍未决；**不得**拿本页结果绕过。【方案建议】
