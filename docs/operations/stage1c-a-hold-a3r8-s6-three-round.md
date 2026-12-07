@@ -1,5 +1,5 @@
 ---
-title: Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）
+title: Stage-1C A-Hold · A3‑R8‑S6 三轮对照（R1/R2/R3）
 parent: 运行与验收
 nav_order: 5
 last_modified_date: 2026-12-07
@@ -7,7 +7,7 @@ description: S6 回调组诊断三轮重复（R1/R2/R3）验证摘要；pre_enab
 permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 ---
 
-# Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）
+# Stage-1C A-Hold · A3‑R8‑S6 三轮对照（R1/R2/R3）
 {: .no_toc }
 
 ## 目录

@@ -33,7 +33,7 @@ permalink: /
 - 对称持续施力对照已记录
 - 记录器修订版 rev-20261202-1220 已完成本机四道验收
 - 表观纵荡阻尼辨识已记录正式干净衰减 136 点与双向交叉验证
-- 2026-12-07 又记录了 [Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %})（验证摘要草稿，不是动力学 PASS）
+- 2026-12-07 又记录了 [Stage-1C A-Hold · A3‑R8‑S6 三轮对照（R1/R2/R3）]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %})（验证摘要草稿，不是动力学 PASS）
 
 以上都**不是**动力学 / 完整曲线 / 许可证通过，也不表示记录器全部问题已关闭，也不回写 Prefab。
 
@@ -92,7 +92,7 @@ permalink: /
 - [可复现操作]({% link docs/operations/procedures.md %}) - 启动适配器、WASD控制、测试场景运动、GNSS、推进短脉冲、IMU / LiDAR / TF 与对称持续施力对照的已完成记录
 - [已有验证结果]({% link docs/operations/verification.md %}) - 历史验证记录、单位换算、测试场景运动验收、GNSS 三项结论、推进与转向离散短脉冲、IMU / LiDAR 与 TF 树核验、开源许可证审计、对称持续施力对照、记录器修订版 rev-20261202-1220、表观纵荡阻尼辨识入口、S6 三轮对照入口
 - [表观纵荡阻尼辨识（rev-20261202-1220）]({% link docs/operations/dynamics-rev-20261202-1220.md %}) - 阶段 A 冻结、阶段 B 首轮纵荡套件、定向补采与阶段 C 离线重算（记录门禁与表观系数，不是动力学及格）
-- [Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %}) - S6 回调组诊断三轮重复摘要（验证草稿；不是动力学 PASS，也不放宽门禁）
+- [Stage-1C A-Hold · A3‑R8‑S6 三轮对照（R1/R2/R3）]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %}) - S6 回调组诊断三轮重复摘要（验证草稿；不是动力学 PASS，也不放宽门禁）
 
 ### ⚠️ 问题与记录
 - [已知问题清单]({% link docs/issues/known-issues.md %}) - 渲染异常、GNSS / IMU 频率与设定不一致、数值正确性无法核验、推进曲线与动力学精度未验收、官方示例默认 TF 树不含根边、开源许可证未全部核实；速度 / 位移已记录但精度未评价
