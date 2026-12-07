@@ -168,7 +168,14 @@
 }
 
 // Stage / title fragments that must stay on one line inside narrow cells.
+// td { overflow-wrap: break-word } is inherited and can still split CJK
+// mid-glyph when the cell is narrower than the phrase; override it here
+// with higher specificity and an inline-block box.
+.main-content td .nowrap-phrase,
 .main-content .nowrap-phrase {
   white-space: nowrap;
   word-break: keep-all;
+  overflow-wrap: normal;
+  display: inline-block;
+  max-width: none;
 }
