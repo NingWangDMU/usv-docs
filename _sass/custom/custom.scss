@@ -181,9 +181,109 @@
 }
 
 
-// Roadmap "开发阶段" table only: give the stage-name column a little more
-// room. Other tables keep the general 6rem first-column minimum.
-.main-content table.roadmap-stages td:first-child,
-.main-content table.roadmap-stages th:first-child {
-  min-width: 11rem;
+// Roadmap "开发阶段": keep stage-1 phrase ("原版最小闭环") on one line via
+// nowrap-phrase + U+2060 in markdown; size columns so a 1280px pane shows
+// 验收要点 and 状态 without needing a wide first column (11rem was ~176px).
+.main-content table.roadmap-stages {
+  table-layout: fixed;
+  width: max(100%, 46rem);
+}
+
+.main-content table.roadmap-stages th,
+.main-content table.roadmap-stages td {
+  min-width: 0;
+}
+
+.main-content table.roadmap-stages th:nth-child(1),
+.main-content table.roadmap-stages td:nth-child(1) {
+  width: 18%;
+  min-width: 7.5rem; // floor ≈ "1. 原版最小闭环" + padding
+}
+
+.main-content table.roadmap-stages th:nth-child(2),
+.main-content table.roadmap-stages td:nth-child(2) {
+  width: 22%;
+}
+
+.main-content table.roadmap-stages th:nth-child(3),
+.main-content table.roadmap-stages td:nth-child(3) {
+  width: 16%;
+}
+
+.main-content table.roadmap-stages th:nth-child(4),
+.main-content table.roadmap-stages td:nth-child(4) {
+  width: 30%;
+}
+
+.main-content table.roadmap-stages th:nth-child(5),
+.main-content table.roadmap-stages td:nth-child(5) {
+  width: 14%;
+  min-width: 4.5rem;
+  white-space: nowrap;
+}
+
+// Symmetric continuous-thrust compare (verification): 10 numeric-ish columns.
+// Fit a 1280 content pane (~724px) so 平台 is visible; digits stay nowrap.
+.main-content table.force-compare {
+  table-layout: fixed;
+  width: 45rem;
+  font-size: 0.86em;
+}
+
+.main-content table.force-compare th,
+.main-content table.force-compare td {
+  min-width: 0;
+  padding: 0.35rem 0.4rem;
+}
+
+.main-content table.force-compare th:nth-child(1),
+.main-content table.force-compare td:nth-child(1) { width: 3.6rem; }
+.main-content table.force-compare th:nth-child(2),
+.main-content table.force-compare td:nth-child(2) { width: 2.6rem; }
+.main-content table.force-compare th:nth-child(3),
+.main-content table.force-compare td:nth-child(3) { width: 5.6rem; }
+.main-content table.force-compare th:nth-child(4),
+.main-content table.force-compare td:nth-child(4) { width: 5.6rem; }
+.main-content table.force-compare th:nth-child(5),
+.main-content table.force-compare td:nth-child(5) { width: 4.4rem; }
+.main-content table.force-compare th:nth-child(6),
+.main-content table.force-compare td:nth-child(6) { width: 4rem; }
+.main-content table.force-compare th:nth-child(7),
+.main-content table.force-compare td:nth-child(7) { width: 5rem; }
+.main-content table.force-compare th:nth-child(8),
+.main-content table.force-compare td:nth-child(8) { width: 4rem; }
+.main-content table.force-compare th:nth-child(9),
+.main-content table.force-compare td:nth-child(9) { width: 3.4rem; }
+.main-content table.force-compare th:nth-child(10),
+.main-content table.force-compare td:nth-child(10) { width: 2.8rem; }
+
+// Layout polish: diagrams, code panes, status/callout boxes.
+.diagram {
+  padding: 0.25rem 0 0.5rem;
+}
+
+.legend {
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(11, 12, 17, 0.08);
+  border-radius: 4px;
+  background: rgba(11, 12, 17, 0.02);
+}
+
+.main-content div.highlighter-rouge,
+.main-content figure.highlight {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.main-content .important,
+.main-content .warning,
+.main-content .note {
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.main-content .metadata {
+  line-height: 1.55;
 }
