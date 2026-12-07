@@ -19,10 +19,10 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 ---
 
 {: .warning }
-本稿是 **GitHub Pages 文档站** `NingWangDMU/usv-docs`（[https://ningwangdmu.github.io/usv-docs/](https://ningwangdmu.github.io/usv-docs/)）的**验证摘要草稿**，供审阅。**发布需另批**。审阅本稿不等于批准合并 `main`、触发 GitHub Pages，或放宽任何门禁。本页不是打开页面时的实时复查，也**不是**动力学 / 完整曲线 / 许可证通过。
+本页是 **GitHub Pages 文档站** `NingWangDMU/usv-docs`（[https://ningwangdmu.github.io/usv-docs/](https://ningwangdmu.github.io/usv-docs/)）上的**验证摘要草稿**，已于 2026-12-07（UTC+8）随 PR #15 发布到本站。发布不等于放宽任何门禁，也不等于批准新的采集。本页不是打开页面时的实时复查，也**不是**动力学 / 完整曲线 / 许可证通过。
 
 {: .note }
-**现网核对（2026-12-07，CST UTC+8）**：线上站与仓库 `main`（tip `9bd1066b…`，已合并 PR #14 表观纵荡阻尼辨识）**尚未**发布 Stage-1C A-Hold / A3-R8-S6 / R1 / R2 / R3 专页；本页为首次补记。【云端电脑离线】
+**首次补记背景（2026-12-07，UTC+8）**：起草本页时，线上站与仓库 `main`（tip `9bd1066b…`，已合并 PR #14 表观纵荡阻尼辨识）尚无 Stage-1C A-Hold / A3-R8-S6 / R1 / R2 / R3 专页；本页为首次补记，其后随 PR #15（合并提交 `6fcd179f`）发布。【云端电脑离线】
 
 路径占位：`$HOME`、`$MARUS_COPY=$HOME/usv-projects/marus2-example-a3r6`、`$ROS2_WS`、`$RECORDS`。正文不写死个人主目录。
 
@@ -141,7 +141,7 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 工程对照路径：`$MARUS_COPY`、`$ROS2_WS`、`$RECORDS`、`$HOME/stage1c_a_hold_a3r8_s6r3*`。
 
 {: .important }
-阶段 1 总体仍保持进行中。本页是已整理的验证摘要草稿，**不授权**新的采集、**不批准**发布本页，也不把三轮观察写成根因或修复。
+阶段 1 总体仍保持进行中。本页是已整理的验证摘要草稿（已随 PR #15 发布），**不授权**新的采集，也不把三轮观察写成根因或修复。
 
 {: .metadata }
-**页面元数据**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 状态: 审阅稿，尚未发布 · 线上站 `main` tip `9bd1066b`（PR #14 表观纵荡阻尼辨识）尚无本专页 · 证据截止 R3-17 离线报告
+**页面元数据**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 状态: 已发布（2026-12-07，PR #15） · 起草时线上站 `main` tip 为 `9bd1066b`（PR #14 表观纵荡阻尼辨识），尚无本专页 · 证据截止 R3-17 离线报告
