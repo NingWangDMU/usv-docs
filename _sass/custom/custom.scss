@@ -181,11 +181,14 @@
 }
 
 
-// Roadmap "开发阶段": fit the table to the content pane (width: 100%,
-// no rem floor). First column is 11rem so "1. 原版最小闭环" stays on one
-// line (pass5 real Chrome ~176px). Mid columns may wrap; 状态 stays visible.
-// Keep markdown U+2060 + inline nowrap-phrase (pass4/pass5). Do not shrink
-// the first column with min-width: 0 — table-layout:fixed ignored that.
+// Roadmap "开发阶段": width 100% (no rem floor). Narrow sparse columns
+// (内容 / 交付) and give the remainder to 验收要点 + 状态 so both headers
+// stay on-screen at 1280. First column is just wide enough for the
+// nowrap phrase "1. 原版最小闭环" (10rem ≈ 160px; not the pass6 7.5rem
+// floor that let real Chrome split 闭/环). The first column itself is
+// NOT nowrap, so "0. 基础环境与工程获取" may wrap at keep-all boundaries.
+// Phrase integrity still comes from span nowrap + U+2060 + overflow-wrap
+// normal on the cell (do not inherit td { overflow-wrap: break-word }).
 .main-content table.roadmap-stages {
   table-layout: fixed;
   width: 100%;
@@ -202,24 +205,29 @@
 
 .main-content table.roadmap-stages th:first-child,
 .main-content table.roadmap-stages td:first-child {
-  width: 11rem;
-  min-width: 11rem;
-  // Override inherited td { overflow-wrap: break-word }, which still
-  // split 「闭 / 环」 in real Chrome when the cell was ~120–130px.
-  white-space: nowrap;
+  width: 10rem;
+  min-width: 10rem;
+  white-space: normal;
   overflow-wrap: normal;
   word-break: keep-all;
   overflow: visible;
 }
 
+// 内容 / 交付: slim; body text wraps at phrase boundaries, not mid-glyph.
 .main-content table.roadmap-stages th:nth-child(2),
 .main-content table.roadmap-stages td:nth-child(2) {
-  width: 18%;
+  width: 6.75rem;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .main-content table.roadmap-stages th:nth-child(3),
 .main-content table.roadmap-stages td:nth-child(3) {
-  width: 14%;
+  width: 6rem;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 // 验收要点 takes the remainder and may wrap; do not nowrap this column.
@@ -228,12 +236,13 @@
   width: auto;
   white-space: normal;
   overflow-wrap: break-word;
+  word-break: keep-all;
 }
 
 .main-content table.roadmap-stages th:nth-child(5),
 .main-content table.roadmap-stages td:nth-child(5) {
-  width: 6.5rem;
-  min-width: 6.5rem;
+  width: 7rem;
+  min-width: 7rem;
   white-space: nowrap;
 }
 
