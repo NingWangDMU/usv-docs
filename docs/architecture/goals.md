@@ -22,7 +22,7 @@ nav_exclude: true
 | `#项目分类` | [项目总览 §项目分类]({% link docs/architecture/overview.md %}#项目分类) |
 | `#开发阶段` | [阶段路线与进度 §开发阶段]({% link docs/architecture/roadmap.md %}#开发阶段) |
 | `#下一步` | [阶段路线与进度 §下一步]({% link docs/architecture/roadmap.md %}#下一步) |
-| `#完成标准` | [阶段路线与进度 §完成标准]({% link docs/architecture/roadmap.md %}#完成标准) |
+| `#完成标准` | [阶段路线与进度 §完成标准]({% link docs/architecture/roadmap.md %}#先前工作包的完成标准供对照不是新的待办) |
 | `#约束条件` | [阶段路线与进度 §约束条件]({% link docs/architecture/roadmap.md %}#约束条件) |
 | `#边界说明` | [阶段路线与进度 §边界说明]({% link docs/architecture/roadmap.md %}#边界说明) |
 | `#验证证据` | [阶段路线与进度 §验证证据]({% link docs/architecture/roadmap.md %}#验证证据) |
@@ -50,7 +50,7 @@ nav_exclude: true
     '项目分类': '{{ "/docs/architecture/overview#项目分类" | relative_url }}',
     '开发阶段': '{{ "/docs/architecture/roadmap#开发阶段" | relative_url }}',
     '下一步': '{{ "/docs/architecture/roadmap#下一步" | relative_url }}',
-    '完成标准': '{{ "/docs/architecture/roadmap#完成标准" | relative_url }}',
+    '完成标准': '{{ "/docs/architecture/roadmap#先前工作包的完成标准供对照不是新的待办" | relative_url }}',
     '约束条件': '{{ "/docs/architecture/roadmap#约束条件" | relative_url }}',
     '边界说明': '{{ "/docs/architecture/roadmap#边界说明" | relative_url }}',
     '验证证据': '{{ "/docs/architecture/roadmap#验证证据" | relative_url }}'
