@@ -86,3 +86,26 @@
     padding-right: 0.75rem;
   }
 }
+
+// Tables: let long inline code (SHA256, identifiers, paths) wrap inside
+// cells instead of forcing the whole table into horizontal scroll and
+// squeezing short columns. Only wrapping changes; no content is hidden.
+.main-content td code,
+.main-content th code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+// The theme gives every cell min-width 7.5rem, so tables with 6+ columns
+// overflow the content area. Use a smaller floor for data cells.
+.main-content td,
+.main-content th {
+  min-width: 4.5rem;
+}
+
+// Keep the first (label) column readable so item / stage names are not
+// broken into one or two characters per line.
+.main-content td:first-child,
+.main-content th:first-child {
+  min-width: 8.5rem;
+}
