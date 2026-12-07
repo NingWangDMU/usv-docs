@@ -179,3 +179,11 @@
   display: inline-block;
   max-width: none;
 }
+
+
+// Roadmap "开发阶段" table only: give the stage-name column a little more
+// room. Other tables keep the general 6rem first-column minimum.
+.main-content table.roadmap-stages td:first-child,
+.main-content table.roadmap-stages th:first-child {
+  min-width: 11rem;
+}
