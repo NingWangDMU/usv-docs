@@ -43,6 +43,7 @@
   text-align: center;
   overflow-x: auto;
 }
+
 .formula > math { display: none; }
 .formula-html { margin: 0; font-size: 1.25em; }
 .formula-html sub { font-size: 0.75em; }
@@ -80,7 +81,7 @@
     white-space: nowrap;
     max-width: calc(100vw - 3.5rem);
   }
-  
+
   .site-header {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
@@ -96,16 +97,61 @@
   word-break: break-word;
 }
 
-// The theme gives every cell min-width 7.5rem, so tables with 6+ columns
-// overflow the content area. Use a smaller floor for data cells.
-.main-content td,
-.main-content th {
-  min-width: 4.5rem;
+// Theme default is min-width 7.5rem per cell. Multi-column evidence
+// tables still overflow a 1280px content pane at 4.5rem; tighten further
+// and let long headers wrap. First column stays a bit wider for labels.
+.main-content table {
+  font-size: 0.92em;
 }
 
-// Keep the first (label) column readable so item / stage names are not
-// broken into one or two characters per line.
+.main-content td,
+.main-content th {
+  min-width: 3.25rem;
+  padding: 0.4rem 0.55rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: manual;
+  vertical-align: top;
+}
+
 .main-content td:first-child,
 .main-content th:first-child {
-  min-width: 8.5rem;
+  min-width: 6rem;
+}
+
+// Make the theme's horizontal scroll region easier to notice when a
+// wide table still exceeds the pane (scrollbar + light edge cue).
+.main-content .table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  border: 1px solid rgba(11, 12, 17, 0.1);
+  background-color: #fff;
+}
+
+.main-content .table-wrapper::-webkit-scrollbar {
+  height: 10px;
+}
+
+.main-content .table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(11, 12, 17, 0.28);
+  border-radius: 5px;
+}
+
+// Prefer breaking long nav / TOC titles at spaces or middle dots, not
+// inside hyphenated experiment IDs like A3-R8-S6 when width allows.
+.nav-list-link,
+.main-content .text-delta + ul a,
+.main-content dt a {
+  hyphens: none;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+// Keep Latin/digit experiment IDs from splitting on ASCII hyphens when
+// the surrounding Chinese title wraps.
+.nowrap-id {
+  white-space: nowrap;
 }
