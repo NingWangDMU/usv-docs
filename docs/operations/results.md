@@ -56,4 +56,4 @@ redirect_to: /usv-docs/docs/operations/verification
 ---
 
 {: .metadata }
-**兼容页**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 旧锚点跳转保持不变 · 增补表观纵荡阻尼辨识专页入口；2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口 · 状态: 旧URL兼容跳转页。审阅稿，尚未发布
+**兼容页**: 文档整理日期 2026-12-07，Asia/Shanghai（UTC+8） · 旧锚点跳转保持不变 · 增补表观纵荡阻尼辨识专页入口；2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口 · 状态: 旧URL兼容跳转页 · 已发布（2026-12-07，PR #15）
