@@ -12,6 +12,47 @@ redirect_to: /usv-docs/docs/operations/verification
 {: .note }
 带旧锚点的链接（`#已有验证记录`、`#已知现象`、`#验证边界说明`）仍会自动转到 [已有验证结果]({% link docs/operations/verification.md %}) 中的对应小节；不带锚点打开本页时停留在本页。
 
+<script>
+(function () {
+  var DEST = "{{ '/docs/operations/verification/' | relative_url }}";
+  var MAP = {
+    '已有验证记录': true,
+    '已知现象': true,
+    '验证边界说明': true
+  };
+  function normalizeHash(raw) {
+    if (!raw) return '';
+    var h = String(raw).replace(/^#/, '');
+    // Decode once or twice (some clients leave percent-encoding).
+    for (var i = 0; i < 2; i++) {
+      try {
+        var d = decodeURIComponent(h);
+        if (d === h) break;
+        h = d;
+      } catch (e) { break; }
+    }
+    return h.trim();
+  }
+  function redirectIfMapped() {
+    var hash = normalizeHash(window.location.hash);
+    if (!hash || !MAP[hash]) return false;
+    var target = DEST + '#' + encodeURIComponent(hash);
+    // Avoid a no-op replace loop if somehow already on the destination.
+    var here = window.location.pathname.replace(/\/index\.html$/, '/');
+    if (here.indexOf('/docs/operations/verification') !== -1) return false;
+    window.location.replace(target);
+    return true;
+  }
+  // Run immediately (inline), on DOM ready, and when only the hash changes
+  // without a full navigation (e.g. in-page hash edit / some preview tools).
+  redirectIfMapped();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', redirectIfMapped);
+  }
+  window.addEventListener('hashchange', redirectIfMapped);
+})();
+</script>
+
 {: .important }
 本页内容已迁移：
 - **已有验证记录** → [已有验证结果 §已有验证记录]({% link docs/operations/verification.md %}#已有验证记录)
@@ -47,18 +88,6 @@ redirect_to: /usv-docs/docs/operations/verification
 | Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）（新章节） | [Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3）]({% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %})；验证页入口见 [已有验证结果 §Stage-1C A-Hold · A3-R8-S6 三轮对照]({% link docs/operations/verification.md %}#stage1c-a-hold-a3r8-s6-三轮对照) |
 
 [前往已有验证结果]({% link docs/operations/verification.md %}){: .btn .btn-primary }
-
-<script>
-(function () {
-  var hash = window.location.hash.substring(1);
-  if (!hash) return;
-  try { hash = decodeURIComponent(hash); } catch (e) {}
-  var oldAnchors = ['已有验证记录', '已知现象', '验证边界说明'];
-  if (oldAnchors.indexOf(hash) !== -1) {
-    window.location.replace("{{ '/docs/operations/verification/' | relative_url }}#" + encodeURIComponent(hash));
-  }
-})();
-</script>
 
 ---
 
