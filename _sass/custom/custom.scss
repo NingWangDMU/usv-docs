@@ -181,15 +181,16 @@
 }
 
 
-// Roadmap "开发阶段": width 100% (no rem floor). Pass7 real Chrome kept
-// 闭环 / headers on-screen but split 内容「工作区」and 交付「工程/记录」
-// mid-glyph (inherited overflow-wrap: break-word, columns too tight).
-// 内容 / 交付 use keep-all + overflow-wrap: normal, and are wide enough
-// for the longest unbreakable phrase (交付 8rem, slightly above pass7
-// ~100px). First column 10rem: enough for nowrap "1. 原版最小闭环";
-// "0. 基础环境与工程获取" may wrap at a phrase-boundary <wbr>. Long
-// 内容 / 验收要点 cells are lists (.cell-list). Remainder goes to
-// 验收要点. 状态 stays nowrap. Do not inherit td break-word.
+// Roadmap "开发阶段": width 100% (no rem floor). Pass8 real Chrome kept
+// 闭环 / five columns / headers / keep-all, but the date range in
+// 验收要点 split after "2026-" and stage-1 row height was ~312px.
+// Pass9: slightly give width to 验收要点 from 阶段 / 交付 so the
+// nowrap date range and four-item list lay flatter; tighten .cell-list
+// without going unreadable. 阶段 9rem still fits nowrap "1. 原版最小闭环"
+// (~117px with padding); "0. 基础环境与工程获取" may wrap at <wbr>.
+// 交付 7.25rem stays above pass7 ~100px so 「工程/记录」wrap at <wbr>.
+// Remainder goes to 验收要点. 状态 stays nowrap. Do not inherit td
+// break-word. Do not change .force-compare.
 .main-content table.roadmap-stages {
   table-layout: fixed;
   width: 100%;
@@ -216,8 +217,8 @@
 
 .main-content table.roadmap-stages th:first-child,
 .main-content table.roadmap-stages td:first-child {
-  width: 10rem;
-  min-width: 10rem;
+  width: 9rem;
+  min-width: 9rem;
   white-space: normal;
   overflow-wrap: normal;
   word-break: keep-all;
@@ -237,9 +238,10 @@
 
 .main-content table.roadmap-stages th:nth-child(3),
 .main-content table.roadmap-stages td:nth-child(3) {
-  // 交付 is short; 8rem is just above pass7 (~100px) so 「工程/记录」
-  // can wrap at <wbr> without mid-glyph breaks.
-  width: 8rem;
+  // 交付 is short; 7.25rem (116px) stays above pass7 (~100px) so
+  // 「工程/记录」can wrap at <wbr> without mid-glyph breaks, and
+  // yields ~12px to 验收要点.
+  width: 7.25rem;
   white-space: normal;
   overflow-wrap: normal;
   word-break: keep-all;
@@ -247,9 +249,9 @@
 
 .main-content table.roadmap-stages th:nth-child(4),
 .main-content table.roadmap-stages td:nth-child(4) {
-  // 验收要点 takes the remainder (~10.75rem / 172px at a 724px pane)
-  // so the four-item list can be read in fewer lines without
-  // forcing the table wider than the content pane.
+  // 验收要点 takes the remainder (pass8 ~182px; pass9 aims ~210px+)
+  // so the nowrap date range can stay one token and the four-item
+  // list can be read in fewer lines, without overflowing the pane.
   width: auto;
   white-space: normal;
   overflow-wrap: normal;
@@ -265,17 +267,29 @@
 }
 
 .main-content table.roadmap-stages ul.cell-list {
-  margin: 0.1em 0 0;
+  margin: 0;
   padding: 0 0 0 1em;
   list-style-type: disc;
 }
 
 .main-content table.roadmap-stages ul.cell-list li {
-  margin: 0.2em 0;
+  margin: 0.08em 0;
   padding: 0;
-  line-height: 1.45;
+  line-height: 1.35;
   overflow-wrap: normal;
   word-break: keep-all;
+}
+
+// Keep date ranges and section-link titles in 验收要点 as one token
+// (ASCII hyphens otherwise wrap mid-date). If the token is wider than
+// the remaining space on a line, the whole box moves to the next line.
+// Scoped here so global .nowrap in .force-compare is unchanged.
+.main-content table.roadmap-stages .nowrap {
+  display: inline-block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  max-width: none;
 }
 
 // Symmetric continuous-thrust compare (verification): 10 numeric-ish columns.
