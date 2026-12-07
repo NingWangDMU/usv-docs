@@ -11,7 +11,7 @@ permalink: /docs/issues
 
 本章节记录已知问题、待验证项和注意事项。
 
-## 章节内容
+## 本章页面
 
 <dl>
 <dt><a href="{% link docs/issues/known-issues.md %}">已知问题清单</a></dt>
