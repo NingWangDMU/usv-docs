@@ -40,7 +40,7 @@ last_modified_date: 2026-12-07
       <td><span class="nowrap-phrase" style="white-space:nowrap;display:inline-block">1. 原版最小闭&#x2060;环</span></td>
       <td><ul class="cell-list"><li>连接</li><li>推进求值<wbr>与施力路径</li><li>艇体运动响应</li><li>本地键盘控制</li></ul></td>
       <td>验证记录<wbr>与日志摘要</td>
-      <td><ul class="cell-list"><li>连接、GPS 消息、求值与施力调用已有历史验证</li><li>2026-11-25 至 2026-12-07 <wbr>已记录多项本机实测（逐项见下方 <a href="#阶段-1-验收要点逐项">§阶段 1 验收要点（逐项）</a>）</li><li>完整推进曲线、动力学精度、传感器标定 / 精度<wbr>与官方 Prefab <wbr>中持久的完整 TF 树<wbr>仍未验收</li><li>许可证存在明确缺口</li></ul></td>
+      <td><ul class="cell-list"><li>连接、GPS 消息、求值与施力调用已有历史验证</li><li><span class="nowrap">2026-11-25 至 2026-12-07</span> 已记录多项本机实测（逐项见下方 <a href="#阶段-1-验收要点逐项" class="nowrap">§阶段 1 验收要点（逐项）</a>）</li><li>完整推进曲线、动力学精度、传感器标定 / 精度<wbr>与官方 Prefab <wbr>中持久的完整 TF 树<wbr>仍未验收</li><li>许可证存在明确缺口</li></ul></td>
       <td>进行中</td>
     </tr>
     <tr>
