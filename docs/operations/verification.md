@@ -766,6 +766,7 @@ T200-V16 资产 SHA256 `cb44f16d711ad0a644894245a961a913602a67288a7b1c58eee4405e
 | <span class="nowrap">−0.12</span> | C | <span class="nowrap">−2.451649</span> | <span class="nowrap">−2.451662</span><br><span class="nowrap">−2.451662</span> | <span class="nowrap">−2.451649</span> | <span class="nowrap">9.0600</span> | <span class="nowrap">−0.022834</span> | <span class="nowrap">−0.167116</span> | <span class="nowrap">已确认</span> | yes |
 | <span class="nowrap">0.06</span> | C | <span class="nowrap">0.000000</span> | <span class="nowrap">0.000000</span><br><span class="nowrap">0.000000</span> | 无 | <span class="nowrap">9.3200</span> | <span class="nowrap">−0.000001</span> | <span class="nowrap">−0.000098</span> | <span class="nowrap">已确认</span> | yes |
 | <span class="nowrap">1.00</span> | C | <span class="nowrap">143.177200</span> | <span class="nowrap">143.177090</span><br><span class="nowrap">143.667422</span> | 无 | <span class="nowrap">9.2200</span> | <span class="nowrap">1.195587</span> | <span class="nowrap">9.598750</span> | <span class="nowrap">已确认</span> | yes |
+{: .force-compare }
 
 表头缩写（仅排版，含义不变）：**短脉冲** = 已发布短脉冲；**末段 2s velZ** = 末段 2 s 前向速度均值；**窗内 dZ** = 施力窗前向位移 dZ；**平台** = 平台标签（方案建议，不是验收）。T200 近邻上下沿改为两行显示；数字与「已确认 / 未确认」加 nowrap，避免中间断行，必要时整表横向滚动。**数字与含义未改。**
 
