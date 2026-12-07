@@ -18,13 +18,47 @@ last_modified_date: 2026-12-07
 
 ## 开发阶段
 
-| 阶段 | 内容 | 交付 | 验收要点 | 状态 |
-| --- | --- | --- | --- | --- |
-| 0. 基础环境与工程获取 | 锁定 Unity 6000.5.11f1、ROS 2 Jazzy，并固定提交克隆工程与适配器工作区 | 可打开的工程与版本记录 | 版本匹配、场景可加载。渲染资产与许可证未作为本阶段全部验收项 | 基础获取完成 |
-| <span class="nowrap-phrase" style="white-space:nowrap;display:inline-block">1. 原版最小闭&#x2060;环</span> | 连接、推进求值与施力路径、艇体运动响应、本地键盘控制 | 验证记录与日志摘要 | 连接、GPS 消息、求值与施力调用已有历史验证；2026-11-25 至 2026-12-07 已记录多项本机实测（逐项见下方 [§阶段 1 验收要点（逐项）](#阶段-1-验收要点逐项)）。完整推进曲线、动力学精度、传感器标定 / 精度与官方 Prefab 中持久的完整 TF 树仍未验收；许可证存在明确缺口 | 进行中 |
-| 2. 自有模块接入 | 自有动力学、传感器、控制接口替换 | 接口文档与可替换模块 | 可替换并保持接口稳定（尚未开始，无验收结果） | 未开始 |
-| 3. 训练、测试与实艇 | 数据记录、评估、部署与实艇接口 | 测试用例、验证报告、部署文档 | 可复现测试与实艇对接方案（尚未开始） | 未开始 |
-{: .roadmap-stages }
+<table class="roadmap-stages">
+  <thead>
+    <tr>
+      <th>阶段</th>
+      <th>内容</th>
+      <th>交付</th>
+      <th>验收要点</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0. 基础环境<wbr>与工程获取</td>
+      <td><ul class="cell-list"><li>锁定 Unity 6000.5.11f1、ROS 2 Jazzy</li><li>并固定提交<wbr>克隆工程<wbr>与适配器工作区</li></ul></td>
+      <td>可打开的工程<wbr>与版本记录</td>
+      <td><ul class="cell-list"><li>版本匹配</li><li>场景可加载</li><li>渲染资产与许可证未作为本阶段全部验收项</li></ul></td>
+      <td>基础获取完成</td>
+    </tr>
+    <tr>
+      <td><span class="nowrap-phrase" style="white-space:nowrap;display:inline-block">1. 原版最小闭&#x2060;环</span></td>
+      <td><ul class="cell-list"><li>连接</li><li>推进求值<wbr>与施力路径</li><li>艇体运动响应</li><li>本地键盘控制</li></ul></td>
+      <td>验证记录<wbr>与日志摘要</td>
+      <td><ul class="cell-list"><li>连接、GPS 消息、求值与施力调用已有历史验证</li><li>2026-11-25 至 2026-12-07 <wbr>已记录多项本机实测（逐项见下方 <a href="#阶段-1-验收要点逐项">§阶段 1 验收要点（逐项）</a>）</li><li>完整推进曲线、动力学精度、传感器标定 / 精度<wbr>与官方 Prefab <wbr>中持久的完整 TF 树<wbr>仍未验收</li><li>许可证存在明确缺口</li></ul></td>
+      <td>进行中</td>
+    </tr>
+    <tr>
+      <td>2. 自有模块接入</td>
+      <td><ul class="cell-list"><li>自有动力学</li><li>传感器</li><li>控制接口替换</li></ul></td>
+      <td>接口文档<wbr>与可替换模块</td>
+      <td>可替换并保持接口稳定（尚未开始，无验收结果）</td>
+      <td>未开始</td>
+    </tr>
+    <tr>
+      <td>3. 训练、测试与实艇</td>
+      <td><ul class="cell-list"><li>数据记录</li><li>评估</li><li>部署与实艇接口</li></ul></td>
+      <td><ul class="cell-list"><li>测试用例</li><li>验证报告</li><li>部署文档</li></ul></td>
+      <td>可复现测试与实艇对接方案（尚未开始）</td>
+      <td>未开始</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 阶段 1 验收要点（逐项）
 
