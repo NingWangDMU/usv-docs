@@ -2,7 +2,7 @@
 title: 已知问题清单
 parent: 问题与记录
 nav_order: 1
-last_modified_date: 2026-12-03
+last_modified_date: 2026-12-08
 ---
 
 # 已知问题清单
@@ -26,7 +26,7 @@ last_modified_date: 2026-12-03
 | [RNG_CS.compute 缺少 kernel 声明](#rng_cscompute-缺少-pragma-kernel) | 导入警告，Inspector Kernels 为空；运行影响未确认 | 待验证 |
 | [艇体速度 / 位移响应](#艇体速度--位移响应未验收) | 测试场景已记录到与施力对应的速度与位移，以及同会话显式归零；同日晚间另有多档前向、左右单侧、艏侧与倒车的离散短脉冲；2026-11-30 又记录了对称持续施力窗口内的前向速度与位移。不评价动力学精度，完整曲线仍未验收。记录器修订版 rev-20261202-1220 已另页记录；表观纵荡阻尼辨识已另页记录正式干净衰减与交叉验证，仍不设及格线、不回写 Prefab，不把本条改写成动力学已通过 | 已记录（精度未评价） |
 | [GPS 精度、频率与坐标约定](#gps-精度频率与坐标约定未验证) | 发布频率与设定不一致；坐标系约定已部分核对；数值正确性无法核验。其后 IMU 同样测到设定 100 Hz、消息头 25.000 Hz | 已记录三项结论（精度无法核验） |
-| [官方示例默认 TF 树缺少根边](#官方示例默认-tf-树缺少根边) | 默认 `/tf` 仅 3 条传感器边，没有 `map -> marus_boat/base_link`；相机与声呐默认未激活。方案 A 仅临时验证可补出该边 | 已记录（方案 A 未持久写入） |
+| [官方示例默认 TF 树缺少根边](#官方示例默认-tf-树缺少根边) | 默认 `/tf` 仅 3 条传感器边，没有 `map -> marus_boat/base_link`；相机与声呐默认未激活。方案 A 仅临时验证可补出该边。2026-12-08 工程副本已持久保存根 TF，验收通过；官方 Prefab 与官方场景未改动 | 已记录（官方默认仍缺根边；工程副本持久化验收通过） |
 | [开源许可证未全部核实](#开源许可证未全部核实) | 已完成只读盘点与三类分类，仍有 proto、资产、嵌入二进制与文档仓库声明等缺口；不得写成许可证已通过 | 已记录（存在明确缺口，未验收通过） |
 
 {: .note }
@@ -85,6 +85,7 @@ last_modified_date: 2026-12-03
 | 现象 | 2026-11-27 第 1、2 段在同一测试场景中，默认 `/tf` 稳定仅见 3 条边：`marus_boat/base_link -> gps_frame` / `imu_frame` / `lidar_frame`。`/tf_static` 为 0 publisher、0 边。`TF_HAS_MAP_TO_BASE_LINK=False`。四个相机与 `sonar` 也没有对应的 `/tf` 边 |
 | 影响 | 这是官方 Prefab / 官方场景的序列化事实，不是第 1、2 段漏测。`TfStreamerGrpc` 源码预留了挂在艇体根上、发布 `map -> {车名}/base_link` 的路径，但官方 Prefab 与官方场景均未挂载。相机与声呐在官方 Prefab 中默认 `m_IsActive: 0`，运行时不会发 `/tf`。方案 A 仅在测试场景根实例临时挂载后测到第 4 条边，且 `tf2_ros` 全链路 `LOOKUP_OK`；退出 Play 不保存，已保存测试场景与官方 Prefab 的 SHA256 与第 0 段一致，因此**不能**写成官方示例已持久挂载完整 TF 树 |
 | 状态 | 已记录（本机实测与只读静态核对；方案 A 仅为临时验证）。详情见 [已有验证结果 §IMU / LiDAR 与 TF 树核验]({% link docs/operations/verification.md %}#imu-lidar-tf-树核验) |
+| 后续交叉记录 | 2026-12-08 在工程副本中完成「持久化完整 TF 树」验收：通过【本机实测】。根 `TfStreamerGrpc` 加在副本 Prefab `marus_boat_tf_persist.prefab` 上，场景副本 `ExampleScene_TfPersistAcceptance.unity` 用 `Prefab → Replace…` 换用该副本【用户确认】。完全退出 Unity Editor 再重开后，`tf2_echo` 仍能查到 `map → marus_boat/base_link` 与 `map → marus_boat/lidar_frame`【用户确认】。官方 Prefab 与官方场景 SHA256 未变，未对官方 Prefab Apply，因此本条「官方示例默认 TF 树缺少根边」对**官方**文件仍然成立。这不表示动力学 PASS、传感器精度已验证或阶段 1 已关闭。详见 [已有验证结果 §持久化完整 TF 树验收（工程副本）]({% link docs/operations/verification.md %}#持久化完整-tf-树验收工程副本) |
 
 
 ---
