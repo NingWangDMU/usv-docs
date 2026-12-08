@@ -25,7 +25,18 @@ last_modified_date: 2026-12-02
 | 已确认（历史） | 清理诊断代码后，仅 `Thruster.cs`、`ThrusterController.cs`、`AUVRosController.cs` 相对 HEAD 无差异 |
 | 不得概括为干净 | 仍有未跟踪的备份文件；主工程此前存在图片暂存差异 |
 | 场景 | 当时场景显示未保存，且说明未写入磁盘。当前原 `ExampleScene` 是否仍有未保存标记，本次未再核对 |
-| 许可证 | 旧运行说明中把相关仓库统一写成同一许可证的概括已收回，不再沿用。<br>2026-11-29 已完成只读盘点与三类分类（`ERRCOUNT=0`，`WARNCOUNT=1`），**不是**许可证已通过。<br>官方模块根 LICENSE 多为同一份 Apache-2.0，`uuv_sensor_msgs` 为 BSD。<br>`marus2-proto` 与部分资产 / 嵌入文件仍有缺口，Unity / HDRP 受引擎许可约束。<br>详见 [已有验证结果 §开源许可证审计]({% link docs/operations/verification.md %}#开源许可证审计)。 |
+| 许可证 | 旧概括已收回；2026-11-29 只读盘点与三类分类已完成，**不是**许可证已通过（[详见下方](#detail-cs-license)） |
+
+**「许可证」详单**
+{: .no_toc #detail-cs-license }
+
+以下为上表「许可证」格原文，按原有分段拆成分条；原文未改，表格对应格只保留一行短结论。
+
+- 旧运行说明中把相关仓库统一写成同一许可证的概括已收回，不再沿用。
+- 2026-11-29 已完成只读盘点与三类分类（`ERRCOUNT=0`，`WARNCOUNT=1`），**不是**许可证已通过。
+- 官方模块根 LICENSE 多为同一份 Apache-2.0，`uuv_sensor_msgs` 为 BSD。
+- `marus2-proto` 与部分资产 / 嵌入文件仍有缺口，Unity / HDRP 受引擎许可约束。
+- 详见 [已有验证结果 §开源许可证审计]({% link docs/operations/verification.md %}#开源许可证审计)。
 
 {: .note }
 新问题或状态变化时应同步更新本页，并关联具体日志或提交；不要在没有新证据时改写归因。
