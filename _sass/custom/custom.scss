@@ -269,7 +269,9 @@
 .main-content table.roadmap-stages ul.cell-list {
   margin: 0;
   padding: 0 0 0 1em;
-  list-style-type: disc;
+  // Just the Docs already draws a grey "•" via ul > li::before; a disc
+  // marker here would show a second bullet.
+  list-style: none;
 }
 
 .main-content table.roadmap-stages ul.cell-list li {
