@@ -2,7 +2,7 @@
 title: 已有验证结果
 parent: 运行与验收
 nav_order: 3
-last_modified_date: 2026-12-07
+last_modified_date: 2026-12-08
 ---
 
 # 已有验证结果
@@ -27,6 +27,7 @@ last_modified_date: 2026-12-07
 | 推进与转向离散短脉冲 | 同日稍后三份 CSV 记录了对称前向 0.12/0.18/0.24/0.36、左右单侧 0.24、艏侧 0.24 与对称倒车 −0.12，每次后均有显式三零。通道绑定为 0=左、1=右、2=艏。请求推力与 T200-V16 离散点对照见专节 | 只是短脉冲离散点核对，不是全曲线或动力学精度验收；未做 `[0.12, −0.12, 0]`；`velX` 与 `posX` 的差异未解释清楚。详见 [§推进与转向闭环核验](#推进与转向闭环核验) | 已记录（本机实测；精度未评价） |
 | 对称持续施力对照（窗口规则修订） | 2026-11-29 17:50:07 PST 第 0 段只读核验 `ERRCOUNT=0`，`WARNCOUNT=2`（只记录，不自动改）。第 1 段三次 Play 锁定三份 CSV。原第 2 段在 `HASH_OK` 后按设计打印 `RESULT FAIL_STAGE2_INPUTS`。窗口规则修订后的生产跑打印 `RESULT STAGE2_WINDOW_REV_REPORT`：左右力与已发布短脉冲对照档在 6 位小数上一致，施力窗约 9.06–9.40 s，并记录了末段前向速度与位移。详见 [§对称持续施力对照](#对称持续施力对照) | 描述性对照，不是动力学 / 完整曲线 / 许可证通过，也不是当时已把记录器修好。窗口规则修订是方案变更。其后 2026-12-02 修订版的本机验收见 [§记录器修订版 rev-20261202-1220](#记录器修订版-rev-20261202-1220)，并不改写本节作为 2026-11-30 记录的原第 2 段失败即停结论。平台标签为方案建议，用户目视未说明。未做 `[0.12, −0.12, 0]` | 已记录（本机实测；精度未评价；不是验收通过） |
 | IMU / LiDAR 与 TF 树 | 2026-11-26 至 2026-11-27 在同一测试场景中，静止、无推力、不开 Recording、不保存场景的条件下，核对了 `/marus_boat/imu`、`/marus_boat/lidar` 与 `/tf` 的类型、发布者、消息头时间戳间隔、首帧结构与 12.01 s 静止样本；源码 / Prefab 只读解释了默认仅 3 条 `/tf` 边、缺少 `map -> marus_boat/base_link` 的原因。方案 A 临时在测试场景根实例挂 `TfStreamerGrpc`，6.02 s 内测到第 4 条边，且 `tf2_ros` 全链路 `LOOKUP_OK`；退出 Play 不保存，官方 Prefab 与测试场景 SHA256 与第 0 段一致。详见 [§IMU / LiDAR 与 TF 树核验](#imu-lidar-tf-树核验) | 仅测试场景、静止与临时挂载。不得写成 IMU / LiDAR 已标定或精度已通过，也不得把设定频率写成已测频率。方案 A 未持久写入官方 Prefab 或已保存测试场景。相机 / 声呐流、运动态联动与正式 `ros2 topic hz` 均未做。原始终端全文不作为本站公开附件 | 已记录（本机实测；精度未评价；方案 A 仅为临时验证） |
+| 持久化完整 TF 树验收（工程副本） | 2026-12-08 在工程 `$MARUS_EXAMPLE` 的副本中验收：副本 Prefab `Assets/Prefabs/marus_boat_tf_persist.prefab` 根上添加 `TfStreamerGrpc`；场景副本 `Assets/Scenes/ExampleScene_TfPersistAcceptance.unity` 由 `ExampleScene_Stage1MotionAcceptance` 另存，并用 `Prefab → Replace…` 换用副本【用户确认】。两轮 `tf2_echo`（第 2 轮在 File → Exit 完全退出 Editor、再从 Hub 重开之后【用户确认】）都查到 `map → marus_boat/base_link` 与 `map → marus_boat/lidar_frame`。详见 [§持久化完整 TF 树验收（工程副本）](#持久化完整-tf-树验收工程副本) | 仅工程副本。官方 Prefab 与官方场景 SHA256 未变，未对官方 Prefab Apply【用户确认】。不表示动力学 PASS、传感器精度已验证或阶段 1 已关闭 | 工程副本验收通过（本机实测） |
 | GPS 精度 / 频率 / 坐标 | 2026-11-25 测试场景已记录三项结论：发布频率与设定不一致（消息头间隔约 0.0400 s，对应约 25.000 Hz，设定为 100 Hz）；坐标系约定已部分核对；数值正确性按当时条件无法核验 | 不得把话题有消息、协方差、`isRTK` / 状态枚举，或与同一套 `Unity2Geo` 换算链的互相比对升级为定位已验收。墙钟接收频率未测到。详见 [§GNSS / GPS 精度、发布频率与坐标系约定](#gnss-gps-约定核验) | 已记录（本机实测；精度无法核验） |
 | 步骤记录器局部行为 | 1153 纯逻辑 196 项检查；原工程经升级脚本 `apply_usv_upgrade_1043_to_1153_rev20261124_1220.py`（1043→1153，不是其后的记录器修订版 rev-20261202-1220）升级后，当时 GUI Console 记录为编译 0 错误、61 警告且未进入 Play；隔离工程手动阶段与四次自动计划已审阅通过 | 合成记录。不是真实 `AddForce`、推进器、水动力、ROS、训练或实艇验收。活动会话直接退出 Editor 的 `OnApplicationQuit` 分支未单测。该范围说明不否定其后测试场景中的真实施力记录。这里的 61 个警告是当时 GUI Console 计数，与 2026-12-02 无头编译日志里的 `warning CS*` 行数不是同一证据类型，不能 1:1 对比。其后修订版见下一行 | 局部已验证 |
 | 记录器修订版 rev-20261202-1220 | 2026-12-02 本机四道验收均通过：Ubuntu Mono 纯 C# 508 项检查；由 `apply_usv_upgrade_1153_to_1220_rev20261202.py` 在原工程增量应用 3 个 Runtime 源文件；Unity 6000.5.11f1 无头编译 `error CS*` 为 0；一次 Play + ROS2 实采中，启动阶段空 `corrId` 施力行为 0，并写入 6 条 `force_hold_expired`。详见 [§记录器修订版 rev-20261202-1220](#记录器修订版-rev-20261202-1220) | 仅一次 Play 实采，仅该测试场景。不是动力学 / 完整曲线 / 许可证通过，也不表示记录器全部问题已关闭。未在其他场景、官方 `ExampleScene` 或实艇上核验。CSV 与 CLI 计数差仍待核。阻尼辨识仍延后 | 已记录（本机四道验收通过；范围有边界） |
@@ -544,6 +545,41 @@ yaw = atan2(fwd_x, fwd_z)
 阶段 1 总体仍保持进行中。下一步工作包待定，本节不授权新的试验。
 
 ---
+
+## 持久化完整 TF 树验收（工程副本） {#持久化完整-tf-树验收工程副本}
+
+整理日期：2026-12-08，时区 Asia/Shanghai（UTC+8）。性质：本机实测（Ubuntu 24.04，Unity 6000.5.11f1，ROS 2 Jazzy）。本节只写结论；上一节「IMU / LiDAR 与 TF 树核验」是 2026-11-26 至 2026-11-27 的历史记录，保持原文。
+
+**结论**：阶段 1「持久化完整 TF 树」验收**通过**【本机实测】。通过的是**工程副本**：副本 Prefab 与场景副本保存了根 TF，完全退出 Unity Editor 再重开后，两条 TF 仍能查到。官方 Prefab 与官方场景没有改动。
+
+| 项 | 内容 |
+| --- | --- |
+| 工程 | `$MARUS_EXAMPLE`（本机默认 `$HOME/usv-projects/marus2-example`） |
+| 副本 Prefab | 由官方 `Assets/Prefabs/marus_boat.prefab` 复制得到 `Assets/Prefabs/marus_boat_tf_persist.prefab`，2026-12-08 18:54（UTC+8）保存。只在副本根物体上添加 `TfStreamerGrpc`：Update Frequency `1`，Parent Transform `None`，Parent Frame Id `map`，Frame Id `marus_boat/base_link`【截图实测】 |
+| 场景副本 | `Assets/Scenes/ExampleScene_TfPersistAcceptance.unity`，由 `ExampleScene_Stage1MotionAcceptance` 另存，2026-12-08 19:00（UTC+8）保存；场景中的船实例用 `Prefab → Replace…` 换成副本 Prefab【用户确认】 |
+| 查询 | 适配器于 2026-12-08 19:09（UTC+8）启动，运行在 `127.0.0.1:30052`；`tf2_echo map marus_boat/base_link` 与 `tf2_echo map marus_boat/lidar_frame` |
+| 第 1 轮 | 两条都打印出变换。两轮查询时间约 2026-12-08 19:09–19:16（UTC+8）【本机实测】 |
+| 第 2 轮 | File → Exit 完全退出 Editor、再从 Hub 重开后，两条仍都打印出变换【本机实测】【用户确认】 |
+| 数值 | `base_link` 平移 `[-0.002, -10.022, -0.168]`；`lidar_frame` 平移 `[0.005, -9.315, 1.051]`；约每秒一条，两轮一致。开头的 `Invalid frame ID "map"` 只出现在第一条消息到达之前，不算失败 |
+| 未做 | 没有对官方 Prefab 执行 Apply【用户确认】 |
+
+**官方文件完整性**【本机实测】：
+
+| 官方文件 | 运行后 SHA256 | 与锁定值 |
+| --- | --- | --- |
+| `Assets/Prefabs/marus_boat.prefab` | `e6c360556aa27b0db5aa16b2189f02407840d0b9542a8404e833065828ae56b7` | 一致 |
+| `Assets/Scenes/ExampleScene_Stage1MotionAcceptance.unity` | `bf9b90fe917277b916c7772bf9ad08f1c5cd6e521a1bf7399796851676106c4a` | 一致 |
+| `Assets/Scenes/ExampleScene.unity` | `b1bc97588fd27cae4280c60bdc8744b3ae22fafca3ecfc069a3e2e244f8c546c` | 一致 |
+
+`TfStreamerGrpc` 脚本 GUID `0fcd8a5895ee1daf39ca9ac1dc1e169d` 在官方 Prefab 中出现 8 次，在副本 Prefab 中出现 9 次，正好多出副本根上新加的 1 个。约 2026-12-08 19:17（UTC+8）收尾核对时，`30052` 端口空闲。
+
+**边界**：
+
+- 这**不**表示动力学 PASS，**不**表示传感器精度已验证，也**不**表示阶段 1 已关闭。
+- 按 2026-12-07 的决定，推进曲线、动力学精度、传感器标定 / 精度推迟，不在原版上验收【用户确认】。
+- 许可证缺口待用户本人裁定。
+- 项目目标是借用并改造这个平台，不是原样使用原版。
+- 0.20 s PWM 门禁一项暂停：它是已知现象，规律未定，不是修复，也不是 PASS；`RESULT_OK=True` 不是 PASS。
 
 ## 开源许可证审计 {#开源许可证审计}
 
