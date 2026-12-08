@@ -19,7 +19,9 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 ---
 
 {: .warning }
-本页是 **GitHub Pages 文档站** `NingWangDMU/usv-docs`（[https://ningwangdmu.github.io/usv-docs/](https://ningwangdmu.github.io/usv-docs/)）上的**验证摘要草稿**，已于 2026-12-07（UTC+8）随 PR #15 发布到本站。发布不等于放宽任何门禁，也不等于批准新的采集。本页不是打开页面时的实时复查，也**不是**动力学 / 完整曲线 / 许可证通过。
+- **本页性质**：是 **GitHub Pages 文档站** `NingWangDMU/usv-docs`（[https://ningwangdmu.github.io/usv-docs/](https://ningwangdmu.github.io/usv-docs/)）上的**验证摘要草稿**，已于 2026-12-07（UTC+8）随 PR #15 发布到本站。
+- **发布不等于**：放宽任何门禁，也不等于批准新的采集。
+- **不是实时复查**：本页不是打开页面时的实时复查，也**不是**动力学 / 完整曲线 / 许可证通过。
 
 {: .note }
 **首次补记背景（2026-12-07，UTC+8）**：起草本页时，线上站与仓库 `main`（tip `9bd1066b…`，已合并 PR #14 表观纵荡阻尼辨识）尚无 Stage-1C A-Hold / A3-R8-S6 / R1 / R2 / R3 专页；本页为首次补记，其后随 PR #15（合并提交 `6fcd179f`）发布。【云端电脑离线】
