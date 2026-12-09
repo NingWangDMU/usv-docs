@@ -38,6 +38,8 @@ permalink: /
 
 **边界**：以上都**不是**动力学 / 完整曲线 / 许可证通过，也不表示记录器全部问题已关闭，也不回写 Prefab。
 
+阶段结论、推迟项与遗留清单的汇总见 [第一阶段结论与遗留清单]({% link docs/architecture/stage1-conclusion.md %})。
+
 ### 下一步
 
 **下一工程工作包待定**（详见 [阶段路线与进度 §下一步]({% link docs/architecture/roadmap.md %}#下一步)）：
@@ -117,6 +119,7 @@ permalink: /
 ### 📐 项目与架构
 - [项目总览]({% link docs/architecture/overview.md %}) - 项目分类、数据流、推进力单位与施力关系
 - [阶段路线与进度]({% link docs/architecture/roadmap.md %}) - 开发阶段、验收要点、历史验证、本机实测证据、许可证只读分类、对称持续施力对照、记录器修订版 rev-20261202-1220 与表观纵荡阻尼辨识
+- [第一阶段结论与遗留清单]({% link docs/architecture/stage1-conclusion.md %}) - 阶段 1 结论汇总、推迟项、已知现象与遗留、边界，以及进入阶段 2 的方案建议（汇总页，不新增结论）
 
 ### ⚙️ 运行与验收
 - [环境与工程锁定]({% link docs/operations/environment.md %}) - Unity 6000.5.11f1、ROS2 Jazzy、锁定SHA
