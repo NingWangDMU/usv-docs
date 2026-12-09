@@ -2,7 +2,7 @@
 title: 已有验证结果
 parent: 运行与验收
 nav_order: 3
-last_modified_date: 2026-12-08
+last_modified_date: 2026-12-09
 ---
 
 # 已有验证结果
@@ -34,6 +34,7 @@ last_modified_date: 2026-12-08
 | 表观纵荡阻尼辨识（rev-20261202-1220） | 正式联合干净衰减 136 点与双向交叉验证已整理（[详见下方](#detail-ver-damping)） | 记录门禁不是动力学及格；不回写 Prefab | 已记录（表观系数与交叉验证已整理；不是动力学通过） |
 | Stage-1C A-Hold · A3-R8-S6 三轮对照（R1/R2/R3） | 2026-12-07：同一 S6 配置下独立三轮（[详见下方](#detail-ver-s6)） | 验证摘要草稿，**不是**动力学 PASS / 修复 / 根因 | 已记录（三轮对照已整理；2026-12-07 随 PR #15 发布） |
 | 开源许可证审计 | 2026-11-29 已完成只读盘点与三类分类（[详见下方](#detail-ver-license)） | **不是**许可证已通过，也**不是**可无条件再分发 | 已记录（只读分类；存在明确缺口，未验收通过） |
+| 许可证裁定（2026-12-09） | 方案 C「分项裁定 + 内部使用」（[详见下方](#license-decision-20261209)） | **不是**许可证已通过，也**不是**可无条件再分发 | 已裁定（用户确认；缺口项仅内部使用） |
 
 ### 已有验证记录表详单
 {: .no_toc }
@@ -215,6 +216,8 @@ last_modified_date: 2026-12-08
   - 不得把全部仓库与资产写成同一许可证已验收。
   - 工作区差异只作边界记录。
   - 粉色地形、Vulkan 水体警告与 `RNG_CS.compute` 缺 kernel 不归因于许可证
+
+- **其后裁定**：2026-12-09 用户选定方案 C「分项裁定 + 内部使用」【用户确认】。详见 [§许可证裁定（2026-12-09）](#license-decision-20261209)
 
 ---
 
@@ -806,6 +809,8 @@ yaw = atan2(fwd_x, fwd_z)
 - 这**不**表示动力学 PASS，**不**表示传感器精度已验证，也**不**表示阶段 1 已关闭。
 - 按 2026-12-07 的决定，推进曲线、动力学精度、传感器标定 / 精度推迟，不在原版上验收【用户确认】。
 - 许可证缺口待用户本人裁定。
+  - 2026-12-09 用户已裁定方案 C「分项裁定 + 内部使用」，缺口项仅内部科研使用，不对外分发【用户确认】；
+  - 详见 [§许可证裁定（2026-12-09）](#license-decision-20261209)。
 - 项目目标是借用并改造这个平台，不是原样使用原版。
 - 0.20 s PWM 门禁一项暂停：它是已知现象，规律未定，不是修复，也不是 PASS；`RESULT_OK=True` 不是 PASS。
 
@@ -918,6 +923,56 @@ yaw = atan2(fwd_x, fwd_z)
 - 任何形式的「许可证已通过」或对外再分发批准
 
 阶段 1 总体仍保持进行中。本节不授权新的工程试验。
+
+### 许可证裁定（2026-12-09） {#license-decision-20261209}
+
+- **裁定日期**：2026-12-09，时区 Asia/Shanghai（UTC+8）。性质：用户对使用边界的裁定，不是法律意见。
+- **裁定**：方案 C「分项裁定 + 内部使用」【用户确认】。
+  - 方案 C 于 2026-12-09 约 18:39（UTC+8）选定【用户确认】。
+  - 同日约 18:45（UTC+8），用户决定询问邮件暂不发送，只记录裁定【用户确认】。
+- **与上一节的关系**：上一节 2026-11-29 的只读盘点与三类分类保持原文；本节只记录其后的用户裁定。
+
+**一、Apache-2.0 官方模块：可借用、可改造**
+
+- **范围**：`marus2-example`、`marus2-core`、`marus2-sensors`、`marus2-sensors-grpc`、`marus2-communications`、`marus2-communications-grpc`、`marus2-data-generation`、`marus2-metocean`、`marus2-visualization`、`marus2-visualization-grpc`、`marus2_ros_adapter`。
+- **条件**：
+  - 保留许可证与版权声明（LABUST 2022 源码头）；
+  - 修改过的文件写明改动。
+- **单独条款**：
+  - `uuv_sensor_msgs` 是 BSD 3-Clause，与 Apache-2.0 不是同一许可证。
+  - `CLZF2.cs` 同时带 Apache 头和内嵌的 BSD 风格条款，两套条款都要满足。
+- **引擎许可**：Unity Editor 与 HDRP 受引擎许可 / Unity Companion License 约束，不是 Apache-2.0。
+
+**二、缺口项：仅内部科研使用，不对外分发**
+
+- **范围**：
+  - `marus2-proto`，以及适配器固定引用的 Python proto；
+  - 示例模型与材质：Yamaha 快艇、航标、地形、`marus_boat` 艇体、水体与岩石材质；
+  - T200 曲线数据；
+  - `MathNet.Numerics.dll`；
+  - 没有许可证头的源文件，如 `RNG_CS.compute`、`ThrusterAsset.cs` 等；
+  - YetAnotherHttpHandler。
+- **以后**：对外发布前，逐项补授权或替换【用户确认】。
+
+**三、询问原作者**
+
+- 已起草给 LABUST（`labust@fer.hr`，来源为 MARUS 官方 README）的英文询问邮件。
+- 草稿已备、暂不发送【用户确认】。
+
+**四、2026-12-09 网页核对：`marus2-proto`**
+
+- 上游 [MARUSimulator/marus2-proto](https://github.com/MARUSimulator/marus2-proto) 的 `main` 分支有 Apache-2.0 `LICENSE`，2021-09-08 首次提交时加入【网页核对】。
+- 生成代码的 `csharp`、`python` 分支没有 `LICENSE`【网页核对】。
+- 本机锁定副本是生成代码树，2026-11-29 盘点为无 LICENSE【本机实测】。
+- `main` 的 Apache-2.0 是否同样覆盖生成分支：**未确认**。
+- 因此 proto 缺口**仍然存在**，不写成已关闭。
+
+**边界**
+
+- 本节**不是**许可证已通过，也**不是**可无条件再分发。
+- 本节不是法律意见。
+- 粉色地形、Vulkan 水体警告与 `RNG_CS.compute` 缺 kernel **不归因于许可证**。
+- Just the Docs 的 MIT 副本是主题许可证，不是项目许可证。
 
 ---
 
