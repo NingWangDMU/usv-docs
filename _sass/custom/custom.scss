@@ -359,3 +359,58 @@
 .main-content .metadata {
   line-height: 1.55;
 }
+
+// Stage-2 architecture page: keep inline code from splitting mid-token in tables and lists
+// (the generic `.main-content td code` rule above sets overflow-wrap: anywhere).
+.main-content td code.nowrap,
+.main-content th code.nowrap,
+.main-content li code.nowrap {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+// Inline code that may wrap, but only at explicit <wbr> points (e.g. after "/").
+.main-content td code.softwrap,
+.main-content th code.softwrap {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Stage-2 architecture page only: the two diagrams are wider than the text column. They grow to
+   the right (never under the sidebar, never past the viewport) up to 1000 px: about 850 px at a
+   1280 px viewport, 1000 px from about 1550 px up. Below 50rem the sidebar is collapsed and the
+   image fills the column. */
+.stage2-fig {
+  margin: 1rem 0 1.5rem;
+}
+
+.stage2-fig a {
+  display: block;
+  background-image: none;
+}
+
+.stage2-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #eeebee;
+  border-radius: 4px;
+}
+
+.stage2-fig figcaption {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #5c5962;
+}
+
+@media (min-width: 50rem) {
+  .stage2-fig {
+    width: min(1000px, calc(100vw - 304px));
+  }
+}
+
+@media (min-width: 66.5rem) {
+  .stage2-fig {
+    width: min(1000px, calc(100vw - max(296px, 50vw - 236px) - 24px));
+  }
+}

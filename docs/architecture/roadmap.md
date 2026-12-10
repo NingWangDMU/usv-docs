@@ -106,6 +106,8 @@ last_modified_date: 2026-12-09
 
 阶段 1 的结论汇总与遗留清单见 [第一阶段结论与遗留清单]({% link docs/architecture/stage1-conclusion.md %})。
 
+第二阶段的纸面架构方案（v0.7，M0–M3 均未开工，开工逐项需批准）见 [第二阶段架构方案]({% link docs/architecture/stage2-architecture.md %})。
+
 ---
 
 ## 记录器局部进度
