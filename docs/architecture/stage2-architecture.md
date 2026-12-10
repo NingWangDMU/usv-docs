@@ -382,4 +382,4 @@ usv-platform/
 **页面元数据**：文档整理日期 <span class="nowrap">2026-12-10</span>，Asia/Shanghai（UTC+8）<br>
 · **性质**：纸面方案 v0.7；M0–M3 均未开工，开工逐项需批准。<br>
 · **来源**：第二阶段架构方案纸面稿 v0.7 与第二轮审视（<span class="nowrap">2026-12-10</span>）。<br>
-· **状态**：本地草稿，待审阅，未发布。
+· **状态**：已发布（<span class="nowrap">2026-12-10</span>，PR #22）；纸面方案，M0–M3 均未开工。
