@@ -28,6 +28,12 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/stage1c-a-hold-a3r8-s6-three-round.md %}">Stage-1C A-Hold · <span class="nowrap-id">A3‑R8‑S6</span> 三轮对照（R1/R2/R3）</a></dt>
 <dd>S6 回调组诊断三轮重复摘要：pre_enable_only；H7 覆盖分类与越线与否对照。验证摘要草稿，不是动力学 PASS，也不放宽门禁</dd>
+
+<dt><a href="{% link docs/operations/m3-stop-point.md %}">M3 记录</a></dt>
+<dd>M3 训练接口冒烟的记录：各段记录、五项闭合依据、相关文件哈希、注意事项与边界</dd>
+
+<dt><a href="{% link docs/operations/m4-seg-d.md %}">M4 段 D 实测记录</a></dt>
+<dd>M4 段 D「按配置进入运行并重置」的本机实测记录：两份场景配置各进入运行 2 次、观测量与纸面对照值、事后哈希与过程记录、边界与仍未验证事项</dd>
 </dl>
 
 {: .metadata }
