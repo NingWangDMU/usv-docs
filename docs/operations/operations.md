@@ -34,6 +34,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m4-seg-d.md %}">M4 段 D 实测记录</a></dt>
 <dd>M4 段 D「按配置进入运行并重置」的本机实测记录：两份场景配置各进入运行 2 次、观测量与纸面对照值、事后哈希与过程记录、边界与仍未验证事项</dd>
+
+<dt><a href="{% link docs/operations/m4-seg-e.md %}">M4 段 E 实测记录</a></dt>
+<dd>M4 段 E「最小操作界面与操作员流程」的本机实测记录：两份场景配置各走 1 遍四步操作流程、节点与端口检查、保存场景提示记录、事后哈希与 M4 段 A 至段 E 收口状态；用户已于北京时间 2026-12-18 14:58 确认 M4 整体闭合</dd>
 </dl>
 
 {: .metadata }
