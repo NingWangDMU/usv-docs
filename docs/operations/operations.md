@@ -37,6 +37,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m4-seg-e.md %}">M4 段 E 实测记录</a></dt>
 <dd>M4 段 E「最小操作界面与操作员流程」的本机实测记录：两份场景配置各走 1 遍四步操作流程、节点与端口检查、保存场景提示记录、事后哈希与 M4 段 A 至段 E 收口状态；用户已于北京时间 2026-12-18 14:58 确认 M4 整体闭合</dd>
+
+<dt><a href="{% link docs/operations/m5-seg-e-f.md %}">M5 段 E 实测与段 F 汇总</a></dt>
+<dd>M5 段 E 两条航线 ROS 2 + Unity 闭环实测记录与段 F 汇总：段 D 离线与段 E ros2 指标汇总、CSV 逐列差异、误差曲线图与 JCKY 纸面对照；段 E 实测与段 F 汇总已完成，待用户确认 M5 整体收口</dd>
 </dl>
 
 {: .metadata }
