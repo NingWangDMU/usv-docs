@@ -40,6 +40,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m5-seg-e-f.md %}">M5 段 E 实测与段 F 汇总</a></dt>
 <dd>M5 段 E 两条航线 ROS 2 + Unity 闭环实测记录与段 F 汇总：段 D 离线与段 E ros2 指标汇总、CSV 逐列差异、误差曲线图与 JCKY 纸面对照；段 E 实测与段 F 汇总已完成，已于 2026-12-19 03:28 北京时间确认 M5 整体收口</dd>
+
+<dt><a href="{% link docs/operations/m6-seg-a-e.md %}">M6 段 A 至段 E 验收记录</a></dt>
+<dd>M6「多场景评估库、rosbag2 记录回放与自动评估报告」段 A 至段 E 验收记录：4 场景 × 2 遍静水闭环、mcap 录制与重映射回放冒烟、纯 Python SVG 自动报告；工程与本机实测验收完成，待文档审阅后结项</dd>
 </dl>
 
 {: .metadata }
