@@ -45,7 +45,7 @@ permalink: /docs/operations
 <dd>M6「多场景评估库、rosbag2 记录回放与自动评估报告」段 A 至段 E 验收记录：4 场景 × 2 遍静水闭环、mcap 录制与重映射回放冒烟、纯 Python SVG 自动报告；已正式结项（2026-12-20 北京时间，用户确认收口）</dd>
 
 <dt><a href="{% link docs/operations/m7-seg-a-e.md %}">M7 段 A 至段 E 验收记录</a></dt>
-<dd>M7「仿真环境扰动、传感器噪声与避障闭环」段 A 至段 E 验收记录：独立 m7 外层封装与改进 APF、4 场景 × 2 遍 ROS 2 + Unity + mcap 套件、离线与实机冒烟产物及 SHA-256；工程与本机实测验收完成，待文档审阅后结项</dd>
+<dd>M7「仿真环境扰动、传感器噪声与避障闭环」段 A 至段 E 验收记录：独立 m7 外层封装与改进 APF、4 场景 × 2 遍 ROS 2 + Unity + mcap 套件、离线与实机冒烟产物及 SHA-256；已正式结项（2026-12-20 北京时间，用户确认收口）</dd>
 </dl>
 
 {: .metadata }
