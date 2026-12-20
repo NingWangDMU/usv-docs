@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1680" width="1200" height="1680" role="img" aria-labelledby="t d">
+<title id="t">M8 安全保护层与双后端统一部署架构</title>
+<desc id="d">模式状态机、看门狗/限幅/斜率/NaN/围栏保护链、SimRos2 锁步与 Mock 串口双后端、mcap 重映射回放。</desc>
+<defs>
+  <style type="text/css"><![CDATA[
+    .title { font-family: "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 28px; font-weight: 700; fill: #0F172A; }
+    .subtitle { font-family: "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 14px; fill: #475569; }
+    .h { font-family: "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 16px; font-weight: 700; fill: #10345C; }
+    .h-w { font-family: "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+    .t { font-family: "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 13px; fill: #1F2937; }
+    .t-s { font-family: "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; fill: #334155; }
+    .t-xs { font-family: "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 11px; fill: #475569; }
+    .code { font-family: "JetBrains Mono","SFMono-Regular","Consolas",monospace; font-size: 12px; fill: #10345C; }
+    .code-xs { font-family: "JetBrains Mono","SFMono-Regular","Consolas",monospace; font-size: 11px; fill: #334155; }
+    .legend { font-family: "Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-size: 12px; fill: #334155; }
+    .arrow { fill: none; stroke: #2563A8; stroke-width: 1.8; marker-end: url(#arrowHead); }
+    .arrow-g { fill: none; stroke: #2E7D32; stroke-width: 1.8; marker-end: url(#arrowHeadG); }
+    .arrow-o { fill: none; stroke: #C2410C; stroke-width: 1.8; marker-end: url(#arrowHeadO); }
+    .arrow-dash { fill: none; stroke: #64748B; stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#arrowHeadGray); }
+  ]]></style>
+  <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2563A8"/></marker>
+  <marker id="arrowHeadG" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2E7D32"/></marker>
+  <marker id="arrowHeadO" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#C2410C"/></marker>
+  <marker id="arrowHeadGray" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#64748B"/></marker>
+  <filter id="soft" x="-2%" y="-2%" width="104%" height="104%">
+    <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<!-- page bg -->
+<rect x="0" y="0" width="1200" height="1680" fill="#F8FAFC"/>
+
+<!-- header -->
+<text x="60" y="52" class="title">M8 安全保护层与双后端统一部署架构</text>
+<text x="60" y="78" class="subtitle">本机实测口径 · 北京时间（Asia/Shanghai） · 白名单文件相对 $HOME/usv-projects/usv-platform/</text>
+
+<!-- legend -->
+<g transform="translate(60,100)">
+  <rect x="0" y="0" width="1080" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="18" y="14" width="18" height="18" rx="3" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="44" y="28" class="legend">自研（蓝）</text>
+  <rect x="140" y="14" width="18" height="18" rx="3" fill="#DDF1DF" stroke="#2E7D32"/>
+  <text x="166" y="28" class="legend">复用 / 借用（绿）</text>
+  <rect x="300" y="14" width="18" height="18" rx="3" fill="#ECEFF3" stroke="#5B6675"/>
+  <text x="326" y="28" class="legend">外部 / 宿主（灰）</text>
+  <rect x="460" y="14" width="18" height="18" rx="3" fill="#FDE3DE" stroke="#C2410C"/>
+  <text x="486" y="28" class="legend">故障注入 / 锁死（橙）</text>
+  <line x1="680" y1="23" x2="720" y2="23" class="arrow"/>
+  <text x="730" y="28" class="legend">数据 / 指令</text>
+  <line x1="840" y1="23" x2="880" y2="23" class="arrow-dash"/>
+  <text x="890" y="28" class="legend">回放隔离</text>
+</g>
+
+<!-- layer 1: command source -->
+<g transform="translate(60,170)" filter="url(#soft)">
+  <rect x="0" y="0" width="1080" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="0" y="0" width="1080" height="34" rx="10" fill="#10345C"/>
+  <rect x="0" y="20" width="1080" height="14" fill="#10345C"/>
+  <text x="20" y="23" class="h-w">上层指令源（控制 / 评估套件）</text>
+  <rect x="24" y="50" width="320" height="44" rx="6" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="40" y="70" class="t">期望推力 / 模式指令</text>
+  <text x="40" y="86" class="code-xs">cmd_left / cmd_right / mode</text>
+  <rect x="370" y="50" width="330" height="44" rx="6" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="386" y="70" class="t">故障套件 m8_fault_suite</text>
+  <text x="386" y="86" class="code-xs">f1–f6 场景驱动 · contract_ok</text>
+  <rect x="726" y="50" width="330" height="44" rx="6" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="742" y="70" class="t">报告 m8_report</text>
+  <text x="742" y="86" class="code-xs">M8_EVAL_REPORT · suite_summary</text>
+</g>
+
+<!-- arrow down -->
+<line x1="600" y1="280" x2="600" y2="310" class="arrow"/>
+
+<!-- layer 2: safety shell -->
+<g transform="translate(60,314)" filter="url(#soft)">
+  <rect x="0" y="0" width="1080" height="430" rx="10" fill="#FFFFFF" stroke="#2563A8" stroke-width="2"/>
+  <rect x="0" y="0" width="1080" height="36" rx="10" fill="#1D4ED8"/>
+  <rect x="0" y="22" width="1080" height="14" fill="#1D4ED8"/>
+  <text x="20" y="24" class="h-w">安全保护壳 training/m8_safety_shell.py</text>
+  <text x="760" y="24" class="h-w" style="font-size:13px;font-weight:400">上电默认 DISARMED（0 N）</text>
+
+  <!-- state machine -->
+  <text x="24" y="66" class="h">模式状态机</text>
+  <!-- DISARMED -->
+  <rect x="24" y="80" width="150" height="54" rx="8" fill="#ECEFF3" stroke="#5B6675"/>
+  <text x="44" y="103" class="t">DISARMED</text>
+  <text x="44" y="120" class="t-xs">输出 0 N</text>
+  <!-- MANUAL -->
+  <rect x="214" y="80" width="150" height="54" rx="8" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="244" y="103" class="t">MANUAL</text>
+  <text x="234" y="120" class="t-xs">人工指令</text>
+  <!-- AUTO -->
+  <rect x="404" y="80" width="150" height="54" rx="8" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="452" y="103" class="t">AUTO</text>
+  <text x="430" y="120" class="t-xs">自动闭环</text>
+  <!-- ESTOP -->
+  <rect x="594" y="80" width="170" height="54" rx="8" fill="#FDE3DE" stroke="#C2410C"/>
+  <text x="640" y="103" class="t">ESTOP</text>
+  <text x="612" y="120" class="t-xs">锁死 0 N</text>
+  <!-- reset note -->
+  <rect x="790" y="80" width="266" height="54" rx="8" fill="#FDE3DE" stroke="#C2410C"/>
+  <text x="808" y="103" class="t-s">仅显式 reset_estop</text>
+  <text x="808" y="120" class="t-xs">可回到 DISARMED</text>
+
+  <!-- state arrows -->
+  <line x1="174" y1="107" x2="214" y2="107" class="arrow"/>
+  <line x1="364" y1="107" x2="404" y2="107" class="arrow"/>
+  <path d="M554 100 C570 70, 590 70, 594 100" class="arrow-o"/>
+  <path d="M679 134 C700 170, 820 170, 840 134" class="arrow-o"/>
+  <text x="700" y="168" class="t-xs">ESTOP 锁死后不得自行离开</text>
+
+  <!-- protection chain -->
+  <text x="24" y="180" class="h">保护链（按顺序）</text>
+  <!-- boxes -->
+  <rect x="24" y="196" width="190" height="70" rx="8" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="40" y="222" class="t">① 看门狗</text>
+  <text x="40" y="242" class="code-xs">cmd / odom 默认 0.5 s</text>
+  <text x="40" y="256" class="t-xs">超时 → ESTOP</text>
+
+  <rect x="234" y="196" width="190" height="70" rx="8" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="250" y="222" class="t">② 推力限幅</text>
+  <text x="250" y="242" class="code-xs">[-50, +50] N</text>
+  <text x="250" y="256" class="t-xs">单桨硬边界</text>
+
+  <rect x="444" y="196" width="190" height="70" rx="8" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="460" y="222" class="t">③ 变化率限幅</text>
+  <text x="460" y="242" class="code-xs">100 N/s</text>
+  <text x="460" y="256" class="t-xs">斜率保护</text>
+
+  <rect x="654" y="196" width="190" height="70" rx="8" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="670" y="222" class="t">④ NaN / Inf 清洗</text>
+  <text x="670" y="242" class="code-xs">非法量 → 安全值</text>
+  <text x="670" y="256" class="t-xs">禁止污染后端</text>
+
+  <rect x="864" y="196" width="190" height="70" rx="8" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="880" y="222" class="t">⑤ 地理围栏</text>
+  <text x="880" y="242" class="code-xs">E [-5,25] / N [-5,15] m</text>
+  <text x="880" y="256" class="t-xs">ENU 默认窗</text>
+
+  <!-- chain arrows -->
+  <line x1="214" y1="231" x2="234" y2="231" class="arrow"/>
+  <line x1="424" y1="231" x2="444" y2="231" class="arrow"/>
+  <line x1="634" y1="231" x2="654" y2="231" class="arrow"/>
+  <line x1="844" y1="231" x2="864" y2="231" class="arrow"/>
+
+  <!-- safe output -->
+  <rect x="24" y="292" width="1032" height="110" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="40" y="320" class="h">安全输出</text>
+  <text x="40" y="344" class="t">safe_left / safe_right（N） + safety_state</text>
+  <text x="40" y="366" class="code-xs">话题对齐：/usv/thrusters/left/thrust · /usv/thrusters/right/thrust · /usv/safety_state</text>
+  <text x="40" y="386" class="t-xs">DISARMED / ESTOP：强制 0 N；锁死期非零输出计数应为 0</text>
+</g>
+
+<!-- arrow to adapter -->
+<line x1="600" y1="744" x2="600" y2="774" class="arrow"/>
+
+<!-- layer 3: backend adapter -->
+<g transform="translate(60,778)" filter="url(#soft)">
+  <rect x="0" y="0" width="1080" height="70" rx="10" fill="#FFFFFF" stroke="#2563A8" stroke-width="2"/>
+  <rect x="0" y="0" width="1080" height="70" rx="10" fill="#DCEBFA"/>
+  <text x="30" y="30" class="h">双后端适配器 training/m8_backend_adapter.py</text>
+  <text x="30" y="52" class="t-s">统一部署接口：上层只面对安全壳；后端可切换仿真 ROS 2 或 Mock 串口硬件</text>
+</g>
+
+<!-- fork arrows -->
+<line x1="360" y1="848" x2="360" y2="888" class="arrow"/>
+<line x1="840" y1="848" x2="840" y2="888" class="arrow"/>
+<path d="M600 848 L600 868 L360 868" class="arrow"/>
+<path d="M600 848 L600 868 L840 868" class="arrow"/>
+
+<!-- Sim backend -->
+<g transform="translate(60,892)" filter="url(#soft)">
+  <rect x="0" y="0" width="520" height="430" rx="10" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="0" y="0" width="520" height="36" rx="10" fill="#14401A"/>
+  <rect x="0" y="22" width="520" height="14" fill="#14401A"/>
+  <text x="16" y="24" class="h-w">SimRos2Backend（仿真）</text>
+
+  <rect x="16" y="52" width="488" height="70" rx="8" fill="#DDF1DF" stroke="#2E7D32"/>
+  <text x="30" y="76" class="t">ROS 2 锁步桥 m8_deploy_bridge.py</text>
+  <text x="30" y="96" class="code-xs">只读导入 m4_sim_link.SimLink</text>
+  <text x="30" y="112" class="t-xs">每拍发布推力与安全状态；退出 finally 归零</text>
+
+  <rect x="16" y="136" width="488" height="96" rx="8" fill="#ECEFF3" stroke="#5B6675"/>
+  <text x="30" y="160" class="t">话题 / 服务</text>
+  <text x="30" y="180" class="code-xs">/usv/odom · /usv/thrusters/*/thrust</text>
+  <text x="30" y="196" class="code-xs">/usv/safety_state</text>
+  <text x="30" y="214" class="code-xs">/usv/sim/reset · /usv/sim/step · call_step(5)</text>
+
+  <rect x="16" y="248" width="488" height="70" rx="8" fill="#ECEFF3" stroke="#5B6675"/>
+  <text x="30" y="272" class="t">锁步时序</text>
+  <text x="30" y="292" class="code-xs">每拍 0.10 s = 5 × 0.02 s</text>
+  <text x="30" y="308" class="t-xs">Unity Usv_M3_Calm · 单艇 usv_a</text>
+
+  <rect x="16" y="334" width="488" height="78" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-dasharray="5 4"/>
+  <text x="30" y="358" class="t">mcap 回放隔离</text>
+  <text x="30" y="378" class="code-xs">强制重映射 4 话题 → /m8_replay_smoke/...</text>
+  <text x="30" y="394" class="t-xs">不向在线 /usv/* 注入推力</text>
+</g>
+
+<!-- Mock backend -->
+<g transform="translate(620,892)" filter="url(#soft)">
+  <rect x="0" y="0" width="520" height="430" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
+  <rect x="0" y="0" width="520" height="36" rx="10" fill="#B42318"/>
+  <rect x="0" y="22" width="520" height="14" fill="#B42318"/>
+  <text x="16" y="24" class="h-w">MockHardwareBackend（离线）</text>
+
+  <rect x="16" y="52" width="488" height="90" rx="8" fill="#FDE3DE" stroke="#C2410C"/>
+  <text x="30" y="76" class="t">14 字节串口帧</text>
+  <text x="30" y="96" class="code-xs">帧头 0xAA 0x55 + 载荷 + CRC-16/CCITT</text>
+  <text x="30" y="116" class="t-xs">离线专属：断连与 CRC 损坏注入</text>
+
+  <rect x="16" y="158" width="488" height="90" rx="8" fill="#DCEBFA" stroke="#2563A8"/>
+  <text x="30" y="182" class="t">场景边界</text>
+  <text x="30" y="202" class="t-s">f6 断连 / CRC 损坏：离线 ×2 遍已实测</text>
+  <text x="30" y="222" class="t-xs">ROS 2 锁步模式不触发串口 CRC 故障</text>
+
+  <rect x="16" y="264" width="488" height="90" rx="8" fill="#ECEFF3" stroke="#5B6675"/>
+  <text x="30" y="288" class="t">与仿真后端关系</text>
+  <text x="30" y="308" class="t-s">同一安全壳 / 同一适配接口</text>
+  <text x="30" y="328" class="t-xs">用于离线契约与故障注入，不替代实艇真机</text>
+
+  <rect x="16" y="370" width="488" height="42" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="30" y="396" class="t-xs">f4 围栏：离线已测；Unity ENU 朝东单跑仍【未验证】</text>
+</g>
+
+<!-- footer note -->
+<g transform="translate(60,1350)">
+  <rect x="0" y="0" width="1080" height="280" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="24" y="36" class="h">验收口径要点（文档页正文完整哈希）</text>
+  <text x="24" y="66" class="t">· 白名单 7 文件：safety_shell / backend_adapter / deploy_bridge / fault_suite / report / m8_safety_suite_v1.json / test_m8_unit.py</text>
+  <text x="24" y="92" class="t">· 单元测试：tests/test_m8_unit.py 18/18 正常（0.21 s，2026-12-21 00:09:25 北京时间）【本机实测】</text>
+  <text x="24" y="118" class="t">· 段 D 离线：f1–f6 ×2 共 12 条，contract_ok=True，锁死期非零输出 0，telemetry 两遍一致 True</text>
+  <text x="24" y="144" class="t">· 段 E-2：f1/f2/f3/f5 ×2，8 遍 mcap complete/unpack/replay 均为 True，contract_ok=True，banned_hits=[]</text>
+  <text x="24" y="170" class="t">· 受保护基线终验：M3M4_20_FINAL_OK 与 M7_7_FINAL_OK 全数一致；Usv_M3_Calm.unity 未改动</text>
+  <text x="24" y="196" class="t">· 状态：本机工程验收已闭环（待用户审阅合并后正式结项）</text>
+  <text x="24" y="230" class="t-xs">配色与线型对齐本站第二阶段正式架构图；本图为竖排网页交付版。</text>
+  <text x="24" y="254" class="t-xs">路径占位：$HOME/usv-projects/usv-platform/ · 时间：北京时间（Asia/Shanghai）</text>
+</g>
+</svg>

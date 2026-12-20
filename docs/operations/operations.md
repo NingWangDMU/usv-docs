@@ -46,6 +46,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m7-seg-a-e.md %}">M7 段 A 至段 E 验收记录</a></dt>
 <dd>M7「仿真环境扰动、传感器噪声与避障闭环」段 A 至段 E 验收记录：独立 m7 外层封装与改进 APF、4 场景 × 2 遍 ROS 2 + Unity + mcap 套件、离线与实机冒烟产物及 SHA-256；已正式结项（2026-12-20 北京时间，用户确认收口）</dd>
+
+<dt><a href="{% link docs/operations/m8-seg-a-e.md %}">M8 段 A 至段 E 验收记录</a></dt>
+<dd>M8「仿真-实艇统一部署接口与安全保护层」段 A 至段 E 验收记录：安全保护壳与双后端适配、离线 f1–f6 ×2、ROS 2 + Unity 锁步 + mcap（f1/f2/f3/f5 ×2）及完整 SHA-256；本机工程验收已闭环（待用户审阅合并后正式结项）</dd>
 </dl>
 
 {: .metadata }
