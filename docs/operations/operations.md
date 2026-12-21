@@ -49,6 +49,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m8-seg-a-e.md %}">M8 段 A 至段 E 验收记录</a></dt>
 <dd>M8「仿真-实艇统一部署接口与安全保护层」段 A 至段 E 验收记录：安全保护壳与双后端适配、离线 f1–f6 ×2、ROS 2 + Unity 锁步 + mcap（f1/f2/f3/f5 ×2）及完整 SHA-256；已正式结项（2026-12-21 北京时间，用户确认收口）</dd>
+
+<dt><a href="{% link docs/operations/m9-seg-e.md %}">M9 段 E 验收记录</a></dt>
+<dd>M9「具身智能策略训练闭环」段 E 验收记录：方案 A 合成节点修复与阶段 2 核验、观测连续性检查同步、第 5 步 6 回合联合验收、5 seed × 3 策略 15 回合 ros2_m3 正式评测及完整 SHA-256（2026-12-21 北京时间，用户确认段 E 实测基线；不代表 M9 整体结项）</dd>
 </dl>
 
 {: .metadata }
