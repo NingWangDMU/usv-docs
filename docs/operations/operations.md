@@ -67,6 +67,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m14-headon-retrain.md %}">M14 重训记录</a></dt>
 <dd>M14「迎头风流扰动重训」记录：从 M12 候选热启动的首轮至第四轮离线训练与离线评测，以及第三轮候选段 E Unity 零扰动联机对照验证 E-0 至 E-3；第三轮 lambda_0p01/seed_20261229 离线 partly_met，留出集满足 10/15，平滑度 15/15，安全 0/0/0；段 E 零扰动 9 回合录包 27009 / 27009 帧一致，只逐项记录结果；扰动下联机表现仍未验证；已正式结项（2026-12-24 22:12 北京时间，UTC+8【用户确认】）</dd>
+
+<dt><a href="{% link docs/operations/m15-online-disturb.md %}">M15 联机扰动验证记录</a></dt>
+<dd>M15「Unity 联机侧风、浪、流扰动注入与扰动下联机验证」记录：方式甲新增扰动注入，段 D 写入 20 个文件，Python 单测 17/17 ok，Unity EditMode 3/3 ok；calm_9 零扰动 9/9 与 M14 段 E 联机差值均为 ±0.0000 m；priority_45 为 45/45，安全事件 0；full_135 在 M5 强横流处因 safety=97 停机，未生成结果文件。M15 联机验证结项，full_135 止步于 M5 强横流安全门禁，暂不重跑。</dd>
 </dl>
 
 {: .metadata }
