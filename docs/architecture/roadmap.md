@@ -2,7 +2,7 @@
 title: 阶段路线与进度
 parent: 项目与架构
 nav_order: 2
-last_modified_date: 2026-12-25
+last_modified_date: 2026-12-26
 ---
 
 # 阶段路线与进度
@@ -47,8 +47,8 @@ last_modified_date: 2026-12-25
       <td>2. 自有模块接入</td>
       <td><ul class="cell-list"><li>自有动力学</li><li>传感器</li><li>控制接口替换</li></ul></td>
       <td>接口文档<wbr>与可替换模块</td>
-      <td><ul class="cell-list"><li>自有工程 M0–M8 与 M15 联机扰动模块已验收</li><li>视觉外观与实艇侧未展开</li><li>逐项见下文各里程碑节与 <a href="{{ '/docs/operations' | relative_url }}">运行与验收</a></li></ul></td>
-      <td>仿真侧主线已落地（M0–M8、M15）；视觉与实艇待扩展</td>
+      <td><ul class="cell-list"><li>自有工程 M0–M8 与 M15 联机扰动模块已验收</li><li>M16 独立场景副本可视化升级已结项</li><li>实艇侧未展开</li><li>逐项见下文各里程碑节与 <a href="{{ '/docs/operations' | relative_url }}">运行与验收</a></li></ul></td>
+      <td>仿真侧主线已落地（M0–M8、M15、M16 可视化）；实艇待扩展</td>
     </tr>
     <tr>
       <td>3. 训练、测试与实艇</td>
@@ -92,6 +92,7 @@ last_modified_date: 2026-12-25
 >
 > - **阶段 2 / 3（2026-12-08 阶段 1 历史口径）**：记录器局部验证已完成，不改变阶段 2 与阶段 3 仍未开始的判断。阶段 3 里的训练、评估、部署与实艇没有本轮验收。
 > - **阶段 2 / 3（截至 2026-12-25 北京时间）**：自有工程已完成 M0–M15【盒上核对】。阶段 1 仍不标成整体关闭。
+> - **阶段 2 / 3（截至 2026-12-26 北京时间）**：自有工程已完成 M0–M16，其中 M16 为独立场景副本可视化升级【本机实测】【用户确认】。阶段 1 仍不标成整体关闭。
 > - **阶段 1 已记录**：
 >   1. 原先缺少的速度 / 位移响应已有本机实测记录；
 >   2. GNSS 三项结论；
@@ -107,7 +108,7 @@ last_modified_date: 2026-12-25
 
 阶段 1 的结论汇总与遗留清单见 [第一阶段结论与遗留清单]({% link docs/architecture/stage1-conclusion.md %})。
 
-第二阶段的纸面架构方案见 [第二阶段架构方案]({% link docs/architecture/stage2-architecture.md %})。`v0.7` 为早期纸面架构基线；自有工程 M0–M15 已陆续落地，逐项记录见下文与 [运行与验收]({% link docs/operations/operations.md %})。
+第二阶段的纸面架构方案见 [第二阶段架构方案]({% link docs/architecture/stage2-architecture.md %})。`v0.7` 为早期纸面架构基线；自有工程 M0–M16 已陆续落地，逐项记录见下文与 [运行与验收]({% link docs/operations/operations.md %})。
 
 ## M4 段 D 实测记录（2026-12-18）
 
@@ -378,6 +379,29 @@ last_modified_date: 2026-12-25
    - `full_135` 停机前的逐项指标未落盘【未验证】。
 4. **与历史表述的关系**：本节只补记 M15 记录入口，不改动本页其他历史记录，包括上方 M14 节中「M15 候选方向……尚未立项」的当时表述。
 
+## M16 独立场景副本可视化升级记录（2026-12-26）
+
+| 项目 | 记录 | 状态 |
+| --- | --- | --- |
+| M16：独立场景副本可视化升级 | 在 `Usv_M16_Visual.unity` 上完成 HDRP 水面、天空与 MARUS 船体外观升级；段 D 三视角截图与段 E `calm_9` 零扰动回归已记录。详见 [M16 独立场景副本可视化升级记录]({% link docs/operations/m16-visual-upgrade.md %}) | 结项完成【本机实测】【用户确认】 |
+
+**表下详单**
+
+1. **场景与隔离**【本机实测】：
+   - 副本 `unity/usv-sim/Assets/Usv/Scenes/Usv_M16_Visual.unity`，SHA-256 `de346bade2efca754911c728251c02902c35aeb8dd6e121f7b859e2c3954a065`。
+   - `added_count=11`，`stripped_count=0`。
+   - Unity EditMode `M16VisualIsolationTests` 为 `8/8 ok`；Python `test_m16_unit.py` 为 `11/11 ok`。
+   - 38 项受保护基线为 `38/38 ok`。
+2. **段 D**【本机实测】【用户确认】：
+   - 2026-12-26 14:32–14:35 北京时间取得 `follow` / `topdown` / `closeup` 三视角 Play 截图。
+   - 艏向与 `+Z` / ENU East 对齐，水线自然，用户已接受。
+3. **段 E**【本机实测】：
+   - E1 对照组 `calm_9` 为 9/9，耗时 `148.324 s`。
+   - E2 视觉组 `calm_9` 为 9/9，耗时 `167.681 s`，增加 `+19.357 s`（`+13.05%`）。
+   - E2 vs E1：`final_distance_m` 最大差 `0.000181 m`，`_trace_dist_after` 最大差 `0.007818 m`，低于 `0.02 m` 门槛。
+   - 停服后只读核对（2026-12-26 21:09:20 北京时间）：`PROC_AFTER converter=0 odom=0 lockstep=0 adapter=0 recorder=0`，`PORT_30052_CLOSED=yes`，`PORT_47561_CLOSED=yes`，`BASELINE_38_CHECK status=OK_38_OF_38`，`STOP_BASELINE38_DRYRUN_RC=0`，`M16_SEG_E_STOP_CHECK=OK`【本机实测】。
+4. **与历史表述的关系**：本节只补记 M16 记录入口，不改动本页其他历史记录，包括下方「当前主线（2026-12-25，M15 结项后）」中「M16：待立项」的当时表述。
+
 ---
 
 ## 记录器局部进度
@@ -554,7 +578,13 @@ last_modified_date: 2026-12-25
 
 ## 下一步
 
-### 当前主线（2026-12-25，M15 结项后）
+### 当前主线（2026-12-26，M16 结项后）
+
+- **M16**：独立场景副本可视化升级结项完成【本机实测】【用户确认】。详见 [M16 独立场景副本可视化升级记录]({% link docs/operations/m16-visual-upgrade.md %})。
+- **M15**：联机验证结项，`full_135` 止步于 M5 强横流安全门禁，暂不重跑【用户确认】。
+- **阶段 1**：原版最小闭环仍为进行中（阶段性收尾、未整体关闭）。
+
+### 2026-12-25 口径（M15 结项后，历史记录）
 
 - **M15**：联机验证结项，`full_135` 止步于 M5 强横流安全门禁，暂不重跑【用户确认】。详见 [M15 联机扰动注入与扰动下联机验证记录]({% link docs/operations/m15-online-disturb.md %})。
 - **M16**：待立项。
@@ -853,3 +883,4 @@ last_modified_date: 2026-12-25
 · **2026-12-08**：Asia/Shanghai（UTC+8），增补工程副本「持久化完整 TF 树」验收结论（本机实测；不表示阶段 1 关闭），并改写阶段表与下一步的「待定」说明。<br>
 · **状态**：已发布（2026-12-07，PR #15）；2026-12-08 增补已审阅并发布（PR #17）。不是动力学 / 完整曲线 / 许可证通过，也不回写 Prefab，也不表示记录器全部问题已关闭。
 <br>· **2026-12-25**：Asia/Shanghai（UTC+8），同步阶段表中阶段 2 / 3 的真实进度（截至 M15 结项），并标注两处过时说明的历史口径；阶段 0、阶段 1 保持原貌，阶段 1 仍为进行中。
+<br>· **2026-12-26**：北京时间（Asia/Shanghai，UTC+8），补记 M16 独立场景副本可视化升级结项，并同步阶段 2 进度；阶段 0、阶段 1 保持原貌，阶段 1 仍为进行中。

@@ -70,6 +70,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m15-online-disturb.md %}">M15 联机扰动验证记录</a></dt>
 <dd>M15「Unity 联机侧风、浪、流扰动注入与扰动下联机验证」记录：方式甲新增扰动注入，段 D 写入 20 个文件，Python 单测 17/17 ok，Unity EditMode 3/3 ok；calm_9 零扰动 9/9 与 M14 段 E 联机差值均为 ±0.0000 m；priority_45 为 45/45，安全事件 0；full_135 在 M5 强横流处因 safety=97 停机，未生成结果文件。M15 联机验证结项，full_135 止步于 M5 强横流安全门禁，暂不重跑。</dd>
+
+<dt><a href="{% link docs/operations/m16-visual-upgrade.md %}">M16 独立场景副本可视化升级记录</a></dt>
+<dd>M16「独立场景副本可视化升级」记录：独立场景副本 Usv_M16_Visual.unity 的 HDRP 水面、天空与 MARUS 船体外观；EditMode 8/8 ok，Python 单测 11/11 ok，38 项受保护基线 38/38 ok；段 D 三视角 Play 截图已由用户接受；段 E calm_9 零扰动回归中，视觉组与对照组的终距与逐帧距离差低于 0.02 m，耗时增加 +13.05%。结项完成。</dd>
 </dl>
 
 {: .metadata }
