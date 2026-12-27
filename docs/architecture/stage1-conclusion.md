@@ -118,7 +118,7 @@ description: 阶段 1 结论汇总页：已完成项、推迟项、已知现象�
   - 示例模型与材质、T200 曲线数据、`MathNet.Numerics.dll`；
   - 无许可证头的源文件（如 `RNG_CS.compute`、`ThrusterAsset.cs`）、YetAnotherHttpHandler；
   - 询问 LABUST 的邮件草稿已备、暂不发送【用户确认】；
-  - proto：上游 `main` 有 Apache-2.0 `LICENSE`，生成代码的 `csharp`、`python` 分支没有【网页核对】；是否覆盖生成分支未确认。
+  - proto：上游 `main` 有 Apache-2.0 `LICENSE`，生成代码的 `csharp`、`python` 分支没有（网页核对）【盒上核对】；是否覆盖生成分支未确认。
 
 ---
 

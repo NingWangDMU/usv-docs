@@ -24,7 +24,10 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 - **不是实时复查**：本页不是打开页面时的实时复查，也**不是**动力学 / 完整曲线 / 许可证通过。
 
 {: .note }
-**首次补记背景（2026-12-07，UTC+8）**：起草本页时，线上站与仓库 `main`（tip `9bd1066b…`，已合并 PR #14 表观纵荡阻尼辨识）尚无 Stage-1C A-Hold / A3-R8-S6 / R1 / R2 / R3 专页；本页为首次补记，其后随 PR #15（合并提交 `6fcd179f`）发布。【云端电脑离线】
+**首次补记背景（2026-12-07，UTC+8）**
+
+- 起草本页时，线上站与仓库 `main`（tip `9bd1066b82ceffb04e2fd291f171d2dde534bd56`，已合并 PR #14 表观纵荡阻尼辨识）尚无 Stage-1C A-Hold / A3-R8-S6 / R1 / R2 / R3 专页
+- 本页为首次补记，其后随 PR #15（合并提交 `6fcd179f`）发布。【盒上核对】
 
 路径占位：`$HOME`、`$MARUS_COPY=$HOME/usv-projects/marus2-example-a3r6`、`$ROS2_WS`、`$RECORDS`。正文不写死个人主目录。
 
@@ -45,9 +48,9 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 ## 0. 先看这里（给新手）
 
 1. 这是 **S6 回调组诊断** 的 **三轮重复**（R1 / R2 / R3），配置为 `pre_enable_only=true`、`cb_trace=true`、`cb_group_mode=default`、`watch_csv_mode=stat_only`。保持窗约 5 s，**不做 enable / 驱动**。【本机实测】
-2. **形状三轮一样**：晚到的 PWM，晚在「中间件收到之后、回调开始之前」，不是回调本身慢；`recv_ts` 相邻间隙最大约 0.0503–0.0504 s（无 >0.10）。【云端电脑离线】
-3. **越线不一致**：R1 未越线，R2 越线（`FAIL_STOP heartbeat_gap_gt_force_hold_window`），R3 未越线。【本机实测】+【云端电脑离线】
-4. 迟到分类（thr=0.05）三轮都是 **not_blocked**。【云端电脑离线】
+2. **形状三轮一样**：晚到的 PWM，晚在「中间件收到之后、回调开始之前」，不是回调本身慢；`recv_ts` 相邻间隙最大约 0.0503–0.0504 s（无 >0.10）。【盒上核对】
+3. **越线不一致**：R1 未越线，R2 越线（`FAIL_STOP heartbeat_gap_gt_force_hold_window`），R3 未越线。【本机实测】+【盒上核对】
+4. 迟到分类（thr=0.05）三轮都是 **not_blocked**。【盒上核对】
 5. **`RESULT_OK=True` 不是 PASS**；本页任何一轮都不是动力学 PASS，也不是「已修好」。【方案建议】边界声明
 
 ---
@@ -64,7 +67,7 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 
 | 名称 | 含义 | 门禁用它吗 |
 | --- | --- | --- |
-| **`pwm_max_gap_s` / `recv_gap`** | 编排器 `on_pwm` 用 wall 时钟看到的相邻 PWM **开始**间隙【代码审查】 | 是（保持窗内 >0.20 s → `FAIL_STOP`） |
+| **`pwm_max_gap_s` / `recv_gap`** | 编排器 `on_pwm` 用 wall 时钟看到的相邻 PWM **开始**间隙（代码审查）【盒上核对】 | 是（保持窗内 >0.20 s → `FAIL_STOP`） |
 | **窗内 `recv_gap`** | 只统计保持窗内的上述间隙 | 是（trip 判据） |
 | **`begin−recv`** | 单次「`recv_ts` → 回调 begin」排队 / 调度延迟；用于 H7 覆盖分类 | **否**（不是门禁直接判据） |
 
@@ -90,7 +93,7 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 | R3 包 | `$HOME/stage1c_a_hold_a3r8_s6r3_pkg.tar.gz`，574748 B，SHA256 `6349bcd8acb032fa265a8a8ff7981eb4b4c8a12392cb1d4bffdf3f20d85029bd` | 本机实测 |
 | 离线报告（箱内，未改原文） | SHA256 `9e1feec4fecdad1b6e9ac4d37a05410fc141c7573ffb773d4a9dbeb33ddbbf3f`（15984 B） | 云端电脑离线 |
 | enable | 全程无 `enable=true`；收尾仅 `set_enable false` | 本机实测 |
-| Play | Don't Save 退出【用户确认】；CSV 文件名 UTC `20261207_033856` → **11:38:56 CST**【由文件名推断】 | 用户确认 / 由文件名推断 |
+| Play | Don't Save 退出【用户确认】；CSV 文件名 UTC `20261207_033856` → **11:38:56 CST**（由文件名推断）【未验证】 | 用户确认 / 由文件名推断 |
 
 ---
 
@@ -105,7 +108,7 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 | thr 0.05 迟到 | 23/23 not_blocked | 14/14 not_blocked | 18/18 not_blocked |
 | `recv_ts` 间隙 max | ≈0.0504；无 >0.10 | ≈0.0504；无 >0.10 | ≈0.0503；无 >0.10 |
 
-数值来自同一分析脚本与窗口辅助脚本的离线重算；R2 窗终点用 `hold_aborted`（适配修改，见离线报告）。【云端电脑离线】
+数值来自同一分析脚本与窗口辅助脚本的离线重算；R2 窗终点用 `hold_aborted`（适配修改，见离线报告）。【盒上核对】
 
 ---
 
@@ -124,7 +127,7 @@ permalink: /docs/operations/stage1c-a-hold-a3r8-s6-three-round
 - 编排器控制台在 trace 写完后出现过 `Destroyable` 类异常（R1 也有）——NOTE，【未验证】。
 - 适配器 SIGINT 后端口约 6 s 释放，进程残留约 1–2 分钟再退出（R1/R2/R3 同类）——NOTE。【本机实测】
 - Unity `dvl_probe` 行数 0（三轮相同）——NOTE。【本机实测】
-- R3 `pwm_cadence` 的 `send_gap` 几乎全空，不影响门禁用的 `recv_gap`——NOTE。【云端电脑离线】
+- R3 `pwm_cadence` 的 `send_gap` 几乎全空，不影响门禁用的 `recv_gap`——NOTE。【盒上核对】
 - `T200` / `forceReq_N` 许可仍未决；**不得**拿本页结果绕过。【方案建议】
 - 门禁未放宽；采样开销【未验证】，不得当根因。
 

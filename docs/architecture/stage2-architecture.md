@@ -100,9 +100,9 @@ description: 第二阶段架构方案 v0.7（纸面方案）：模块划分、�
 | --- | --- | --- | --- | --- |
 | Q01 | <span class="nowrap">§模块 / §话题</span> | <code class="nowrap">/usv/odom</code> 发布者前后不一致 | 高 | 已改；用户已采纳 <span class="nowrap">2026-12-10</span> |
 | Q02 | §话题 | 话题表缺 <code class="nowrap">/usv/sim/step</code> | 高 | 已改；用户已采纳 <span class="nowrap">2026-12-10</span> |
-| Q03 | <span class="nowrap">§话题 / §训练接口</span> | <code class="nowrap">reset</code> 写「或 <code class="nowrap">std_srvs/Trigger</code>」，但 Trigger 不能带 seed | 高 | 已改；用户已采纳 <span class="nowrap">2026-12-10</span> |
-| Q04 | §训练接口 | 锁步没说 Unity 在两次 <code class="nowrap">step</code> 之间是否自己往前跑 | 高 | 已改；用户已采纳 <span class="nowrap">2026-12-10</span><br>（仍【未验证】） |
-| Q05 | <span class="nowrap">§话题 / §训练接口</span> | 看门狗 0.5 s 与锁步每步 N 个仿真步的关系没写 | 中 | 已改；用户已采纳 <span class="nowrap">2026-12-10</span><br>（N 取值与二选一仍「M3 开工前定」） |
+| Q03 | <span class="nowrap">§话题 / §训练接口</span> | <code class="nowrap">reset</code> 写 Trigger 不能带 seed | 高 | 已采纳 <span class="nowrap">2026-12-10</span> |
+| Q04 | §训练接口 | 锁步两次 <code class="nowrap">step</code> 间是否自由推进未写 | 高 | 已采纳 <span class="nowrap">2026-12-10</span>（【未验证】） |
+| Q05 | <span class="nowrap">§话题 / §训练接口</span> | 看门狗 0.5 s 与每步 N 步关系未写 | 中 | 已采纳 <span class="nowrap">2026-12-10</span>（N 值待定） |
 | Q06 | §话题 | <code class="nowrap">/clock</code> 写成由适配器发布，换桥接后谁发没说 | 中 | 已改；用户已采纳 <span class="nowrap">2026-12-10</span> |
 | Q07 | 框图竖排 | 实艇两行说明压在虚线框下边，出框 | 中 | 框图已改；用户已采纳 <span class="nowrap">2026-12-10</span> |
 | Q08 | 框图 M1 | Unity 层左下 / 右下空白；验收面板底部空白 | 中 | 框图已改；用户已采纳 <span class="nowrap">2026-12-10</span> |
@@ -158,7 +158,7 @@ description: 第二阶段架构方案 v0.7（纸面方案）：模块划分、�
 **表下详单**
 {: .no_toc }
 
-- **动力学 `IVesselDynamics`**：自有 C#，按 Fossen 3-DOF 公式写；参考 PythonVehicleSimulator `otter.py` 做数值对照（参考库 MIT【官方】）；可替换：3-DOF ↔ 6-DOF ↔ MARUS `BoatPhysics` 包装。
+- **动力学 `IVesselDynamics`**：自有 C#，按 Fossen 3-DOF 公式写；参考 PythonVehicleSimulator `otter.py` 做数值对照（参考库 MIT（官方）【盒上核对】）；可替换：3-DOF ↔ 6-DOF ↔ MARUS `BoatPhysics` 包装。
 - **推进 `IPropulsion`**：借 MARUS `Thruster` / `ThrusterController` 结构改造（Apache-2.0，可改，须标改动）；缺口：T200 曲线数据。
 - **环境 `IEnvironment`**：M1–M3 平静水面（自有）；阶段 3 接 HDRP 内置 Water System【用户确认】【未验证】。
 - **传感器 `ISensor`**：借 `marus2-sensors`（逻辑）+ 自有噪声层；缺口：`RNG_CS.compute` 无许可头。
@@ -173,10 +173,10 @@ description: 第二阶段架构方案 v0.7（纸面方案）：模块划分、�
 
 ### 坐标与单位
 
-- **ROS 世界系（短距）**：ENU——X 东、Y 北、Z 天；右手系【官方】REP-103。
-- **ROS 机体系**：FLU——x 前、y 左、z 上【官方】REP-103。
-- **帧树**：`map → odom → usv/base_link → 各传感器帧`【官方】REP-105。
-- **偏航符号**：右手定则；俯视逆时针为正【官方】REP-103。
+- **ROS 世界系（短距）**：ENU——X 东、Y 北、Z 天；右手系（官方）【盒上核对】REP-103。
+- **ROS 机体系**：FLU——x 前、y 左、z 上（官方）【盒上核对】REP-103。
+- **帧树**：`map → odom → usv/base_link → 各传感器帧`（官方）【盒上核对】REP-105。
+- **偏航符号**：右手定则；俯视逆时针为正（官方）【盒上核对】REP-103。
   - 双桨差动：只推左桨 → 顺时针转 → ω_z < 0（船头向右），M1 验收按此判定。
 - **Unity**：左手系，y 向上；全部换算只在桥接层（`FrameConvert.cs`）做一次【方案建议】。
   - 位置（【方案建议】【未验证】）：ROS (x, y, z) = Unity (z, −x, y)；
@@ -188,16 +188,16 @@ description: 第二阶段架构方案 v0.7（纸面方案）：模块划分、�
 
 | 话题 | 类型 | 方向 | 单位 / 说明 |
 | --- | --- | --- | --- |
-| <code class="softwrap">/<wbr>usv/<wbr>thrusters/<wbr>left/<wbr>thrust</code> | <code class="softwrap">std_msgs/<wbr>Float64</code> | <span class="nowrap">ROS → Unity</span> | N，正向前；命名参照 VRX【官方】 |
+| <code class="softwrap">/<wbr>usv/<wbr>thrusters/<wbr>left/<wbr>thrust</code> | <code class="softwrap">std_msgs/<wbr>Float64</code> | <span class="nowrap">ROS → Unity</span> | N，正向前；命名参照 VRX（官方）【盒上核对】 |
 | <code class="softwrap">/<wbr>usv/<wbr>thrusters/<wbr>right/<wbr>thrust</code> | <code class="softwrap">std_msgs/<wbr>Float64</code> | <span class="nowrap">ROS → Unity</span> | N |
 | <code class="softwrap">/<wbr>usv/<wbr>cmd_pwm</code> | <code class="softwrap">std_msgs/<wbr>Float32MultiArray</code> | <span class="nowrap">ROS → Unity</span> | −1…1，兼容旧 <code class="softwrap">/<wbr>marus_boat/<wbr>pwm_out</code> 习惯（可选） |
 | <code class="softwrap">/<wbr>usv/<wbr>odom</code> | <code class="softwrap">nav_msgs/<wbr>Odometry</code> | <span class="nowrap">Unity → ROS</span> | <code class="softwrap">frame_id=odom</code>，<code class="softwrap">child_frame_id=usv/<wbr>base_link</code>；M1 为仿真真值 |
 | <code class="softwrap">/<wbr>usv/<wbr>ground_truth/<wbr>pose</code> | <code class="softwrap">geometry_msgs/<wbr>PoseStamped</code> | <span class="nowrap">Unity → ROS</span> | 只给测试用，控制器不许订阅 |
 | <code class="softwrap">/<wbr>usv/<wbr>gnss/<wbr>fix</code> | <code class="softwrap">sensor_msgs/<wbr>NavSatFix</code> | <span class="nowrap">Unity → ROS</span> | 度 / 米 |
-| <code class="softwrap">/<wbr>usv/<wbr>imu/<wbr>data</code> | <code class="softwrap">sensor_msgs/<wbr>Imu</code> | <span class="nowrap">Unity → ROS</span> | rad/s、m/s²；静止 z≈+9.81（比力，REP-145【官方】） |
+| <code class="softwrap">/<wbr>usv/<wbr>imu/<wbr>data</code> | <code class="softwrap">sensor_msgs/<wbr>Imu</code> | <span class="nowrap">Unity → ROS</span> | rad/s、m/s²；静止 z≈+9.81（比力，REP-145（官方）【盒上核对】） |
 | <code class="softwrap">/<wbr>usv/<wbr>lidar/<wbr>points</code> | <code class="softwrap">sensor_msgs/<wbr>PointCloud2</code> | <span class="nowrap">Unity → ROS</span> | 米 |
 | <code class="softwrap">/<wbr>tf</code>、<code class="softwrap">/<wbr>tf_static</code> | <code class="softwrap">tf2_msgs/<wbr>TFMessage</code> | <span class="nowrap">Unity → ROS</span> | 静态传感器外参走 <code class="softwrap">/<wbr>tf_static</code> |
-| <code class="softwrap">/<wbr>clock</code> | <code class="softwrap">rosgraph_msgs/<wbr>Clock</code> | <span class="nowrap">Unity → ROS</span> | 时间源 <code class="softwrap">ISimClock</code>；M1–M2 由 MARUS 适配器转发【代码审查】；示例工程是否已启用【未验证】；节点设 <code class="softwrap">use_sim_time:=true</code> |
+| <code class="softwrap">/<wbr>clock</code> | <code class="softwrap">rosgraph_msgs/<wbr>Clock</code> | <span class="nowrap">Unity → ROS</span> | 时间源 <code class="softwrap">ISimClock</code>；M1–M2 由 MARUS 适配器转发（代码审查）【盒上核对】；示例工程是否已启用【未验证】；节点设 <code class="softwrap">use_sim_time:=true</code> |
 | <code class="softwrap">/<wbr>usv/<wbr>sim/<wbr>reset</code> | 服务（自定义 <code class="softwrap">usv_interfaces/<wbr>srv/<wbr>SimReset</code>） | <span class="nowrap">ROS → Unity</span> | 请求带 <code class="softwrap">seed</code>（uint32）和可选起点；不用 <code class="softwrap">std_srvs/<wbr>Trigger</code>【用户确认】（<span class="nowrap">2026-12-10</span>） |
 | <code class="softwrap">/<wbr>usv/<wbr>sim/<wbr>step</code> | 服务（自定义 <code class="softwrap">usv_interfaces/<wbr>srv/<wbr>SimStep</code>） | <span class="nowrap">ROS → Unity</span> | 请求 <code class="softwrap">steps</code>（uint32，= N）；响应返回推进后的仿真时间；锁步用【用户确认】（<span class="nowrap">2026-12-10</span>） |
 
@@ -215,7 +215,7 @@ description: 第二阶段架构方案 v0.7（纸面方案）：模块划分、�
     - 说明：确认的是这一做法；选哪条与 N 取值（建议 N = 5）仍未定。
 - **仿真时钟**
   - 时间源：`ISimClock`（Unity 内唯一时间源）；桥接只负责把时间送到 ROS 2 的 `/clock`【用户确认】（<span class="nowrap">2026-12-10</span>）；
-  - MARUS gRPC 路径：`marus2_ros_adapter` 的 `SimulationControl` 发布 `/clock`【代码审查】；
+  - MARUS gRPC 路径：`marus2_ros_adapter` 的 `SimulationControl` 发布 `/clock`（代码审查）【盒上核对】；
   - 换成 ros2-for-unity 或 ROS-TCP-Connector 后：由 Unity 侧按 `ISimClock` 发布 `/clock`【用户确认】（<span class="nowrap">2026-12-10</span>）【未验证】；
   - 当前示例工程是否默认启用该服务【未验证】。
 - **QoS**：指令用 RELIABLE；点云用 BEST_EFFORT【方案建议】【未验证】。
@@ -304,13 +304,13 @@ usv-platform/
      - N 的取值要同时满足看门狗条件 N × 0.02 s < 0.5 s。
   3. Unity 固定 `FixedUpdate` 步长（建议 0.02 s）；船体动力学走自有积分，不经 PhysX；
   4. M3 可验证：同 seed 两次 ≥200 步轨迹在约定容差内重合。
-- **决策 3 Unity 版本**：阶段 2 锁 6000.5.11f1；6.7 LTS（<span class="nowrap">2026-12-09</span> 发布【网页核对】）在阶段 2 结束后再评估。
+- **决策 3 Unity 版本**：阶段 2 锁 6000.5.11f1；6.7 LTS（<span class="nowrap">2026-12-09</span> 发布（网页核对）【盒上核对】）在阶段 2 结束后再评估。
 - **决策 4 自有代码许可证**
   - 自有代码用 Apache-2.0；
   - 其它部分仍各按自己的条款：BSD-3 的 `uuv_sensor_msgs`、MIT 的参考库、Unity 许可下的 HDRP、方案 C 缺口项；
   - 仓库先设私有；本节不是法律意见。
 - **决策 5 水面**【未验证】
-  - 选 HDRP 内置 Water System，只负责画面和水面高度；水面高度查询需开启 Script Interactions【网页核对】；
+  - 选 HDRP 内置 Water System，只负责画面和水面高度；水面高度查询需开启 Script Interactions（网页核对）【盒上核对】；
   - 波浪力由自有 `IEnvironment` 计算；不选 Crest；
   - M1–M3 用平静水面，阶段 3 再接入水面。
 
@@ -343,7 +343,7 @@ usv-platform/
 - **M2**
   - `tf2_echo odom usv/base_link` 随船变化；
   - 暂停 Play：`/clock` 停止增长；
-  - 静止 IMU：`linear_acceleration.z ≈ +9.81` m/s²（比力，REP-145【官方】）；
+  - 静止 IMU：`linear_acceleration.z ≈ +9.81` m/s²（比力，REP-145（官方）【盒上核对】）；
   - 若 IMU 消息头间隔仍约 0.040 s（≈25 Hz）而设定 100 Hz，记入已知现象，不作为 M2 失败条件。
 - **M3**
   - 同 seed 连续两次各 ≥200 步：无异常退出；终点位姿差在约定容差内；
@@ -370,7 +370,7 @@ usv-platform/
   - ros2-for-unity 在 Unity 6000.5 + Jazzy 能否编过；
   - 传感器 100 Hz / 约 25 Hz 原因。
 - **风险**
-  - 缺口项在桥接里最集中：ros2-for-unity 试验失败时，对外发布路线要靠 ROS-TCP-Connector（2022 年后基本停更）【网页核对】；
+  - 缺口项在桥接里最集中：ros2-for-unity 试验失败时，对外发布路线要靠 ROS-TCP-Connector（2022 年后基本停更）（网页核对）【盒上核对】；
   - 阶段 1 已知现象（不是修复，也不是验收通过；见 [已知问题清单]({% link docs/issues/known-issues.md %})）：
     - 传感器设定 100 Hz、消息头约 25 Hz；
     - 粉色地形 + Vulkan 水体缓冲警告；

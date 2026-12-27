@@ -259,7 +259,7 @@ last_modified_date: 2026-12-09
 - **Apache-2.0 官方模块**：可借用、可改造；须保留许可证与版权声明，修改过的文件写明改动。`uuv_sensor_msgs` 为 BSD 3-Clause；`CLZF2.cs` 两套条款都要满足。
 - **缺口项**：仅内部科研使用，不对外分发；对外发布前逐项补授权或替换。
 - **询问邮件**：草稿已备、暂不发送【用户确认】。
-- **proto**：上游 `main` 分支有 Apache-2.0 `LICENSE`，生成代码的 `csharp`、`python` 分支没有【网页核对】；是否同样覆盖生成分支**未确认**，proto 缺口仍在。
+- **proto**：上游 `main` 分支有 Apache-2.0 `LICENSE`，生成代码的 `csharp`、`python` 分支没有（网页核对）【盒上核对】；是否同样覆盖生成分支**未确认**，proto 缺口仍在。
 - **边界**：仍**不是**许可证已通过，也**不是**可无条件再分发；不是法律意见。
 - 详见 [已有验证结果 §许可证裁定（2026-12-09）]({% link docs/operations/verification.md %}#license-decision-20261209)。
 

@@ -27,6 +27,7 @@ docs/
 ## 内容迁移详细映射
 
 ### 1. 项目总览 (overview.md) ← 合并多源
+
 | 源文件 | 源章节/锚点 | 迁移内容 | 保留 | 说明 |
 |--------|-------------|----------|------|------|
 | goals.md | #项目分类 | 完整迁移 | ✅ | 四类区分：原版/环境/适配/未来 |
@@ -35,6 +36,7 @@ docs/
 | units.md | #说明 | 概述部分 | ✅ | 教学定义说明迁移至项目总览 |
 
 ### 2. 阶段路线与进度 (roadmap.md) ← 从goals拆分
+
 | 源文件 | 源章节/锚点 | 迁移内容 | 保留 | 说明 |
 |--------|-------------|----------|------|------|
 | goals.md | #开发阶段 | 完整表格 | ✅ | 阶段0-3，当前状态，验收要点 |
@@ -42,11 +44,13 @@ docs/
 | goals.md | #验证证据 | 完整表格 | ✅ | 连接/GPS/推进/艇体/键盘/源码/许可证 |
 
 ### 3. 环境与工程锁定 (environment.md) ← 保留原文件
+
 | 源文件 | 源章节/锚点 | 迁移内容 | 保留 | 说明 |
 |--------|-------------|----------|------|------|
 | environment.md | 完整页面 | 完整保留 | ✅ | Unity 6000.5.11f1, 工程0f9ec3f8..., adapter 7af7a0b..., 占位符 |
 
 ### 4. 已有验证结果 (verification.md) ← 合并results + units数值
+
 | 源文件 | 源章节/锚点 | 迁移内容 | 保留 | 说明 |
 |--------|-------------|----------|------|------|
 | results.md | #已有验证记录 | 完整表格 | ✅ | 连接/推进/键盘/艇体/GPS，含单位链接 |
@@ -55,11 +59,13 @@ docs/
 | results.md | #验证边界说明 | 完整保留 | ✅ | 历史基线说明 |
 
 ### 5. 可复现操作 (procedures.md) ← 保留原文件
+
 | 源文件 | 源章节/锚点 | 迁移内容 | 保留 | 说明 |
 |--------|-------------|----------|------|------|
 | procedures.md | 完整页面 | 完整保留 | ✅ | 打开工程/adapter 127.0.0.1:30052/本地键盘，全部命令 |
 
 ### 6. 已知问题 (known-issues.md) ← 从known-issues拆分主体
+
 | 源文件 | 源章节/锚点 | 迁移内容 | 保留 | 说明 |
 |--------|-------------|----------|------|------|
 | known-issues.md | #问题一览 | 保留前4行 | ✅ | 移除"源码与状态"行 |
@@ -69,6 +75,7 @@ docs/
 | known-issues.md | #GPS精度 | 完整保留 | ✅ | 消息可达，数值未验证 |
 
 ### 7. 源码与状态限定 (code-status.md) ← 从known-issues拆分
+
 | 源文件 | 源章节/锚点 | 迁移内容 | 保留 | 说明 |
 |--------|-------------|----------|------|------|
 | known-issues.md | #源码与工作区状态限定说明 | 完整表格 | ✅ | 三脚本相对HEAD无差异/未跟踪.bak/场景未保存/许可证 |
@@ -76,19 +83,30 @@ docs/
 ## URL兼容策略
 
 ### 完全兼容（保留原文件名）
+
 | 旧URL | 新URL | 状态 | 说明 |
 |-------|-------|------|------|
 | /docs/operations/environment | /docs/operations/environment | ✅ 完全兼容 | 仅标题改为"环境与工程锁定" |
 | /docs/operations/procedures | /docs/operations/procedures | ✅ 完全兼容 | 仅标题改为"可复现操作" |
 
 ### 需要兼容跳转页
+
 | 旧URL | 新位置 | 兼容方案 | 锚点迁移 |
 |-------|--------|----------|----------|
-| /docs/architecture/goals | 拆分到overview + roadmap | 保留旧文件作兼容页，说明迁移位置 | #项目分类→overview#项目分类<br>#开发阶段→roadmap#开发阶段<br>#验证证据→roadmap#验证证据 |
-| /docs/architecture/dataflow | 迁移到overview | 保留旧文件作兼容页 | #数据流概述→overview#数据流概述<br>#新手术语→overview#新手术语解释 |
-| /docs/architecture/units | 迁移到verification | 保留旧文件作兼容页 | #定义→verification#推进力单位换算<br>#历史记录→verification#历史验证数值 |
-| /docs/operations/results | 迁移到verification | 保留旧文件作兼容页 | #已有验证记录→verification#已有验证记录 |
-| /docs/issues/known-issues | 拆分到known-issues + code-status | 保留旧文件作兼容页 | #问题一览→known-issues#问题一览<br>#源码与状态→code-status |
+| /docs/architecture/goals | overview + roadmap | 保留兼容页 | 3 处锚点，见下方详单 |
+| /docs/architecture/dataflow | overview | 保留兼容页 | 2 处锚点，见下方详单 |
+| /docs/architecture/units | verification | 保留兼容页 | 2 处锚点，见下方详单 |
+| /docs/operations/results | verification | 保留兼容页 | 1 处锚点，见下方详单 |
+| /docs/issues/known-issues | known-issues + code-status | 保留兼容页 | 2 处锚点，见下方详单 |
+
+**锚点迁移摘要（表下详单）**
+{: .no_toc }
+
+- `/docs/architecture/goals`（保留旧文件作兼容页，说明迁移位置）：`#项目分类→overview#项目分类`、`#开发阶段→roadmap#开发阶段`、`#验证证据→roadmap#验证证据`。
+- `/docs/architecture/dataflow`（保留旧文件作兼容页）：`#数据流概述→overview#数据流概述`、`#新手术语→overview#新手术语解释`。
+- `/docs/architecture/units`（保留旧文件作兼容页）：`#定义→verification#推进力单位换算`、`#历史记录→verification#历史验证数值`。
+- `/docs/operations/results`（保留旧文件作兼容页）：`#已有验证记录→verification#已有验证记录`。
+- `/docs/issues/known-issues`（保留旧文件作兼容页）：`#问题一览→known-issues#问题一览`、`#源码与状态→code-status`。
 
 ### 锚点映射表（详细）
 #### goals.md 锚点
