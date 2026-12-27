@@ -73,6 +73,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m16-visual-upgrade.md %}">M16 独立场景副本可视化升级记录</a></dt>
 <dd>M16「独立场景副本可视化升级」记录：独立场景副本 Usv_M16_Visual.unity 的 HDRP 水面、天空与 MARUS 船体外观；EditMode 8/8 ok，Python 单测 11/11 ok，38 项受保护基线 38/38 ok；段 D 三视角 Play 截图已由用户接受；段 E calm_9 零扰动回归中，视觉组与对照组的终距与逐帧距离差低于 0.02 m，耗时增加 +13.05%。结项完成。</dd>
+
+<dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}">M17 阶段 A v2 与阶段 A-J1 离线验证汇总</a></dt>
+<dd>M17 实艇最小验证的离线部分汇总：阶段 A v2 为 13/13 ok；阶段 A-J1 智海一号离线适配三步为 16/16、23/23、15/15 ok，J1–J27 全覆盖；实艇前置核对清单 C-01 至 C-08 全部未验证。离线部分已收口，实艇项全部未验证。</dd>
 </dl>
 
 {: .metadata }
