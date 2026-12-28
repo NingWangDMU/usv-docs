@@ -76,6 +76,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}">M17 阶段 A v2 与阶段 A-J1 离线验证汇总</a></dt>
 <dd>M17 实艇最小验证的离线部分汇总：阶段 A v2 为 13/13 ok；阶段 A-J1 智海一号离线适配三步为 16/16、23/23、15/15 ok，J1–J27 全覆盖；实艇前置核对清单 C-01 至 C-08 全部未验证。离线部分已收口，实艇项全部未验证。</dd>
+
+<dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-stage-a-j2">M17 阶段 A-J2 智海二号离线验证汇总</a></dt>
+<dd>M17 阶段 A-J2 智海二号离线协议与安全参数适配汇总（纯离线 stop_only，不接实艇）：三步为 57/57、112/112、111/111 ok；零回归 A-J1 为 16/16、23/23（含 J17）、15/15 ok，阶段 A v2 为 13/13 ok；智海二号上艇前核对清单与只读归档包已于 2026-12-29 02:44 北京时间封存。离线部分已封存，智海二号实艇物理项全部未验证。</dd>
 </dl>
 
 {: .metadata }
