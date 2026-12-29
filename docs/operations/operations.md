@@ -86,6 +86,9 @@ permalink: /docs/operations
 <dt><a href="{% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-offline-ab">M5 ILOS v2 离线沙盒与 144 回合全量离线 A/B 对照</a></dt>
 <dd>针对 M15 强横流安全门禁的盒上离线对照：保持 M8 安全门禁参数零改动。官方 m13_disturb_suite_v1 共 144 个配对回合，到达由 104/144 到 118/144，安全停机回合由 5 到 0，结局退化 0。实艇、联机与 full_135 现场包仍未验证。</dd>
 
+<dt><a href="{% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-online-ab">M5 ILOS v2 强横流 Ubuntu 真实 Unity + ROS 2 联机实测</a></dt>
+<dd>2026-12-30 北京时间（Asia/Shanghai）：10/10 回合；到达 1/5 → 5/5，安全事件 317 → 0【本机实测】；实艇仍【未验证】。</dd>
+
 </dl>
 
 {: .metadata }
