@@ -79,6 +79,9 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-stage-a-j2">M17 阶段 A-J2 智海二号离线验证汇总</a></dt>
 <dd>M17 阶段 A-J2 智海二号离线协议与安全参数适配汇总（纯离线 stop_only，不接实艇）：三步为 57/57、112/112、111/111 ok；零回归 A-J1 为 16/16、23/23（含 J17）、15/15 ok，阶段 A v2 为 13/13 ok；智海二号上艇前核对清单与只读归档包已于 2026-12-29 02:44 北京时间封存。离线部分已封存，智海二号实艇物理项全部未验证。</dd>
+
+<dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-stage-a-j3">M17 阶段 A-J3 多艇统一离线接口与 ROS 2 桥接</a></dt>
+<dd>M17 阶段 A-J3 多艇统一离线接口与 ROS 2 桥接汇总（纯离线 stop_only，不接实艇）：三步为 111/111、110/110、176/176 ok；三套既有零回归维持原计数；只读归档包已于 2026-12-29 21:18:52 北京时间封存。离线部分已封存，真实 ROS 2 Jazzy 挂接与实艇物理项全部未验证。</dd>
 </dl>
 
 {: .metadata }
