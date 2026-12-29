@@ -82,6 +82,10 @@ permalink: /docs/operations
 
 <dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-stage-a-j3">M17 阶段 A-J3 多艇统一离线接口与 ROS 2 桥接</a></dt>
 <dd>M17 阶段 A-J3 多艇统一离线接口与 ROS 2 桥接汇总（纯离线 stop_only，不接实艇）：三步为 111/111、110/110、176/176 ok；三套既有零回归维持原计数；只读归档包已于 2026-12-29 21:18:52 北京时间封存。离线部分已封存，真实 ROS 2 Jazzy 挂接与实艇物理项全部未验证。</dd>
+
+<dt><a href="{% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-offline-ab">M5 ILOS v2 离线沙盒与 144 回合全量离线 A/B 对照</a></dt>
+<dd>针对 M15 强横流安全门禁的盒上离线对照：保持 M8 安全门禁参数零改动。官方 m13_disturb_suite_v1 共 144 个配对回合，到达由 104/144 到 118/144，安全停机回合由 5 到 0，结局退化 0。实艇、联机与 full_135 现场包仍未验证。</dd>
+
 </dl>
 
 {: .metadata }
