@@ -278,6 +278,92 @@ description: M15「Unity 联机侧风、浪、流扰动注入与扰动下联机�
 4. **未验证边界**【未验证】：本对照不是实艇结果，也不是 `full_135` 联机复跑。实艇、联机与 `full_135` 现场包仍【未验证】。
 5. **历史记录保持**：本节为追加记录，不改动上方第 1–5 节既有记录。
 
+### 6.5 Ubuntu 真实 Unity + ROS 2 强横流联机实测（10/10 回合）【本机实测】 {#m15-m5-ilos-v2-online-ab}
+
+- **记录日期**：2026-12-30，北京时间（Asia/Shanghai）。
+- **结论**：强左舷横流 `current_heavy_left_beam` 下，M5 ILOS v2 到达 `5/5`，安全事件 `0`【本机实测】。
+- **场景**：`Assets/Usv/Scenes/Usv_M15_Disturb.unity`，Ubuntu Unity + ROS 2 联机。
+- **范围**：5 个用例 × 2 个控制器，共 10/10 回合；每回合 600 步；两批均未录包。
+- **参数**：M5 ILOS v2 为 `sigma = 0.25`、`y_int_max = 12.0`、`terminal_return = True`。
+- **编号说明**：既有 6.4「客观边界与备份」保持原样，本次联机记录顺延为 6.5。
+
+| 指标 | 原 M5 LOS | M5 ILOS v2 |
+| --- | ---: | ---: |
+| 到达 | 1/5 | 5/5 |
+| 安全停机 | 3/5 | 0/5 |
+| 超时未到达 | 1/5 | 0/5 |
+| 安全事件 | 317 | 0 |
+| 最坏围栏余量 | -1.699 m | +1.060 m |
+
+| 用例 | 原 M5 LOS 结局 | M5 ILOS v2 结局 |
+| --- | --- | --- |
+| `v2_sym104_goal_se` | `safety_stop` | `arrived` |
+| `v2_sym105_goal_ne` | `arrived` | `arrived` |
+| `v2_west_start_ne` | `timeout_not_arrived` | `arrived` |
+| `v2_turn_left90` | `safety_stop` | `arrived` |
+| `v2_turn_right90` | `safety_stop` | `arrived` |
+
+**表下详单**
+
+#### 6.5.1 第一批：3 个 M15 留出用例 {#m15-m5-ilos-v2-online-ab-batch1}
+
+- **日志**【本机实测】：`$HOME/usv-projects/usv-platform/logs/m15_ilos_v2_online_ab/20261230_005934/`。
+- **时间**：报告生成于 2026-12-30 01:01:30 北京时间（Asia/Shanghai）；完成 6/6 回合。
+- **变化方向**：以下箭头均表示原 M5 LOS 到 M5 ILOS v2。
+- **`v2_sym104_goal_se`**【本机实测】：
+  - 结局：`safety_stop` → `arrived`；此用例为原 `full_135` 停机点。
+  - 安全事件：`97`（越界 `1` 次 + ESTOP `96` 步）→ `0`。
+  - 终点距离：`3.783 m` → `0.931 m`。
+  - CTE RMSE：`1.901 m` → `0.894 m`。
+  - 最小围栏余量：`-1.699 m` → `+1.060 m`。
+- **`v2_sym105_goal_ne`**【本机实测】：
+  - 结局：`arrived` → `arrived`；安全事件均为 `0`。
+  - 终点距离：`1.978 m` → `1.527 m`。
+  - CTE RMSE：`1.681 m` → `0.858 m`。
+  - 最小围栏余量：`+1.506 m` → `+1.538 m`。
+- **`v2_west_start_ne`**【本机实测】：
+  - 结局：`timeout_not_arrived` → `arrived`；安全事件均为 `0`。
+  - 终点距离：`2.030 m` → `1.151 m`。
+  - CTE RMSE：`1.659 m` → `0.836 m`。
+  - 最小围栏余量：两者均为 `+2.000 m`。
+
+#### 6.5.2 第二批：2 个 90° 转弯用例 {#m15-m5-ilos-v2-online-ab-batch2}
+
+- **日志**【本机实测】：`$HOME/usv-projects/usv-platform/logs/m15_ilos_v2_online_ab/turn90_20261230_012552/`。
+- **时间**：报告生成于 2026-12-30 01:27:09 北京时间（Asia/Shanghai）；完成 4/4 回合。
+- **用例划分**：2 个用例均为训练用例，不属于 M15 留出集。
+- **变化方向**：以下箭头均表示原 M5 LOS 到 M5 ILOS v2。
+- **`v2_turn_left90`**【本机实测】：
+  - 结局：`safety_stop` → `arrived`。
+  - 安全事件：`141`（越界 `1` 次 + ESTOP `140` 步）→ `0`。
+  - 终点距离：`5.707 m` → `0.614 m`。
+  - CTE RMSE：`2.186 m` → `1.021 m`。
+  - 最小围栏余量：`-0.457 m` → `+2.628 m`。
+- **`v2_turn_right90`**【本机实测】：
+  - 结局：`safety_stop` → `arrived`。
+  - 安全事件：`79`（越界 `1` 次 + ESTOP `78` 步）→ `0`。
+  - 终点距离：`4.767 m` → `0.624 m`。
+  - CTE RMSE：`1.830 m` → `0.924 m`。
+  - 最小围栏余量：`-0.437 m` → `+2.647 m`。
+
+#### 6.5.3 计数核对、备份与验证边界 {#m15-m5-ilos-v2-online-ab-boundary}
+
+- **安全计数核实**【本机实测】：原 M5 LOS 在 `v2_sym104_goal_se` 的联机 `safety=97` = 越界 `1` 次 + ESTOP `96` 步；总数与 6.1 节的 M15 历史记录一致。
+- **与离线计数的差异**【盒上核对】：此前盒上离线同回合为越界 `1` 次 + ESTOP `97` 步，共 `98`。
+- **安全事件口径**：安全事件 = 越界次数 + ESTOP 步数；两批原 M5 LOS 合计 `97 + 141 + 79 = 317`。
+- **联机与离线余量**【本机实测】【盒上模拟】：第一批最坏围栏余量差异仅约 `0.02 m`。
+  - M5 ILOS v2：离线 `+1.080 m`，联机 `+1.060 m`，差 `0.020 m`。
+  - 原 M5 LOS：离线 `-1.721 m`，联机 `-1.699 m`，差 `0.022 m`。
+  - 全部 10 回合结局与既有全量离线对照一致，10/10 ok【盒上核对】；逐回合余量最大差异为 `0.037 m`（第二批 `v2_turn_left90` 原 M5 LOS）。
+- **安全门禁**【本机实测】：M8 安全门禁与围栏沿用既有配置，零改动；10/10 回合后复位均为已完成。
+- **隔离脚本**：`$HOME/usv-projects/usv-platform/sandbox/m5_ilos_v2_online_ab/run_m5_ilos_v2_online_ab.py`。
+- **私有仓备份**【盒上核对】：`NingWangDMU/usv-platform-archive` 的 `main` 提交为 `0fc1465976a51764db3e30c2c400da6f3f95d1e6`。
+  - 目录：`m15-ilos-sandbox/online_ab/`。
+  - 只读补充包：`m15_ilos_v2_online_ab_archive.zip`。
+  - 补充包 SHA-256：`a7dc668c1ab56c544d2a9474acf6855784d88be58728a7c2ec54e67d5628652e`。
+- **验证边界**【未验证】：本次仅覆盖 `current_heavy_left_beam` 下的 5 个用例；未重跑 `full_135` 联机；实艇仍【未验证】。
+- **历史记录保持**：6.1–6.4 节保持原样，其中关于联机【未验证】的表述属于当时的离线记录；本节补充说明上述 10 回合的联机结果。
+
 {: .metadata }
 **页面元数据**：文档整理日期 2026-12-25，北京时间（Asia/Shanghai，UTC+8）<br>
 · **状态**：M15 联机验证结项，`full_135` 止步于 M5 强横流安全门禁，暂不重跑【用户确认】。
