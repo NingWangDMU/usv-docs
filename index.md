@@ -61,6 +61,7 @@ permalink: /
 - M17 离线验证（阶段 A v2 与阶段 A-J1）已在盒上收口【盒上核对】【盒上模拟】，智海一号实艇前置核对清单已定稿。详见 [M17 阶段 A v2 与阶段 A-J1 离线验证汇总]({% link docs/operations/m17-real-vessel-offline.md %})。实艇项全部【未验证】。
 - M17 阶段 A-J2（智海二号离线协议与安全参数适配，纯离线 `stop_only`）三步为 57/57、112/112、111/111 ok【盒上核对】，已于 2026-12-29 02:44 北京时间收口封存；智海二号上艇前核对清单已起草。详见 [M17 离线验证汇总 · 阶段 A-J2]({% link docs/operations/m17-real-vessel-offline.md %}#m17-stage-a-j2)。智海二号实艇物理项全部【未验证】。
 - M17 阶段 A-J3（多艇统一离线接口与 ROS 2 桥接，纯离线 `stop_only`）三步为 111/111、110/110、176/176 ok【盒上核对】，已于 2026-12-29 21:18:52 北京时间收口封存。详见 [M17 离线验证汇总 · 阶段 A-J3]({% link docs/operations/m17-real-vessel-offline.md %}#m17-stage-a-j3)。真实 ROS 2 Jazzy 挂接与实艇物理项全部【未验证】。
+- M5 ILOS v2 离线沙盒与 144 回合全量离线 A/B 对照：到达 `104/144 → 118/144`，安全停机回合 `5 → 0`，结局退化 0【盒上模拟】【盒上核对】。详见 [M15 记录 · M5 ILOS v2]({% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-offline-ab)。实艇、联机与 `full_135` 现场包仍【未验证】。
 
 **2026-12-25 口径（M15 结项后，历史记录）**：
 
