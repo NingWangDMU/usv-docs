@@ -95,6 +95,9 @@ permalink: /docs/operations
 <dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-aj4-sim-telemetry">M17 阶段 A-J4 仿真遥测到 A-J3 多艇 rclpy 纯离线联调</a></dt>
 <dd>2026-12-30 北京时间（Asia/Shanghai）：Step 1 盒上单测 21/21 ok【盒上核对】；Step 2 Ubuntu 真实 rclpy 纯离线联调 26/26 ok【本机实测】；实艇仍【未验证】。</dd>
 
+<dt><a href="{% link docs/operations/git-versioning.md %}">全工程 Git 本地版本化记录</a></dt>
+<dd>2026-12-30 至 2026-12-31 北京时间（Asia/Shanghai）：主工程根仓库 main（441 个文件，440/440 ok）与 unity/usv-sim/ 及 2 个子模块 local/usv-baseline（210 项，223/223 ok）本地基线已收口【本机实测】；均未推送远端。</dd>
+
 </dl>
 
 {: .metadata }
