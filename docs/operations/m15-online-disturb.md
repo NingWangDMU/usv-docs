@@ -555,6 +555,69 @@ description: M15「Unity 联机侧风、浪、流扰动注入与扰动下联机�
 - **验证边界**【未验证】：本轮新增覆盖零扰动与强浪下的 3 个 M15 留出用例；其余未测扰动组合未做联机对照；未重跑 `full_135` 联机；实艇仍【未验证】。
 - **历史记录保持**：第 1–6.6 节及页尾原有元数据保持原样；其中关于其余扰动联机【未验证】的表述，由本节补充上述新增 12 回合的联机结果。
 
+### 6.8 强逆流留出用例联机抽检（6/6 回合，累计 48/48）【本机实测】 {#m15-m5-ilos-v2-online-ab-head-on}
+
+- **记录日期**：2026-12-30，北京时间（Asia/Shanghai）。
+- **结论**：强逆流 `current_heavy_head_on` 下，3 个 M15 留出用例双方均为 `0/3` 到达，6/6 回合超时未到达，安全事件均为 `0`；此为强逆流下双方均超时的已知边界，不是改善回合【本机实测】。
+- **场景**：`Assets/Usv/Scenes/Usv_M15_Disturb.unity`，Ubuntu Unity + ROS 2 联机。
+- **范围**：新增 1 批共 6/6 回合；叠加此前 7 批，累计 8 批 24 组配对共 48/48 回合；每回合 600 步；均未录包。
+- **参数**：M5 ILOS v2 为 `sigma = 0.25`、`y_int_max = 12.0`、`terminal_return = True`。
+- **历史保持**：第 1–6.7 节及页尾原有元数据保持原样；本节只追加本轮抽检记录。
+
+| 指标 | 原 M5 LOS | M5 ILOS v2 |
+| --- | ---: | ---: |
+| 到达 | 8/24 | 20/24 |
+| 安全停机 | 5/24 | 0/24 |
+| 超时未到达 | 11/24 | 4/24 |
+| 安全事件 | 422 | 0 |
+| 最坏围栏余量 | -1.699 m | +1.060 m |
+
+| 扰动 | 用例 | 原 M5 LOS 结局 | M5 ILOS v2 结局 |
+| --- | --- | --- | --- |
+| `current_heavy_head_on` | `v2_sym104_goal_se` | `timeout_not_arrived` | `timeout_not_arrived` |
+| `current_heavy_head_on` | `v2_sym105_goal_ne` | `timeout_not_arrived` | `timeout_not_arrived` |
+| `current_heavy_head_on` | `v2_west_start_ne` | `timeout_not_arrived` | `timeout_not_arrived` |
+
+**表下详单**
+
+#### 6.8.1 第八批：强逆流 3 个 M15 留出用例（6/6 回合） {#m15-m5-ilos-v2-online-ab-head-on-batch8}
+
+- **日志**【本机实测】：`$HOME/usv-projects/usv-platform/logs/m15_ilos_v2_online_ab/head_on_heavy_heldout3_20261230_174900/`。
+- **时间**：运行于 2026-12-30 17:49:00–17:50:52 北京时间（Asia/Shanghai）；报告生成于 2026-12-30 17:50:52 北京时间（Asia/Shanghai）；完成 6/6 回合。
+- **扰动**：`current_heavy_head_on`。
+- **本批汇总**【本机实测】：双方均为到达 `0/3`、超时未到达 `3/3`，安全事件均为 `0`；最坏围栏余量为原 M5 LOS `+1.761 m`、M5 ILOS v2 `+1.762 m`。
+- **变化方向**：以下箭头均表示原 M5 LOS 到 M5 ILOS v2。
+- **`v2_sym104_goal_se`**【本机实测】：
+  - 结局：`timeout_not_arrived` → `timeout_not_arrived`；安全事件均为 `0`。
+  - 终点距离：`4.894 m` → `4.900 m`。
+  - CTE RMSE：`0.021 m` → `0.025 m`。
+  - 最小围栏余量：两者均为 `+3.928 m`。
+- **`v2_sym105_goal_ne`**【本机实测】：
+  - 结局：`timeout_not_arrived` → `timeout_not_arrived`；安全事件均为 `0`。
+  - 终点距离：`8.487 m` → `8.488 m`。
+  - CTE RMSE：`0.005 m` → `0.006 m`。
+  - 最小围栏余量：两者均为 `+1.997 m`。
+- **`v2_west_start_ne`**【本机实测】：
+  - 结局：`timeout_not_arrived` → `timeout_not_arrived`；安全事件均为 `0`。
+  - 终点距离：`8.357 m` → `8.363 m`。
+  - CTE RMSE：`0.065 m` → `0.078 m`。
+  - 最小围栏余量：`+1.761 m` → `+1.762 m`。
+- **已知边界**【本机实测】：3 组用例中，M5 ILOS v2 的终点距离与 CTE RMSE 均略大于原 M5 LOS；双方均超时未到达，无改善回合，也无结局退化。
+
+#### 6.8.2 离线一致性、私有仓备份与验证边界 {#m15-m5-ilos-v2-online-ab-head-on-boundary}
+
+- **结局一致性**【盒上核对】：本轮 6/6 回合的联机结局与 144 回合离线对照逐项一致，6/6 ok；累计 48/48 回合结局亦与离线对照一致，48/48 ok。
+- **离线背景**【盒上模拟】：6.4 节记录强逆流 `current_heavy_head_on` 下双方均仅 `1/9` 到达，其余 8 回合超时。
+- **累计统计**【盒上核对】：累计表由全部 8 批的 `ab_rows.csv` 复核，累计数值一致，8/8 ok。
+- **安全门禁**【本机实测】：M8 安全门禁与围栏沿用既有配置，零改动；新增 6/6 回合后复位均为已完成。
+- **私有仓备份**【盒上核对】：`NingWangDMU/usv-platform-archive` 的 `main` 提交为 `a0be2905c1dbaa56a6d22fc670088a4ec987ef87`。
+  - 目录：`m15-ilos-sandbox/online_ab_head_on/`。
+  - 只读补充包：`m15_ilos_v2_online_ab_head_on_archive.zip`，4,173 字节。
+  - 补充包 SHA-256：`3ea00dacbabfa603089d1b65a89140c8676ef336f115dac70ea7bb88abb2e270`。
+  - 3 个日志文件的 SHA-256 见同目录 `SHA256SUMS.txt`，与 Ubuntu 原文件一致，3/3 ok。
+- **验证边界**【未验证】：本轮新增仅覆盖强逆流下的 3 个 M15 留出用例；强逆流下其余用例及其他未测扰动组合未做联机对照；未重跑 `full_135` 联机；实艇仍【未验证】。
+- **历史记录保持**：第 1–6.7 节及页尾原有元数据保持原样；其中关于其余扰动联机【未验证】的表述，由本节补充上述新增 6 回合的联机结果。
+
 {: .metadata }
 **页面元数据**：文档整理日期 2026-12-25，北京时间（Asia/Shanghai，UTC+8）<br>
 · **状态**：M15 联机验证结项，`full_135` 止步于 M5 强横流安全门禁，暂不重跑【用户确认】。
