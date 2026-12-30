@@ -63,6 +63,7 @@ permalink: /
 - M17 阶段 A-J3（多艇统一离线接口与 ROS 2 桥接，纯离线 `stop_only`）三步为 111/111、110/110、176/176 ok【盒上核对】，已于 2026-12-29 21:18:52 北京时间收口封存。详见 [M17 离线验证汇总 · 阶段 A-J3]({% link docs/operations/m17-real-vessel-offline.md %}#m17-stage-a-j3)。真实 ROS 2 Jazzy 挂接与实艇物理项全部【未验证】。
 - M5 ILOS v2 离线沙盒与 144 回合全量离线 A/B 对照：到达 `104/144 → 118/144`，安全停机回合 `5 → 0`，结局退化 0【盒上模拟】【盒上核对】。详见 [M15 记录 · M5 ILOS v2]({% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-offline-ab)。实艇、联机与 `full_135` 现场包仍【未验证】。
 - 2026-12-30 北京时间（Asia/Shanghai）：M5 ILOS v2 强横流 Ubuntu 真实 Unity + ROS 2 联机实测（10/10 回合），到达 `1/5 → 5/5`，安全事件 `317 → 0`【本机实测】。详见 [M15 记录 · 6.5 联机实测]({% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-online-ab)。实艇仍【未验证】。
+- 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J3 Ubuntu 真实 ROS 2 Jazzy rclpy 纯离线回环重跑为 106/106 ok【本机实测】。详见 [M17 离线验证汇总 · 真实 rclpy 回环]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj3-real-rclpy)。实艇仍【未验证】。
 
 **2026-12-25 口径（M15 结项后，历史记录）**：
 

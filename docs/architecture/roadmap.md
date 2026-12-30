@@ -469,6 +469,8 @@ last_modified_date: 2026-12-29
 
 - 2026-12-30 北京时间（Asia/Shanghai）：M5 ILOS v2 强横流 Ubuntu 真实 Unity + ROS 2 联机实测（10/10 回合），到达 `1/5 → 5/5`，安全事件 `317 → 0`【本机实测】。详见 [M15 记录 · 6.5 联机实测]({% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-online-ab)。实艇仍【未验证】。
 
+- 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J3 Ubuntu 真实 ROS 2 Jazzy rclpy 纯离线回环重跑为 106/106 ok【本机实测】。详见 [M17 离线验证汇总 · 真实 rclpy 回环]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj3-real-rclpy)。实艇仍【未验证】。
+
 ## 记录器局部进度
 
 2026-11-25 整理的步骤记录器局部验证已经完成。完整计数、边界和 64 位 SHA256 证据索引见 [已有验证结果 §记录器局部验证]({% link docs/operations/verification.md %}#记录器局部验证)。
