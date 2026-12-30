@@ -445,6 +445,83 @@ description: M17 实艇最小验证的离线部分汇总：阶段 A v2 通用最
 3. 未完成现场核对前，禁止实艇通电下水或切换出 `stop_only`【方案建议】。
 4. **历史记录保持**：本节为追加记录，不改动上方第 1–8 节既有记录。
 
+## 10. 阶段 A-J3 真实 ROS 2 Jazzy rclpy 纯离线回环验收 {#m17-aj3-real-rclpy}
+
+- **记录日期**：2026-12-30，北京时间（Asia/Shanghai）。
+- **结论**：Ubuntu 本机真实 ROS 2 Jazzy `RclpyBridgeTransport` 纯离线回环重跑为 `106/106 ok`，返回码 `0`【本机实测】。
+- **环境**：本机 Ubuntu 24.04.5、Python 3.12.3、ROS 2 Jazzy。
+- **隔离**：`ROS_DOMAIN_ID=47`，仅本机发现；仅用 `/dev/pts/` 虚拟串口；严格 `stop_only`。
+- **时间**：重跑于 2026-12-30 10:08:23–10:08:42 北京时间（Asia/Shanghai）。
+- **隔离目录**：`$HOME/usv-projects/usv-platform/sandbox/m17_aj3_rclpy_verify/`。
+
+| 验收项 | 结果 |
+| --- | ---: |
+| `zhihai1` 单艇 | 26/26 ok |
+| `zhihai2` 单艇 | 26/26 ok |
+| 双艇并发 | 41/41 ok |
+| 公共检查 | 13/13 ok |
+| 合计 | 106/106 ok |
+
+**表下详单**
+
+- **`zhihai1` 单艇**【本机实测】：虚拟串口 `/dev/pts/5`，8 帧均为 `AF 09 01 05 B8 05 B8 84 AA`。
+- **`zhihai2` 单艇**【本机实测】：虚拟串口 `/dev/pts/5`，8 帧均为 `AF 09 01 00 4B 00 4B A0 AA`。
+- **双艇并发**【本机实测】：`zhihai1` 使用 `/dev/pts/5`，`zhihai2` 使用 `/dev/pts/6`；每艇各 8 帧本艇停止帧，消息与停止帧互不串扰。
+- **停止与退出**【本机实测】：
+  - 非零推力心跳仅使虚拟串口输出本艇停止帧；急停事件后状态为 `ESTOP`，仍仅输出停止帧。
+  - 4/4 次退出均恰好发送 3 帧本艇停止帧；桥接自动发布一次原始 `exit_result`，验收脚本在发现后重发同一结果，观察者收到一致内容。
+- **公共检查**【本机实测】：A-J1 基线 `ZHIHAI2.enabled=False` 保持不变；验收结束无残留桥接节点与子进程。
+
+### 10.1 Ubuntu 本机复跑原版单测 {#m17-aj3-real-rclpy-unit}
+
+| 步骤 | Ubuntu 本机结果 | 返回码 |
+| --- | ---: | ---: |
+| Step 1 | 111/111 ok | 0 |
+| Step 2 | 110/110 ok | 0 |
+| Step 3 | 172/175 ok | 1 |
+
+**表下详单**
+
+- **时间**：2026-12-30 10:03:30–10:03:32 北京时间（Asia/Shanghai）【本机实测】。
+- **Step 3 环境前提差异**【盒上核对】：3 项失败均位于 S4；原测试假定云电脑环境没有 `rclpy`，而本机已安装 ROS 2 Jazzy。
+  - 原测试期望 `is_rclpy_available()` 返回 `False`；本机返回 `True`。
+  - 原测试期望实例化 `RclpyBridgeTransport` 被拒绝；本机实例化未被拒绝。
+  - 原测试期望测试过程未把 `rclpy` 加载进 `sys.modules`；本机该项失败。
+- **原版保持**：A-J3 封存源码与原版单测未改动，失败记录原样保留。
+
+### 10.2 首轮超时与重跑 {#m17-aj3-real-rclpy-runs}
+
+- **首轮**【本机实测】：2026-12-30 10:04:05–10:04:14 北京时间（Asia/Shanghai），结果 `STOP`，等待 `single_zhihai1 DDS 发现` 超时；超时前已完成检查为 `9/9 ok`。
+- **超时说明**【盒上核对】：封存版桥接在调用 `publish_status()` 后才创建 `status` 发布者；首轮新验收脚本在调用前等待该发布者。
+- **首轮保留**：`logs/verify_aj3_real_rclpy.log` 与 `logs/verify_aj3_real_rclpy.json` 完整保留。
+- **调整范围**【用户确认】：仅调整新验收脚本 `verify_aj3_real_rclpy.py` 的等待顺序，使等待发生在对应发布者创建之后；同步调整退出结果接收与新日志输出，A-J3 封存源码不变。
+- **重跑**【本机实测】：`logs/verify_aj3_real_rclpy_run2_20261230_100823.log` 与同名 `.json`，结果 `DONE`，`106/106 ok`，返回码 `0`。
+
+### 10.3 话题隔离与非法话题拦截 {#m17-aj3-real-rclpy-topics}
+
+- **桥接话题**【本机实测】：两艇业务话题均为 `/m17_aj3/<vessel_id>/{bridge_events,cmd_heartbeat,estop,exit,exit_result,status}`，消息类型为 `std_msgs/msg/String`。
+- **话题快照**【本机实测】：3/3 个场景中，节点快照与 `ros2 topic list --no-daemon -t` 一致。
+  - 快照另含观察者为检查备选话题名而订阅的 `/m17_aj3/<vessel_id>/events`，该话题收到消息数为 0【盒上核对】。
+  - 其余为 ROS 内置话题 `/parameter_events` 与 `/rosout`。
+- **非法话题拦截**【本机实测】：`72/72 ok`。
+  - 范围：左右推进器 `/usv/thrusters/*`、`/usv/thrusters`、跨艇话题、含 `..` 的话题与空话题。
+  - 口径：每次 9 个非法话题 × 发布与订阅 2 种操作 = 18 项；两次单艇与一次双艇并发共 4 次，合计 72 项。
+  - 拦截后未新增发布者、订阅者或串口数据。
+- **域 47**：3/3 个场景的话题快照均无 `/usv/*` 话题【本机实测】。
+
+### 10.4 私有仓备份与验证边界 {#m17-aj3-real-rclpy-backup}
+
+- **私有仓备份**【盒上核对】：`NingWangDMU/usv-platform-archive` 的 `main` 提交为 `aa8550f2c33f61f56c65650956f24895c13f83e7`。
+  - 目录：`m17-offline/aj3-real-rclpy/`。
+  - 只读补充包：`m17_aj3_real_rclpy_verify_archive.zip`。
+  - 补充包 SHA-256：`0672d3d57514f48ee172afc0318efe8b532d7ebc8420f8e871c5563ea2a7fd22`。
+- **更新后验收脚本 SHA-256**：`2673cacd1d2c27ad5a602ff5ddbbc18e3feba089e54dec7166221a5c60e74d88`。
+- **重跑日志 SHA-256**：
+  - `.log`：`3506ace9d291726050e71ab3b9840391e6678b2a37c32ad78f538a70412579b3`。
+  - `.json`：`5b801477d4724dca5fc27e9ae8cdcf7ab1981cf12b447a3090c55bb2609008e1`。
+- **验证边界**：本次仅覆盖虚拟串口上的纯离线回环；退出结果未被遥测确认为停止。真实串口连接、物理急停及实艇物理项仍【未验证】。
+- **历史记录保持**：第 1–9 节保持原样；前文关于真实 ROS 2 Jazzy 挂接【未验证】的表述属于当时的记录，本节补充本次 Ubuntu 本机纯离线回环结果。
+
 {: .metadata }
 **页面元数据**：文档整理日期 2026-12-27，北京时间（Asia/Shanghai，UTC+8）<br>
 · **状态**：离线部分已收口；实艇项全部【未验证】，不构成下水或非停止发帧授权。<br>

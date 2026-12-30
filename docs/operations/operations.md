@@ -89,6 +89,9 @@ permalink: /docs/operations
 <dt><a href="{% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-online-ab">M5 ILOS v2 强横流 Ubuntu 真实 Unity + ROS 2 联机实测</a></dt>
 <dd>2026-12-30 北京时间（Asia/Shanghai）：10/10 回合；到达 1/5 → 5/5，安全事件 317 → 0【本机实测】；实艇仍【未验证】。</dd>
 
+<dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-aj3-real-rclpy">M17 阶段 A-J3 真实 ROS 2 Jazzy rclpy 纯离线回环验收</a></dt>
+<dd>2026-12-30 北京时间（Asia/Shanghai）：Ubuntu 真实 rclpy 纯离线回环重跑为 106/106 ok；ROS_DOMAIN_ID=47，仅虚拟串口，严格 stop_only【本机实测】；实艇仍【未验证】。</dd>
+
 </dl>
 
 {: .metadata }
