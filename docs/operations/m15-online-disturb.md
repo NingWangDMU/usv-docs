@@ -618,6 +618,93 @@ description: M15「Unity 联机侧风、浪、流扰动注入与扰动下联机�
 - **验证边界**【未验证】：本轮新增仅覆盖强逆流下的 3 个 M15 留出用例；强逆流下其余用例及其他未测扰动组合未做联机对照；未重跑 `full_135` 联机；实艇仍【未验证】。
 - **历史记录保持**：第 1–6.7 节及页尾原有元数据保持原样；其中关于其余扰动联机【未验证】的表述，由本节补充上述新增 6 回合的联机结果。
 
+### 6.9 中等横流与强横风留出用例联机抽检（12/12 回合，累计 60/60）【本机实测】 {#m15-m5-ilos-v2-online-ab-med-wind-heldout}
+
+- **记录日期**：2026-12-30，北京时间（Asia/Shanghai）。
+- **结论**：中等横流 `current_medium_left_beam` 与强横风 `wind_heavy_left_beam` 下，3 个 M15 留出用例双方均为 `6/6` 到达，安全事件均为 `0`，无结局退化；M5 ILOS v2 的终点距离与 CTE RMSE 均小于原 M5 LOS【本机实测】。
+- **场景**：`Assets/Usv/Scenes/Usv_M15_Disturb.unity`，Ubuntu Unity + ROS 2 联机。
+- **范围**：新增 2 批共 12/12 回合；叠加此前 8 批，累计 10 批 30 组配对共 60/60 回合；每回合 600 步；均未录包。
+- **参数**：M5 ILOS v2 为 `sigma = 0.25`、`y_int_max = 12.0`、`terminal_return = True`。
+- **历史保持**：第 1–6.8 节及页尾原有元数据保持原样；本节只追加本轮抽检记录。
+
+| 指标 | 原 M5 LOS | M5 ILOS v2 |
+| --- | ---: | ---: |
+| 到达 | 14/30 | 26/30 |
+| 安全停机 | 5/30 | 0/30 |
+| 超时未到达 | 11/30 | 4/30 |
+| 安全事件 | 422 | 0 |
+| 最坏围栏余量 | -1.699 m | +1.060 m |
+
+| 扰动 | 用例 | 原 M5 LOS 结局 | M5 ILOS v2 结局 |
+| --- | --- | --- | --- |
+| `current_medium_left_beam` | `v2_sym104_goal_se` | `arrived` | `arrived` |
+| `current_medium_left_beam` | `v2_sym105_goal_ne` | `arrived` | `arrived` |
+| `current_medium_left_beam` | `v2_west_start_ne` | `arrived` | `arrived` |
+| `wind_heavy_left_beam` | `v2_sym104_goal_se` | `arrived` | `arrived` |
+| `wind_heavy_left_beam` | `v2_sym105_goal_ne` | `arrived` | `arrived` |
+| `wind_heavy_left_beam` | `v2_west_start_ne` | `arrived` | `arrived` |
+
+**表下详单**
+
+#### 6.9.1 第九批：中等横流 3 个 M15 留出用例（6/6 回合） {#m15-m5-ilos-v2-online-ab-med-wind-heldout-batch9}
+
+- **日志**【本机实测】：`$HOME/usv-projects/usv-platform/logs/m15_ilos_v2_online_ab/med_beam_heldout3_20261230_184714/`。
+- **时间**：运行于 2026-12-30 18:47:14–18:49:05 北京时间（Asia/Shanghai）；报告生成于 2026-12-30 18:49:05 北京时间（Asia/Shanghai）；完成 6/6 回合。
+- **扰动**：`current_medium_left_beam`。
+- **本批汇总**【本机实测】：双方均为到达 `3/3`，安全事件均为 `0`；最坏围栏余量为原 M5 LOS `+0.283 m`、M5 ILOS v2 `+1.338 m`。
+- **变化方向**：以下箭头均表示原 M5 LOS 到 M5 ILOS v2。
+- **`v2_sym104_goal_se`**【本机实测】：
+  - 结局：`arrived` → `arrived`；安全事件均为 `0`。
+  - 终点距离：`1.740 m` → `0.683 m`。
+  - CTE RMSE：`0.962 m` → `0.419 m`。
+  - 最小围栏余量：`+0.283 m` → `+1.338 m`。
+- **`v2_sym105_goal_ne`**【本机实测】：
+  - 结局：`arrived` → `arrived`；安全事件均为 `0`。
+  - 终点距离：`1.517 m` → `1.221 m`。
+  - CTE RMSE：`0.875 m` → `0.381 m`。
+  - 最小围栏余量：两者均为 `+1.990 m`。
+- **`v2_west_start_ne`**【本机实测】：
+  - 结局：`arrived` → `arrived`；安全事件均为 `0`。
+  - 终点距离：`1.379 m` → `0.990 m`。
+  - CTE RMSE：`0.854 m` → `0.368 m`。
+  - 最小围栏余量：两者均为 `+2.000 m`。
+
+#### 6.9.2 第十批：强横风 3 个 M15 留出用例（6/6 回合） {#m15-m5-ilos-v2-online-ab-med-wind-heldout-batch10}
+
+- **日志**【本机实测】：`$HOME/usv-projects/usv-platform/logs/m15_ilos_v2_online_ab/wind_heavy_heldout3_20261230_184905/`。
+- **时间**：运行于 2026-12-30 18:49:05–18:50:57 北京时间（Asia/Shanghai）；报告生成于 2026-12-30 18:50:57 北京时间（Asia/Shanghai）；完成 6/6 回合。
+- **扰动**：`wind_heavy_left_beam`。
+- **本批汇总**【本机实测】：双方均为到达 `3/3`，安全事件均为 `0`；最坏围栏余量为原 M5 LOS `+0.334 m`、M5 ILOS v2 `+1.495 m`。
+- **变化方向**：以下箭头均表示原 M5 LOS 到 M5 ILOS v2。
+- **`v2_sym104_goal_se`**【本机实测】：
+  - 结局：`arrived` → `arrived`；安全事件均为 `0`。
+  - 终点距离：`1.683 m` → `0.575 m`。
+  - CTE RMSE：`0.936 m` → `0.398 m`。
+  - 最小围栏余量：`+0.334 m` → `+1.495 m`。
+- **`v2_sym105_goal_ne`**【本机实测】：
+  - 结局：`arrived` → `arrived`；安全事件均为 `0`。
+  - 终点距离：`1.515 m` → `1.238 m`。
+  - CTE RMSE：`0.850 m` → `0.368 m`。
+  - 最小围栏余量：两者均为 `+1.994 m`。
+- **`v2_west_start_ne`**【本机实测】：
+  - 结局：`arrived` → `arrived`；安全事件均为 `0`。
+  - 终点距离：`1.372 m` → `1.007 m`。
+  - CTE RMSE：`0.829 m` → `0.356 m`。
+  - 最小围栏余量：两者均为 `+2.000 m`。
+
+#### 6.9.3 离线一致性、私有仓备份与验证边界 {#m15-m5-ilos-v2-online-ab-med-wind-heldout-boundary}
+
+- **结局一致性**【盒上核对】：本轮 12/12 回合的联机结局与 144 回合离线对照逐项一致，12/12 ok；累计 60/60 回合结局亦与离线对照一致，60/60 ok。
+- **累计统计**【盒上核对】：累计表由全部 10 批原始 `ab_rows.csv` 重新汇总核对，10/10 ok。
+- **安全门禁**【本机实测】：M8 安全门禁与围栏沿用既有配置，零改动；新增 12/12 回合后复位均为已完成。
+- **私有仓备份**【盒上核对】：`NingWangDMU/usv-platform-archive` 的 `main` 提交为 `da8638af0a8a0da7b6b953b1b193dbea2f18640d`。
+  - 目录：`m15-ilos-sandbox/online_ab_med_beam_wind_heldout/`。
+  - 只读补充包：`m15_ilos_v2_online_ab_med_beam_wind_heldout_archive.zip`，8,218 字节。
+  - 补充包 SHA-256：`a6d2a1c33539d8d0e9c665ccd20b14f0ccabb12a64b6af687e3844e3f474415c`。
+  - 6 个日志文件的 SHA-256 见同目录 `SHA256SUMS.txt`，与 Ubuntu 原文件一致，6/6 ok。
+- **验证边界**【未验证】：本轮新增覆盖中等横流与强横风下的 3 个 M15 留出用例；其余未测扰动组合未做联机对照；未重跑 `full_135` 联机；实艇仍【未验证】。
+- **历史记录保持**：第 1–6.8 节及页尾原有元数据保持原样；其中关于其余扰动联机【未验证】的表述，由本节补充上述新增 12 回合的联机结果。
+
 {: .metadata }
 **页面元数据**：文档整理日期 2026-12-25，北京时间（Asia/Shanghai，UTC+8）<br>
 · **状态**：M15 联机验证结项，`full_135` 止步于 M5 强横流安全门禁，暂不重跑【用户确认】。
