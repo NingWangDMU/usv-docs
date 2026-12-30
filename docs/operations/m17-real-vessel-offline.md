@@ -522,6 +522,66 @@ description: M17 实艇最小验证的离线部分汇总：阶段 A v2 通用最
 - **验证边界**：本次仅覆盖虚拟串口上的纯离线回环；退出结果未被遥测确认为停止。真实串口连接、物理急停及实艇物理项仍【未验证】。
 - **历史记录保持**：第 1–9 节保持原样；前文关于真实 ROS 2 Jazzy 挂接【未验证】的表述属于当时的记录，本节补充本次 Ubuntu 本机纯离线回环结果。
 
+## 11. 阶段 A-J4 仿真遥测到 A-J3 多艇 rclpy 纯离线联调 {#m17-aj4-sim-telemetry}
+
+- **记录日期**：2026-12-30，北京时间（Asia/Shanghai）。
+- **结论**：Step 1 盒上转换与单测为 `21/21 ok`【盒上核对】；Step 2 Ubuntu 真实 ROS 2 Jazzy `rclpy` 纯离线联调为 `26/26 ok`【本机实测】。
+- **范围**：把 M15 平静水面录包中的 `/usv/odom` 编码为智海一号、智海二号上行遥测帧，再注入未改动的 A-J3 桥接，同时核验下行 `stop_only`。
+- **隔离**：Step 2 使用 `$HOME/usv-projects/usv-platform/sandbox/m17_aj4_sim_telemetry_rclpy/`；`ROS_DOMAIN_ID=47`；仅 `/dev/pts/` 虚拟串口；严格 `stop_only`。
+- **时间**：Step 2 于 2026-12-30 20:41:21–20:41:35 北京时间（Asia/Shanghai）完成【本机实测】。
+
+| 项目 | 结果 |
+| --- | --- |
+| Step 1 单测 | 21/21 ok |
+| Step 2 联调 | 26/26 ok |
+| 智海一号下行停止帧 | 50 帧全部为本艇停止帧 |
+| 智海二号下行停止帧 | 49 帧全部为本艇停止帧 |
+| 域 47 推力话题 | `/usv/thrusters/*` 计数为 0 |
+
+**表下详单**
+
+- **Step 1**【盒上核对】：输入副本为 M15 平静水面录包 `calm_9_bag_0.mcap`，SHA-256 `a04831c5d3fc3480baac8aa23a1a51e9fd15b08d8a3664fa7cbbc3c79f1b6e1c`。
+  - 只读 `/usv/odom`，共 27009 条；`stride=1`，全部编码，没有丢弃。
+  - 每艇位置帧 27009、姿态帧 27009，合计 54018 帧。
+  - 两艇上行帧 SHA-256 均为 `764ade465d6229ad4ab86896eabb20b9cce6a2f35e98474c05d4ebca6fbe9dc2`。智海一号姿态帧电机回显本步写成 0，因此两艇帧文件字节相同；这是编码约定。
+- **Step 2**【本机实测】：智海一号使用 `/dev/pts/5`，智海二号使用 `/dev/pts/6`。
+  - 两艇 `status.raw_status` 中 `position_valid` 与 `attitude_valid` 为 true，且位于 3.5 s 新鲜度窗口内。
+  - 智海一号内部 `last_position_raw` 与样本 119 一致：lat `31.23039809842645`，lon `121.47370407798279`，speed_mps `0.3296080671576607`。
+  - 智海二号内部不保存经纬度，改用旁路 `replay_vessel_bytes(..., vessel_to_host)` 比对。两艇旁路各解码 120 个位置帧，校验和错误为 0。
+  - 智海一号下行 50 帧全部为 `AF 09 01 05 B8 05 B8 84 AA`；智海二号下行 49 帧全部为 `AF 09 01 00 4B 00 4B A0 AA`。
+  - `bridge_events` 记录 `heartbeat_treated_as_stop`、`estop_triggered`、`exit_requested`。
+
+### 11.1 Step 1 坐标约定与单测 {#m17-aj4-step1}
+
+- **坐标约定**【用户确认】：`/usv/odom` 的 x 当作东、y 当作北；参考原点 `(31.2304, 121.4737)`；录包起点 `(2.0, 3.0)` 对齐该原点。
+  - `east = x - 2.0`，`north = y - 3.0`。
+  - `lat = 31.2304 + degrees(north / 6371000.0)`。
+  - `lon = 121.4737 + degrees(east / (6371000.0 * cos(radians(31.2304))))`。
+  - 公式反解自封存副本 `zhihai1_adapter.geodetic_to_local_m`，地球半径取同文件 `EARTH_RADIUS_M`。
+- **未单独标定**：x/y 与东/北的对应关系【未验证】；航向只写原始整数，物理比例【未验证】。
+- **起点**【盒上核对】：`(2.0, 3.0)` 映射到 `(31.2304, 121.4737)`。全量正反算最大平面误差 `7.016e-10 m`，不超过 `1e-6 m`。
+- **单测**【盒上核对】：修订后 `21/21 ok`。覆盖起点映射、正反算误差、帧头帧尾与校验和、智海二号姿态帧 `[21..26]` 全 0、推力话题过滤、旁路解码 double 一致，以及对照表行序。
+- **对照表行序**【盒上核对】：`frame_compare.csv` 先 `zhihai1`、后 `zhihai2`，各自按 `source_index` 从 0 到 27008。
+
+### 11.2 Step 2 命令稿修正 {#m17-aj4-step2-command}
+
+- **现象**【本机实测】：检查点 0 在中文 locale 下，`sha256sum -c` 的成功行以 `: 成功` 结尾。
+- **命令稿计数**：原稿按 `: OK` 或 `：成功` 计数，没有计入 `: 成功`，因此误报 STOP。
+- **后续处理**【用户确认】：检查点 1 因此未写入。随后改用 `LC_ALL=C sha256sum -c --quiet`，检查点 1 与检查点 2 完成。
+- **说明**：这是计数方式与本地化输出不一致，不是文件损坏。
+
+### 11.3 私有仓备份与验证边界 {#m17-aj4-backup}
+
+- **私有仓备份**【盒上核对】：`NingWangDMU/usv-platform-archive` 的 `main` 提交为 `dde7c558661b1aced61a906c9994d443b858516c`。
+  - 目录：`m17-offline/aj4-sim-telemetry-rclpy/`。
+  - 只读归档包：`m17_aj4_sim_telemetry_rclpy_archive.zip`，17,473,504 字节。
+  - 归档包 SHA-256：`a74e093763961b9bae220bbe1ece913e623ac5938012022e169bac5abad8e5d1`。
+  - `MANIFEST.md` 只追加第十六节。
+- **写入包**：`$HOME/下载/m17_aj4_step2_payload.tar.gz`，SHA-256 `326d31b4fbceaee578c81b6d45cb901da31e76be3d257b8633655116579a25df`。
+- **源码保持**【本机实测】：原验收目录 `BUNDLE_SHA256SUMS` 为 `45/45 ok`；隔离目录副本与原目录 A-J3 源码哈希前后一致。
+- **验证边界**：本次只覆盖虚拟串口上的纯离线联调。实艇、智海二号 75 在实艇上的停推效果、x/y 与东/北对应关系、航向物理比例仍【未验证】。
+- **历史记录保持**：第 1–10 节保持原样。
+
 {: .metadata }
 **页面元数据**：文档整理日期 2026-12-27，北京时间（Asia/Shanghai，UTC+8）<br>
 · **状态**：离线部分已收口；实艇项全部【未验证】，不构成下水或非停止发帧授权。<br>
