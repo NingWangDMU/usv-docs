@@ -64,6 +64,7 @@ permalink: /
 - M5 ILOS v2 离线沙盒与 144 回合全量离线 A/B 对照：到达 `104/144 → 118/144`，安全停机回合 `5 → 0`，结局退化 0【盒上模拟】【盒上核对】。详见 [M15 记录 · M5 ILOS v2]({% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-offline-ab)。实艇、联机与 `full_135` 现场包仍【未验证】。
 - 2026-12-30 北京时间（Asia/Shanghai）：M5 ILOS v2 强横流 Ubuntu 真实 Unity + ROS 2 联机实测（10/10 回合），到达 `1/5 → 5/5`，安全事件 `317 → 0`【本机实测】。详见 [M15 记录 · 6.5 联机实测]({% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-online-ab)。实艇仍【未验证】。
 - 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J3 Ubuntu 真实 ROS 2 Jazzy rclpy 纯离线回环重跑为 106/106 ok【本机实测】。详见 [M17 离线验证汇总 · 真实 rclpy 回环]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj3-real-rclpy)。实艇仍【未验证】。
+- 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J4 仿真遥测到 A-J3 多艇 rclpy 纯离线联调，Step 1 单测 21/21 ok【盒上核对】，Step 2 真实 rclpy 联调 26/26 ok【本机实测】。详见 [M17 离线验证汇总 · 阶段 A-J4]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj4-sim-telemetry)。实艇仍【未验证】。
 
 **2026-12-25 口径（M15 结项后，历史记录）**：
 

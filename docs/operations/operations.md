@@ -92,6 +92,9 @@ permalink: /docs/operations
 <dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-aj3-real-rclpy">M17 阶段 A-J3 真实 ROS 2 Jazzy rclpy 纯离线回环验收</a></dt>
 <dd>2026-12-30 北京时间（Asia/Shanghai）：Ubuntu 真实 rclpy 纯离线回环重跑为 106/106 ok；ROS_DOMAIN_ID=47，仅虚拟串口，严格 stop_only【本机实测】；实艇仍【未验证】。</dd>
 
+<dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-aj4-sim-telemetry">M17 阶段 A-J4 仿真遥测到 A-J3 多艇 rclpy 纯离线联调</a></dt>
+<dd>2026-12-30 北京时间（Asia/Shanghai）：Step 1 盒上单测 21/21 ok【盒上核对】；Step 2 Ubuntu 真实 rclpy 纯离线联调 26/26 ok【本机实测】；实艇仍【未验证】。</dd>
+
 </dl>
 
 {: .metadata }
