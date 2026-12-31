@@ -65,7 +65,7 @@ permalink: /
 - 2026-12-30 北京时间（Asia/Shanghai）：M5 ILOS v2 强横流 Ubuntu 真实 Unity + ROS 2 联机实测（10/10 回合），到达 `1/5 → 5/5`，安全事件 `317 → 0`【本机实测】。详见 [M15 记录 · 6.5 联机实测]({% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-online-ab)。实艇仍【未验证】。
 - 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J3 Ubuntu 真实 ROS 2 Jazzy rclpy 纯离线回环重跑为 106/106 ok【本机实测】。详见 [M17 离线验证汇总 · 真实 rclpy 回环]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj3-real-rclpy)。实艇仍【未验证】。
 - 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J4 仿真遥测到 A-J3 多艇 rclpy 纯离线联调，Step 1 单测 21/21 ok【盒上核对】，Step 2 真实 rclpy 联调 26/26 ok【本机实测】。详见 [M17 离线验证汇总 · 阶段 A-J4]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj4-sim-telemetry)。实艇仍【未验证】。
-- 2026-12-31 北京时间（Asia/Shanghai）：主工程 4 个本地 Git 基线已收口（根仓库 `main` 441 个文件 `440/440 ok`，Unity 独立仓库与 2 个子模块 `local/usv-baseline` 210 项 `223/223 ok`），均未推送远端【本机实测】。详见 [全工程 Git 本地版本化记录]({% link docs/operations/git-versioning.md %})。
+- 2026-12-31 北京时间（Asia/Shanghai）：主工程 4 个本地 Git 基线已收口（根仓库 `main` 441 个文件 `440/440 ok`，Unity 独立仓库与 2 个子模块 `local/usv-baseline` 210 项 `223/223 ok`），4 个基线均已推送至独立私有仓库，远端提交号与本地一致【本机实测】【盒上核对】。详见 [全工程 Git 本地版本化记录]({% link docs/operations/git-versioning.md %})。
 
 **2026-12-25 口径（M15 结项后，历史记录）**：
 
