@@ -2,7 +2,7 @@
 title: M17 阶段 A v2、A-J1、A-J2 与 A-J3 离线验证汇总
 parent: 运行与验收
 nav_order: 21
-last_modified_date: 2026-12-29
+last_modified_date: 2027-01-02
 description: M17 实艇最小验证的离线部分汇总：阶段 A v2 通用最小验证套件 13/13 ok，阶段 A-J1 智海一号离线适配三步 16/16、23/23、15/15 ok 且 J1–J27 全覆盖，以及智海一号实艇前置核对清单 C-01 至 C-08。全部为盒上离线结果，实艇项均未验证。离线部分已收口。
 ---
 
@@ -582,8 +582,887 @@ description: M17 实艇最小验证的离线部分汇总：阶段 A v2 通用最
 - **验证边界**：本次只覆盖虚拟串口上的纯离线联调。实艇、智海二号 75 在实艇上的停推效果、x/y 与东/北对应关系、航向物理比例仍【未验证】。
 - **历史记录保持**：第 1–10 节保持原样。
 
+## 12. M17 实时只读遥测接入（隔离副本与域 47 端到端实测） {#m17-live-odom-readonly}
+
+- **记录日期**：2027-01-02，北京时间（Asia/Shanghai，UTC+8）。
+- **文档性质**：第 12 节记录 M17 实时只读遥测接入与域 47 端到端实测；第 13 节为检查点 ④ 操作清单，属于【方案建议】【未验证】。
+- **结论**：隔离副本的双端单测均为 `61/61 ok`【本机实测】【盒上核对】；Ubuntu 域 `47` 中，使用模拟 `/usv/odom` 完成了真实 `rclpy` 端到端测试【本机实测】。
+- **后续步骤**：Unity Play 实时只读联调见 [第 13 节检查点 ④](#m17-checkpoint4-unity-readonly)【方案建议】【未验证】。
+
+### 12.1 安全与架构边界 {#m17-live-odom-boundary}
+
+```text
+Unity 仿真 -> MARUS2 适配器 -> m1_odom_combiner -> /usv/odom   检查点 ④【未验证】
+本次测试：域 47 模拟发布端 ------------------> /usv/odom   【本机实测】
+
+/usv/odom
+  -> m17_live_odom_readonly（只订阅，不发布业务数据）
+  -> 校验、转换、单调时钟限频、复位与看门狗
+       -> zhihai1 虚拟串口 -> /m17_aj3/zhihai1/（下行仅本艇停止帧）
+       -> zhihai2 虚拟串口 -> /m17_aj3/zhihai2/（下行仅本艇停止帧）
+```
+
+- **输出模式**【盒上核对】：固定 `stop_only`；不连接实艇，不打开真实串口，不向 `/usv/thrusters/*` 发布。
+  - 两艇各用运行器自行创建的伪终端（虚拟串口），拒绝连接其他串口路径。
+  - 运行器本身不启动 Unity。
+- **保护文件**【本机实测】【盒上核对】：不动 46 个 `vendor/` 基线文件，不动根仓 441 个追踪文件。
+- **输入**【盒上核对】：`m17_live_odom_readonly` 只订阅 `/usv/odom`，无业务发布者。
+  - 消息类型：`nav_msgs/msg/Odometry`；QoS 为 Reliable，深度 10。
+  - 坐标系：`frame_id=odom`，`child_frame_id=usv/base_link`。
+  - 同一路输入分发给智海一号 `zhihai1` 与智海二号 `zhihai2`，不是两艘 Unity 船的独立数据。
+- **两艇输出**【盒上核对】：分别限定在 `/m17_aj3/zhihai1/` 与 `/m17_aj3/zhihai2/`。
+  - 发布：`status`、`exit_result`、`bridge_events`。
+  - 订阅：`cmd_heartbeat`、`estop`、`exit`。
+  - 遥测由 Unity 一侧单向传入；M17 不向 Unity 回传推进指令。
+
+| 项目 | 规则 |
+| --- | --- |
+| 实时锚点 | 显式 `(0, 0)`，复位不重新锚定 |
+| 回归锚点 | `(2.0, 3.0)`，全量不限频 |
+| 实时限频 | 单调时钟，最高 `20 Hz` |
+| 仿真复位 | 时间戳回退 `>0.5 s`，两艇急停 |
+| 看门狗 | 超过 `3.5 s`，两艇急停 |
+| 启动保护 | 核对 `--expected-domain`，拒绝重映射 |
+
+**表下详单**【盒上核对】
+
+1. **坐标转换**：
+   - 实时模式把 `(0, 0)` 映射到参考经纬度 `(31.2304, 121.4737)`：`east = x`，`north = y`。
+   - 回归模式沿用第 11 节的 `(2.0, 3.0)`：`east = x - 2.0`，`north = y - 3.0`。
+   - 两种模式都约定 x 为东、y 为北；实际物理对应关系仍【未验证】。
+2. **限频**：按消息接收时的单调时间计算，相邻转发间隔至少 `0.05 s`。
+3. **时间戳**：重复时间戳与不超过 `0.5 s` 的小幅回退会被丢弃；回退大于 `0.5 s` 时触发 `sim_reset_estop`，停止后续转发，锚点保持不变。
+4. **看门狗**：看门狗单测中，等于 `3.5 s` 时尚未超时，超过 `3.5 s` 后两艇进入 `ESTOP`；急停后恢复输入不会自动解除 `ESTOP`。
+5. **域与重映射**：
+   - `--input live` 必须显式给出 `--expected-domain`，且与 `ROS_DOMAIN_ID` 一致。
+   - 运行器拒绝重映射参数 `--remap`、`-r` 以及包含 `:=` 的参数。
+   - 域 `47` 与 `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` 是本次使用的隔离条件；运行器代码核对的是期望域与环境域是否一致。
+6. **图审计**：域内只要发现 `/usv/thrusters` 或 `/usv/thrusters/*` 话题，运行器即报错退出，不放宽该规则。
+
+### 12.2 部署、保护基线与单测 {#m17-live-odom-deploy}
+
+- **隔离副本目录**【本机实测】：`$HOME/usv-projects/usv-platform/sandbox/m17_live_odom_readonly/`。
+- **首次部署包**【本机实测】【盒上核对】：`2cfb7af03223333399656e6e6ec87a956ef2f94f76bdbffaad93b0e4beb6b65f` 为首次部署包 `m17_live_odom_readonly_bundle.tar.gz` 的 SHA-256，部署时双端一致。
+  - 对应 2027-01-02 01:59 北京时间（UTC+8）的检查点 ② 部署包；当时运行器尚未实现实时 `--input live` 订阅循环。
+- **后续同步包**【盒上核对】：`m17_live_odom_sync.tar.gz`，2027-01-02 02:18 北京时间（UTC+8）。
+  - SHA-256：`0c9763957749b8ac99921d83daa12869d5a3248b08fef4e0cd80585df9f9b4a2`。
+  - 含 13 个文件，不含 `vendor/`；已实现实时 `rclpy` 订阅。
+  - 与首次部署包相比，仅 `run_live_readonly.py`、`odom_readonly_node.py`、`tests/replay_bag.py` 不同，其余 10 个文件相同。
+- **盒上当前源码**【盒上核对】：13 个同步文件中有 12 个与后续同步包相同；`run_live_readonly.py` 在 2027-01-02 02:23 北京时间（UTC+8）再次修改，主要调整信号处理与退出审计。
+  - 盒上未保存 Ubuntu 端到端实测所用运行器的逐文件校验记录，无法据此确认当时用的是 02:18 还是 02:23 版本【未验证】。
+  - 13.1 以盒上当前的 4 个源码文件为准；若 Ubuntu 为其他版本，停止并审阅。
+  - `run_live_readonly.py` 当前 SHA-256：`f466b09fcff7694b3e580becc4dbcb17c126e8c057de3ae1784f74e6f0c93431`。
+  - `odom_readonly_node.py` 当前 SHA-256：`cb3fd349c3ccb8f7204936cdc547099db3751173a4712abfcf5f677e76312867`。
+  - `live_converter.py` 当前 SHA-256：`b36c18e310eecb1559fde0a8117468d5ddb1e474f4858ae62b6996e7899633d4`。
+  - `stream_gate.py` 当前 SHA-256：`3db36779037a057b6cca08debe0a38aee2021f63d4d7af90e8b5896955e30847`。
+  - `run_live_readonly.py` 历史 SHA-256：后续同步包为 `9b5c08d09b6c7798af9acb148b7061c7338c8cb4c6fe2afae44ed17814781fd4`；首次部署包为 `3182457927d5704f39e2e7ff216216578072cd67fdaa3203f63ba192f485c61b`。
+- **保护基线**【本机实测】【盒上核对】：双端收尾核对 `BASELINE_SHA256SUMS`，均为 `46/46 ok`。该清单只覆盖 46 个 `vendor/` 文件，不覆盖上述运行源码【盒上核对】。
+- **根仓**【本机实测】：
+  - `HEAD`：`ee8d67f379cc819a9e2fdde7fb2b6cc1b371994c`。
+  - `git diff` 为空，441 个追踪文件 0 改动。
+  - `git status --short` 仅有未追踪目录 `sandbox/m17_live_odom_readonly/`。
+
+| 单测 | Ubuntu 本机 | 盒上 |
+| --- | --- | --- |
+| 转换 | 28/28 ok | 28/28 ok |
+| 安全 | 21/21 ok | 21/21 ok |
+| 看门狗 | 12/12 ok | 12/12 ok |
+| 合计 | 61/61 ok | 61/61 ok |
+
+**表下详单**
+
+- **证据**：Ubuntu 结果为【本机实测】，盒上结果为【盒上核对】。
+- **首次部署时的记录**【本机实测】：首次部署后转换单测为 `23/28 ok`；未命中的 5 项是因为脚本默认查找盒上录包路径，指定本机录包后全量回归一致。
+- **后续补齐**【本机实测】【盒上核对】：为转换单测所调用的 `tests/replay_bag.py` 补齐本机录包候选路径，并实现运行器 `--input live` 的真实 `rclpy` 订阅；上表为补齐后的结果。
+
+### 12.3 M15 calm_9 录包回归 {#m17-live-odom-regression}
+
+- **输入**【本机实测】：M15 `calm_9` 录包 `calm_9_bag_0.mcap`。
+  - 本机候选路径：`$HOME/usv-projects/usv-platform/logs/m15_online/calm_9_bag/calm_9_bag_0.mcap`【盒上核对】。
+  - 录包 SHA-256：`a04831c5d3fc3480baac8aa23a1a51e9fd15b08d8a3664fa7cbbc3c79f1b6e1c`。
+- **结果**【本机实测】：使用回归锚点 `(2.0, 3.0)`，27,009 样本全量回归一致。
+  - `zhihai1` 输出 SHA-256：`764ade465d6229ad4ab86896eabb20b9cce6a2f35e98474c05d4ebca6fbe9dc2`。
+  - `zhihai2` 输出 SHA-256：`764ade465d6229ad4ab86896eabb20b9cce6a2f35e98474c05d4ebca6fbe9dc2`。
+
+### 12.4 隔离域 47 真实 rclpy 端到端实测 {#m17-live-odom-domain47}
+
+- **环境**【本机实测】：Ubuntu 真实 `rclpy`；`ROS_DOMAIN_ID=47`；`ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`。
+- **输入**【本机实测】：临时发布脚本模拟 `/usv/odom`；未打开 Unity。
+- **拒绝保护**【本机实测】：`--input live` 缺少 `--expected-domain`、期望域与 `ROS_DOMAIN_ID` 不一致、带 ROS 重映射参数，三种情况均被拒绝。
+
+- **场景说明**：场景 1 为正常帧、限频、图审计与看门狗；场景 2 为时间戳回跳复位。
+
+| 计数项 | 场景 1 | 场景 2 |
+| --- | ---: | ---: |
+| 发布 | 98 | 50 |
+| 收到 | 98 | 50 |
+| 转发 | 33 | 16 |
+| 丢弃 | 65 | 33 |
+
+**表下详单**【本机实测】
+
+1. **场景 1（正常帧、限频、图审计、看门狗）**：
+   - 计数：发布 98 帧、收到 98 帧、转发 33 帧、限频丢弃 65 帧。
+   - 急停：发布端停帧后，两艇在运行器退出前均进入 `ESTOP`。
+   - 时间：发布端停帧单调时刻 `29752.368269`，`estop_seen` 为 `29755.858263`，间隔 `3.490 s`；**该间隔小于 `3.5 s`**。上述数值为单调时钟读数，不是日历时间。
+     - **计时起点**【盒上核对】：`29752.368269` 是发布端停帧时刻；看门狗按适配器最后一次收到并解析有效位置、姿态遥测的时刻计时，这些遥测来自运行器转发的帧。若发布端最后发送的帧被限频丢弃，最后一次转发会早于发布端停帧。
+     - **观测时刻**【盒上核对】：`estop_seen` 是运行器轮询时首次发现任一艇进入 `ESTOP` 的时刻。
+     - **证据边界**：本次原始日志未保存在盒上；以上仅为源码逻辑层面的可能解释，最后一次转发及适配器解析的实际时刻无法复核【未验证】。
+   - 图审计：最终图审计合规，两艇均出现 `exit_result` 发布者；无 `/usv/thrusters/*`；下行均为本艇停止帧。
+2. **场景 2（时间戳回跳大于 0.5 s）**：
+   - 计数：发布 50 帧、收到 50 帧、转发 16 帧、丢弃 33 帧。
+   - 差值说明【盒上核对】：50 − 16 − 33 = 1；按运行器门控实现，触发复位的那一帧记录为 `reset`，不计入转发或丢弃计数。
+   - 急停：时间戳由 `10.96` 回跳至 `10.0`，在单调时刻 `29764.343273` 触发 `sim_reset_estop`；两艇进入 `ESTOP`，图审计合规。
+3. **SIGINT 干净退出**：
+   - 停止原因为 `signal`，退出码 `0`，日志已落盘。
+   - 两艇由退出前 `DISARMED` 转为退出后 `ESTOP`，图审计合规。
+4. **收尾**：临时发布脚本已删除，域 `47` 无残留进程。
+
+### 12.5 未验证边界 {#m17-live-odom-unverified}
+
+- **Unity 实时 Play**【未验证】：本次未启动 Unity；真实 Unity `/usv/odom` 与 M17 运行器的联调尚未进行。
+- **遥测前置条件**【未验证】：不启用推力链路时 Unity 能否连续输出 `/usv/odom`。
+- **时间间隔**【本机实测】【未验证】：
+  - 场景 1 从发布端停帧到 `estop_seen` 的现场间隔为 `3.490 s`，**该间隔小于 `3.5 s`**。
+  - 发布端停帧时刻不同于看门狗计时所用的最后有效遥测时刻，后者来自运行器最后转发的帧。
+  - 原始日志未保存在盒上；12.4 仅为源码逻辑层面的解释，未用原始日志逐帧核实【盒上核对】【未验证】。
+  - 看门狗单测使用可控时钟，覆盖等于 `3.5 s` 时尚未超时、略超过 `3.5 s` 后急停、从未收到消息时的超时，以及急停锁定；单测不验证本次现场的 `3.490 s`【盒上核对】。
+- **软件状态与实艇**【未验证】：`ESTOP` 是软件状态；若日志中的 `exit` 为「未观察到停止」，表示没有遥测确认停止，不代表物理停机已确认。实艇、真实串口与物理急停仍未验证。
+- **历史记录保持**：第 1–11 节保持原样；前文关于实时入口的表述属于当时记录。
+
+## 13. 检查点 ④：Unity Play 实时只读联调操作清单与验收项 {#m17-checkpoint4-unity-readonly}
+
+- **性质**【方案建议】【未验证】：本节全部步骤、命令与验收项均为方案建议，尚未执行。
+- **整理日期**：2027-01-02，北京时间（Asia/Shanghai，UTC+8）。
+- **目的**：确认 Unity Play 产生的真实 `/usv/odom` 能进入 M17 运行器，并核对两艇始终只输出停止帧。
+- **授权**：用户回到 Ubuntu 电脑后，逐项批准后再执行。启动 ROS 服务、进入 Unity Play、重新进入 Play 均需分别批准；本节不构成执行授权。
+- **执行方式**：
+  1. 每次只复制一整段命令到 Bash 终端，包括首尾的圆括号 `( ... )`。
+  2. 圆括号内的环境变量与工作目录只在该段命令中生效，不会改变当前终端。
+  3. 每步结束后，贴出完整终端输出供审阅，确认后再做下一步。
+  4. 出现 `STOP`、非预期输出或 Unity 红色错误时，停止后续步骤，按 13.6 收尾；不自动重试、不现场改代码、不放宽保护规则。
+
+| 步骤 | 终端或界面 | 内容 |
+| --- | --- | --- |
+| [13.1](#m17-checkpoint4-precheck) | 终端 A | 前置核对 |
+| [13.2](#m17-checkpoint4-start) | 终端 B、C，Unity | 启动适配器、合成节点与 Unity |
+| [13.3](#m17-checkpoint4-telemetry) | 终端 A、D | 预检遥测并启动 M17 |
+| [13.4](#m17-checkpoint4-acceptance) | 终端 D，Unity | 退出、看门狗与复位验收 |
+| [13.5](#m17-checkpoint4-closeout)–[13.6](#m17-checkpoint4-stop-rollback) | 各终端，Unity | 收尾核对与异常处理 |
+
+**表下详单**【方案建议】【未验证】
+
+- **终端 A**：只读核对与观察。
+- **终端 B**：MARUS2 适配器，占用该终端直到停止。
+- **终端 C**：`m1_odom_combiner`，占用该终端直到停止。
+- **终端 D**：M17 运行器，占用该终端直到停止。
+- **不启动的节点**：不启动 `m1_thrust_pair_converter`、控制器、训练程序或模拟 `/usv/odom` 发布脚本。
+- **日志写入**：M17 运行器会在隔离目录的 `logs/` 下自动写入日志；下列命令另存控制台日志，不写入受保护文件。
+- **复跑单测写入**：复跑 `tests/test_live_converter.py` 会覆盖隔离目录内的 `logs/regression/zhihai1_regression.bin` 与 `logs/regression/zhihai2_regression.bin`，不触碰 46 个 `vendor/` 保护文件。
+  - 如需保留旧文件，先按 13.1 记录这两个文件的 SHA-256；哈希只能用于核对，不能恢复原文件内容。
+
+### 13.1 步骤 1：前置核对【方案建议】【未验证】
+{: #m17-checkpoint4-precheck}
+
+**1）核对文件与配置**
+
+- **目的**：确认保护文件、根仓与实时配置符合第 12 节。
+- **操作**：在终端 A 执行。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    cd "$T" || return 1
+    [ "$(wc -l < BASELINE_SHA256SUMS)" -eq 46 ] || return 1
+    LC_ALL=C sha256sum -c --quiet BASELINE_SHA256SUMS || return 1
+    [ "$(git -C "$P" rev-parse HEAD)" = "ee8d67f379cc819a9e2fdde7fb2b6cc1b371994c" ] || return 1
+    [ "$(git -C "$P" ls-files | wc -l)" -eq 441 ] || return 1
+    git -C "$P" diff --exit-code || return 1
+    git -C "$P" diff --cached --exit-code || return 1
+    status=$(git -C "$P" status --short) || return 1
+    printf '%s\n' "$status"
+    [ -z "$status" ] || [ "$status" = "?? sandbox/m17_live_odom_readonly/" ] || return 1
+    git -C "$P/unity/usv-sim" status --short || return 1
+    cat "$P/unity/usv-sim/ProjectSettings/ProjectVersion.txt" || return 1
+    if ! grep -qx 'm_EditorVersion: 6000.5.11f1' "$P/unity/usv-sim/ProjectSettings/ProjectVersion.txt"; then
+      echo "STOP: Unity 工程版本不是 6000.5.11f1"
+      return 1
+    fi
+    python3 -B -c 'import json; c=json.load(open("config/live_odom.json"))["live"]; print(json.dumps(c, ensure_ascii=False, indent=2)); assert c["output_mode"] == "stop_only" and c["anchor_x"] == 0 and c["anchor_y"] == 0' || return 1
+    echo "ok: 保护基线核对一致"
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期**：Unity 工程版本自动核对为 `6000.5.11f1` 后，显示 `ok: 保护基线核对一致`；版本不符时打印 `STOP`。
+  - `sha256sum -c --quiet` 无输出表示校验一致。
+  - 单独记录 Unity 独立仓库的状态，供收尾对照；若已有改动，先暂停并审阅。
+- **异常停止**：哈希、提交号、文件数或配置不一致时停止。
+
+**1a）核对运行源码版本（只读）**
+
+- **目的**：确认 Ubuntu 上的运行源码与盒上当前源码一致；`BASELINE_SHA256SUMS` 不覆盖这 4 个文件。
+- **操作**：在终端 A 执行。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    cd "$T" || return 1
+    LC_ALL=C sha256sum run_live_readonly.py odom_readonly_node.py live_converter.py stream_gate.py || return 1
+    python3 -B - <<'PY' || return 1
+import hashlib, pathlib
+expected = {
+    "run_live_readonly.py": "f466b09fcff7694b3e580becc4dbcb17c126e8c057de3ae1784f74e6f0c93431",
+    "odom_readonly_node.py": "cb3fd349c3ccb8f7204936cdc547099db3751173a4712abfcf5f677e76312867",
+    "live_converter.py": "b36c18e310eecb1559fde0a8117468d5ddb1e474f4858ae62b6996e7899633d4",
+    "stream_gate.py": "3db36779037a057b6cca08debe0a38aee2021f63d4d7af90e8b5896955e30847",
+}
+history = {
+    "9b5c08d09b6c7798af9acb148b7061c7338c8cb4c6fe2afae44ed17814781fd4": "02:18 后续同步包",
+    "3182457927d5704f39e2e7ff216216578072cd67fdaa3203f63ba192f485c61b": "首次部署包",
+}
+bad = False
+for name, want in expected.items():
+    actual = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
+    if actual != want:
+        bad = True
+        version = history.get(actual, "未记录的版本") if name == "run_live_readonly.py" else "与盒上当前版本不一致"
+        print("STOP: " + name + "：" + version)
+assert not bad, "STOP: 运行源码版本不一致，请停止联调并审阅"
+PY
+    echo "ok: 4 个运行源码与盒上当前版本一致"
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期**：打印 4 个文件的实际 SHA-256，并显示 `ok: 4 个运行源码与盒上当前版本一致`。
+- **异常停止**：出现 `STOP` 时保留输出并审阅；不自行同步或覆盖文件。
+
+**2）核对进程、端口与域**
+
+- **目的**：避免与已有服务混用；执行前断开与实艇的连接。
+- **操作**：在终端 A 依次执行以下两段。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    ports=$(ss -ltn 'sport = :30052 or sport = :47561') || return 1
+    printf '%s\n' "$ports"
+    [ "$(printf '%s\n' "$ports" | wc -l)" -le 1 ] || return 1
+    procs=$(pgrep -af '[r]un_live_readonly.py|[m]1_odom_combiner|[m]1_thrust_pair_converter|[u]sv_sim_lockstep_node|[m]arus2_ros_adapter|[r]os2_server_launch.py')
+    pgrep_rc=$?
+    if [ "$pgrep_rc" -eq 1 ]; then
+      echo "未发现相关进程"
+    elif [ "$pgrep_rc" -eq 0 ]; then
+      printf '%s\n' "$procs"
+      echo "STOP: 仍有相关进程"
+      return 1
+    else
+      echo "STOP: pgrep 执行出错，退出码 $pgrep_rc"
+      return 1
+    fi
+    echo "ok: 未发现相关进程，30052 与 47561 未监听"
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    source /opt/ros/jazzy/setup.bash || return 1
+    export ROS_DOMAIN_ID=47
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    export PYTHONDONTWRITEBYTECODE=1
+    export TZ=Asia/Shanghai
+    unset ROS_LOCALHOST_ONLY
+    nodes=$(ros2 node list --no-daemon) || return 1
+    topics=$(ros2 topic list --no-daemon -t) || return 1
+    printf '节点：\n%s\n话题：\n%s\n' "$nodes" "$topics"
+    if printf '%s\n' "$nodes" | grep -qv '^[[:space:]]*$'; then return 1; fi
+    if printf '%s\n' "$topics" | grep -Ev '^[[:space:]]*$|^/rosout |^/parameter_events |^/clock ' ; then return 1; fi
+    echo "ok: 域 47 未发现其他业务节点或话题"
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期**：两段均显示 `ok`。
+- **异常停止**：发现已有进程、监听端口或其他 ROS 节点时停止；不要直接结束不属于本次测试的进程。
+
+**3）复跑离线单测（可选，不启动 Unity）**
+
+- **目的**：在联调前确认隔离副本的单测结果。
+- **写入披露**：`tests/test_live_converter.py` 会覆盖隔离目录内的 `logs/regression/zhihai1_regression.bin` 与 `logs/regression/zhihai2_regression.bin`；不触碰 46 个 `vendor/` 保护文件。
+- **保留记录**：如需保留旧文件，运行前在终端 A 执行下面的只读命令，并复制保存输出中的 SHA-256。
+
+```bash
+(
+  step() {
+    cd "$HOME/usv-projects/usv-platform/sandbox/m17_live_odom_readonly" || return 1
+    for f in logs/regression/zhihai1_regression.bin logs/regression/zhihai2_regression.bin; do
+      if [ -f "$f" ]; then
+        LC_ALL=C sha256sum "$f" || return 1
+      else
+        echo "文件不存在：$f"
+      fi
+    done
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **操作**：确认可以覆盖，或已记录旧文件哈希后，在终端 A 执行。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    cd "$T" || return 1
+    export PYTHONDONTWRITEBYTECODE=1
+    export M17_ODOM_BAG="$P/logs/m15_online/calm_9_bag/calm_9_bag_0.mcap"
+    export M17_AJ4_STEP1_OUTPUT="$P/sandbox/m17_aj4_sim_telemetry_rclpy/step1_output"
+    printf '%s  %s\n' 'a04831c5d3fc3480baac8aa23a1a51e9fd15b08d8a3664fa7cbbc3c79f1b6e1c' "$M17_ODOM_BAG" | LC_ALL=C sha256sum -c - || return 1
+    for name in test_live_converter test_live_safety test_live_watchdog; do
+      python3 -B "tests/$name.py" || return 1
+    done
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期**：转换 `28/28 ok`、安全 `21/21 ok`、看门狗 `12/12 ok`。
+- **异常停止**：任一单测失败时停止。
+
+### 13.2 步骤 2：启动 Unity 遥测源【方案建议】【未验证】
+{: #m17-checkpoint4-start}
+
+**1）终端 B：启动 MARUS2 适配器**
+
+- **目的**：在本机回环地址接收 Unity 数据。启动前须获得本次启动 ROS 服务的批准。
+- **操作**：
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    source /opt/ros/jazzy/setup.bash || return 1
+    export ROS_DOMAIN_ID=47
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    export PYTHONDONTWRITEBYTECODE=1
+    export TZ=Asia/Shanghai
+    unset ROS_LOCALHOST_ONLY
+    [ -f "$HOME/marus2_ws/install/setup.bash" ] || return 1
+    source "$HOME/marus2_ws/install/setup.bash" || return 1
+    trap ':' INT
+    ros2 launch marus2_ros_adapter ros2_server_launch.py server_ip:=127.0.0.1 server_port:=30052
+    rc=$?
+    trap - INT
+    echo "适配器退出码：$rc"
+    [ "$rc" -eq 0 ] || [ "$rc" -eq 130 ]
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期**：终端出现 `gRPC ROS adapter server running on 127.0.0.1:30052`。服务运行期间，该终端会保持占用。
+- **异常停止**：端口被占用或适配器报错时停止。
+
+**2）终端 C：启动里程计合成节点**
+
+- **目的**：把 Unity 的位姿流与速度流合成为 `/usv/odom`。
+- **操作**：
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    source /opt/ros/jazzy/setup.bash || return 1
+    export ROS_DOMAIN_ID=47
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    export PYTHONDONTWRITEBYTECODE=1
+    export TZ=Asia/Shanghai
+    unset ROS_LOCALHOST_ONLY
+    source "$P/ros2_ws/install/setup.bash" || return 1
+    trap ':' INT
+    ros2 run usv_bridge m1_odom_combiner
+    rc=$?
+    trap - INT
+    echo "合成节点退出码：$rc"
+    [ "$rc" -eq 0 ] || [ "$rc" -eq 130 ]
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期**：进程持续运行，没有红色错误；此时尚未进入 Play，可能还没有里程计数据。
+- **异常停止**：节点报错或退出时停止。
+
+**3）Unity：打开工程并进入 Play**
+
+1. **打开工程**：从 Unity Hub 用工程锁定版本 `6000.5.11f1` 打开 `$HOME/usv-projects/usv-platform/unity/usv-sim/`。
+2. **打开场景**：打开既有平静水面场景 `Assets/Usv/Scenes/Usv_M3_Calm.unity`。
+   - 不保存场景，不对 Prefab 执行 Apply。
+   - 只读查看连接地址，应为 `127.0.0.1:30052`；地址不符时停止，不当场修改。
+   - 只读查看锁步组件的 `Lockstep Enabled` 并记录；若已启用，场景可能不会连续输出遥测，先暂停并审阅。
+3. **进入 Play**：获得单独批准后，在图形编辑器中手动点击 Play，保持场景可见。
+4. **预期**：Console 无红色编译错误，Unity 已连接回环适配器。
+5. **异常停止**：出现红色错误或连接失败时，退出 Play 且不保存场景。
+6. **不发送控制**：不按键盘驱动船艇，不启动控制器，不调用推进服务。
+
+### 13.3 步骤 3：预检遥测并启动 M17【方案建议】【未验证】
+{: #m17-checkpoint4-telemetry}
+
+**1）终端 A：接入 M17 前先检查话题**
+
+- **目的**：确认 Unity 一侧能在不启用推力链路的情况下连续输出合规遥测。此项是检查点 ④ 的前置条件，尚未验证。
+- **操作**：执行两次，中间间隔约 2 秒，对比时间戳。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    source /opt/ros/jazzy/setup.bash || return 1
+    export ROS_DOMAIN_ID=47
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    export PYTHONDONTWRITEBYTECODE=1
+    export TZ=Asia/Shanghai
+    unset ROS_LOCALHOST_ONLY
+    ros2 node list --no-daemon || return 1
+    topics=$(ros2 topic list --no-daemon -t) || return 1
+    printf '%s\n' "$topics"
+    if printf '%s\n' "$topics" | grep -E '^/usv/thrusters(/|[[:space:]]|$)'; then
+      echo "发现推力话题，不启动 M17 运行器；若运行器已启动，请在终端 D 按 Ctrl+C"
+      return 1
+    fi
+    ros2 topic info --no-daemon --verbose /usv/odom || return 1
+    timeout 8 ros2 topic echo /usv/odom nav_msgs/msg/Odometry --once
+    rc=$?
+    [ "$rc" -eq 0 ]
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期**：
+  - `/usv/odom` 类型为 `nav_msgs/msg/Odometry`，只有 1 个发布者 `m1_odom_combiner`，QoS 与 Reliable 订阅兼容。
+  - `header.frame_id` 为 `odom`，`child_frame_id` 为 `usv/base_link`。
+  - 第二次读取的时间戳大于第一次。
+  - 域内没有任何 `/usv/thrusters` 或 `/usv/thrusters/*` 话题。
+- **异常停止**：
+  - 8 秒内读不到消息、坐标系不符或 QoS 不兼容：停止，不启动 M17。
+  - 若适配器或其他节点注册了推力话题，即使没有发送推力消息，M17 运行器也会因发现该话题而退出；此时停止本次联调。
+  - 若必须启用锁步控制器或推力转换节点才能产生数据：停止，另拟方案，不临时修改场景或审计规则。
+
+**2）终端 D：启动 M17 正常观察**
+
+- **目的**：接入真实 `/usv/odom`，观察 20 秒后自动结束。
+- **操作**：获得启动 ROS 服务的批准后执行；控制台输出会写入隔离目录日志。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    [ -d "$T" ] || return 1
+    mkdir -p "$T/logs/checkpoint4" || return 1
+    state="$T/logs/checkpoint4/current_run.json"
+    printf '{"status": "pending"}\n' > "$state" || return 1
+    source /opt/ros/jazzy/setup.bash || return 1
+    export ROS_DOMAIN_ID=47
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    export PYTHONDONTWRITEBYTECODE=1
+    export TZ=Asia/Shanghai
+    unset ROS_LOCALHOST_ONLY
+    cd "$T" || return 1
+    sleep 1
+    LC_ALL=C sha256sum -c --quiet BASELINE_SHA256SUMS || return 1
+    log="$T/logs/checkpoint4/console_$(date +%Y%m%d_%H%M%S).log"
+    [ ! -e "$log" ] || return 1
+    state="$T/logs/checkpoint4/current_run.json"
+    before=$(ls -1 logs/live/live_*.json 2>/dev/null || true)
+    printf '{"status": "pending"}\n' > "$state" || return 1
+    echo "正在运行，结束后显示结果..."
+    trap ':' INT
+    /usr/bin/python3 -B run_live_readonly.py --input live --expected-domain 47 --duration-s 20 > "$log" 2>&1
+    rc=$?
+    trap - INT
+    printf '退出码：%s\n控制台日志：%s\n' "$rc" "${log#$T/}"
+    after=$(ls -1 logs/live/live_*.json 2>/dev/null || true)
+    python3 -B - "$state" "$rc" "$before" "$after" "$log" <<'PY' || return 1
+import json, pathlib, sys
+state, rc, before, after, log = sys.argv[1:]
+new = sorted(set(after.splitlines()) - set(before.splitlines()))
+record = {"status": "failed", "exit_code": int(rc), "console": pathlib.Path(log).name}
+if int(rc) == 0 and len(new) == 1:
+    record.update(status="ready", log="logs/live/" + pathlib.Path(new[0]).name)
+pathlib.Path(state).write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+if record["status"] == "ready":
+    print(record["log"])
+else:
+    print("STOP: 本轮运行失败或未生成唯一的新日志；不得用上一轮日志替代")
+PY
+    if [ "$rc" -ne 0 ]; then
+      tail -n 40 "$log"
+    fi
+    python3 -B -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"] == "ready", "STOP: 本轮日志不可用"' "$state" || return 1
+    [ "$rc" -eq 0 ]
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **注意**：以下各轮都不要添加 `--ros-args` 或重映射参数。运行器启动后若长时间收不到数据，会触发看门狗。
+
+**3）终端 A：运行期间观察**
+
+- **目的**：核对 M17 的 3 个业务节点 + 1 个图观察节点 `m17_live_graph_observer`。适合在 13.4 的手动退出轮运行期间执行；20 秒观察轮可能来不及完成。
+  - **业务节点**：`m17_live_odom_readonly`、`m17_live_zhihai1_bridge`、`m17_live_zhihai2_bridge`。
+  - **图观察节点**：`m17_live_graph_observer` 用于读取 ROS 图，审计上述三个业务节点的发布与订阅，并检查域内是否出现推力话题；观察节点本身不在三个业务节点的审计目标之内【盒上核对】。
+- **操作**：
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    source /opt/ros/jazzy/setup.bash || return 1
+    export ROS_DOMAIN_ID=47
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    export PYTHONDONTWRITEBYTECODE=1
+    export TZ=Asia/Shanghai
+    unset ROS_LOCALHOST_ONLY
+    ros2 node list --no-daemon || return 1
+    for n in /m17_live_odom_readonly /m17_live_zhihai1_bridge /m17_live_zhihai2_bridge /m17_live_graph_observer; do
+      ros2 node info --no-daemon "$n" || return 1
+    done
+    topics=$(ros2 topic list --no-daemon -t) || return 1
+    printf '%s\n' "$topics"
+    if printf '%s\n' "$topics" | grep -E '^/usv/thrusters(/|[[:space:]]|$)'; then return 1; fi
+    echo "ok: 未发现推力话题，请继续人工核对节点话题"
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期观察项**：
+  - `/m17_live_odom_readonly`：业务订阅仅 `/usv/odom`，无业务发布者。
+  - `/m17_live_zhihai1_bridge` 与 `/m17_live_zhihai2_bridge`：各艇业务话题仅位于本艇 `/m17_aj3/<vessel_id>/` 白名单内；`exit_result` 可能到退出阶段才创建。
+  - `/m17_live_graph_observer`：确认观察节点存在；预期无业务发布者或业务订阅者。
+  - `/rosout` 与 `/parameter_events` 属于 ROS 内置话题。
+  - **两艇状态**：运行期间不等待状态话题的单条消息；默认 QoS 不保留历史消息，可能等待超时。运行结束后统一按下面第 4 项读取本轮日志中的 `states_before_exit` 与 `states_after_exit`。
+
+**4）读取本轮日志**
+
+- **目的**：运行器结束后，按本轮状态记录 `logs/checkpoint4/current_run.json` 读取本轮新生成的日志。
+- **失败处理**：若本轮运行失败、未生成新日志或日志不完整，立即停止；不得用上一轮日志替代本轮结果。
+- **操作**：在终端 A 执行。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    cd "$T" || return 1
+    selected=$(python3 -B - <<'PY'
+import json, pathlib, sys
+
+def stop(message):
+    print("STOP: " + message, file=sys.stderr)
+    print("STOP: 本轮失败或日志不符合要求；不得用上一轮日志替代", file=sys.stderr)
+    raise SystemExit(1)
+
+try:
+    record = json.loads(pathlib.Path("logs/checkpoint4/current_run.json").read_text(encoding="utf-8"))
+    if record.get("status") != "ready" or record.get("exit_code") != 0:
+        stop("本轮未成功结束或未生成新日志")
+    name = record.get("log", "")
+    p = pathlib.Path(name)
+    if p.parent != pathlib.Path("logs/live") or not p.name.startswith("live_") or p.suffix != ".json":
+        stop("本轮日志路径无效")
+    d = json.loads(p.read_text(encoding="utf-8"))
+except (OSError, ValueError, AttributeError, TypeError) as exc:
+    stop("无法读取本轮记录或日志：" + str(exc))
+
+if not isinstance(d, dict):
+    stop("本轮日志不是 JSON 对象")
+keys = [
+    "input", "domain_id", "anchor", "output_mode",
+    "stop_reason", "received", "forwarded", "dropped_rate",
+    "dropped_invalid", "dropped_duplicate", "dropped_small_rollback", "reset_detected",
+    "events", "states_before_exit", "states_after_exit", "exit",
+    "final_audit_ok", "exit_result_publishers", "thruster_publishers", "downlink",
+    "elapsed_s",
+]
+missing = [k for k in keys if k not in d or d[k] is None]
+if missing:
+    stop("本轮日志缺少验收字段：" + ", ".join(missing))
+problems = []
+if d["final_audit_ok"] is not True:
+    problems.append("final_audit_ok 不是 true")
+if d["output_mode"] != "stop_only":
+    problems.append("output_mode 不是 stop_only")
+for key, names in [
+    ("states_before_exit", ["zhihai1", "zhihai2"]),
+    ("states_after_exit", ["zhihai1", "zhihai2"]),
+    ("exit", ["zhihai1", "zhihai2"]),
+    ("downlink", ["zhihai1", "zhihai2"]),
+    ("exit_result_publishers", ["m17_live_zhihai1_bridge", "m17_live_zhihai2_bridge"]),
+]:
+    value = d[key]
+    if not isinstance(value, dict):
+        problems.append(key + " 不是对象")
+    else:
+        for item_name in names:
+            if item_name not in value or value[item_name] is None or value[item_name] == "" or value[item_name] == []:
+                problems.append(key + " 缺少 " + item_name)
+if isinstance(d["downlink"], dict):
+    for vessel in ["zhihai1", "zhihai2"]:
+        item = d["downlink"].get(vessel)
+        if not isinstance(item, dict) or any(k not in item for k in ["frames", "bad", "ok"]):
+            problems.append("downlink." + vessel + " 缺少验收字段")
+for problem in problems:
+    print("STOP: " + problem, file=sys.stderr)
+if problems:
+    stop("本轮日志未满足验收条件")
+print(name)
+PY
+)
+    [ -n "$selected" ] || return 1
+    TZ=Asia/Shanghai ls -l --time-style='+%Y-%m-%d %H:%M:%S %Z' "$selected" || return 1
+    python3 -B - "$selected" <<'PY' || return 1
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1])
+d = json.loads(p.read_text(encoding="utf-8"))
+keys = [
+    "input", "domain_id", "anchor", "output_mode",
+    "stop_reason", "received", "forwarded", "dropped_rate",
+    "dropped_invalid", "dropped_duplicate", "dropped_small_rollback", "reset_detected",
+    "events", "states_before_exit", "states_after_exit", "exit",
+    "final_audit_ok", "exit_result_publishers", "thruster_publishers", "downlink",
+    "elapsed_s",
+]
+print(p.name)
+print(json.dumps({k: d[k] for k in keys}, ensure_ascii=False, indent=2))
+PY
+    LC_ALL=C sha256sum "$selected" || return 1
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **判停条件**：日志缺少任一验收字段、`final_audit_ok=false`、`output_mode` 不是 `stop_only`，或本轮未成功生成新日志时，打印 `STOP`。
+- **故障排查**：可单独查看本轮控制台日志，但不得将其或上一轮日志作为本轮验收结果。
+
+**正常观察验收项**【方案建议】【未验证】
+
+- `input=live`、`domain_id=47`、`anchor=[0.0, 0.0]`、`output_mode=stop_only`。
+- `stop_reason=duration`，退出码 `0`。
+- `received` 与 `forwarded` 均大于 0；`dropped_invalid=0`；未出现 `sim_reset_estop`。
+- 限频：平均转发率结合 `forwarded` 与 `elapsed_s` 记录，不应持续超过 `20 Hz`；是否出现 `dropped_rate` 取决于 Unity 实际发布频率，不设固定帧数。
+- `states_before_exit` 中两艇均不是 `ESTOP`；`states_after_exit` 中两艇均为 `ESTOP`。
+- `final_audit_ok=true`；两艇桥接均有本艇 `exit_result` 发布者；`thruster_publishers` 为空列表。
+- 两艇 `downlink` 的 `frames` 均大于 0，`bad` 为空列表，`ok=true`。
+
+### 13.4 步骤 4：急停与退出验收【方案建议】【未验证】
+{: #m17-checkpoint4-acceptance}
+
+- **分轮执行**：以下 A、B、C 三轮分别启动 M17；每轮结束后先读日志，记录文件名与 SHA-256，再经批准进入下一轮。
+- **急停锁定**：触发急停后不在同一进程内继续验收，结束该轮运行器。
+- **手动运行命令**：三轮均在终端 D 使用下面这段命令。它不设自动结束时间，需按各轮说明操作。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    [ -d "$T" ] || return 1
+    mkdir -p "$T/logs/checkpoint4" || return 1
+    state="$T/logs/checkpoint4/current_run.json"
+    printf '{"status": "pending"}\n' > "$state" || return 1
+    source /opt/ros/jazzy/setup.bash || return 1
+    export ROS_DOMAIN_ID=47
+    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+    export PYTHONDONTWRITEBYTECODE=1
+    export TZ=Asia/Shanghai
+    unset ROS_LOCALHOST_ONLY
+    cd "$T" || return 1
+    sleep 1
+    LC_ALL=C sha256sum -c --quiet BASELINE_SHA256SUMS || return 1
+    log="$T/logs/checkpoint4/console_$(date +%Y%m%d_%H%M%S).log"
+    [ ! -e "$log" ] || return 1
+    state="$T/logs/checkpoint4/current_run.json"
+    before=$(ls -1 logs/live/live_*.json 2>/dev/null || true)
+    printf '{"status": "pending"}\n' > "$state" || return 1
+    echo "正在运行，结束后显示结果..."
+    trap ':' INT
+    /usr/bin/python3 -B run_live_readonly.py --input live --expected-domain 47 > "$log" 2>&1
+    rc=$?
+    trap - INT
+    printf '退出码：%s\n控制台日志：%s\n' "$rc" "${log#$T/}"
+    after=$(ls -1 logs/live/live_*.json 2>/dev/null || true)
+    python3 -B - "$state" "$rc" "$before" "$after" "$log" <<'PY' || return 1
+import json, pathlib, sys
+state, rc, before, after, log = sys.argv[1:]
+new = sorted(set(after.splitlines()) - set(before.splitlines()))
+record = {"status": "failed", "exit_code": int(rc), "console": pathlib.Path(log).name}
+if int(rc) == 0 and len(new) == 1:
+    record.update(status="ready", log="logs/live/" + pathlib.Path(new[0]).name)
+pathlib.Path(state).write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+if record["status"] == "ready":
+    print(record["log"])
+else:
+    print("STOP: 本轮运行失败或未生成唯一的新日志；不得用上一轮日志替代")
+PY
+    if [ "$rc" -ne 0 ]; then
+      tail -n 40 "$log"
+    fi
+    python3 -B -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"] == "ready", "STOP: 本轮日志不可用"' "$state" || return 1
+    [ "$rc" -eq 0 ]
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+**A 轮：SIGINT 正常退出**
+
+1. **目的**：确认手动中断能干净退出。
+2. **操作**：保持 Unity Play 与合成节点运行；启动 M17，约 3–5 秒后在终端 D 按一次 `Ctrl+C`。
+3. **等待**：等待运行器自行结束，最多先等约 10 秒；运行器退出阶段等待适配器结果的上限为 `5.5 s`。不要连续按 `Ctrl+C`。
+4. **验收**：
+   - `stop_reason=signal`，退出码 `0`。
+   - 已收到并转发数据；退出前两艇为 `DISARMED`，退出后两艇为 `ESTOP`。
+   - 日志已落盘，`final_audit_ok=true`，两艇下行均为停止帧。
+
+**B 轮：中断遥测与看门狗急停**
+
+1. **目的**：确认 Unity 遥测中断后两艇进入 `ESTOP`。
+2. **准备**：确认终端 C 的合成节点仍在运行，Unity 仍在 Play。
+3. **操作**：
+   1. 在终端 D 启动 M17。
+   2. 约 3–5 秒后，在终端 C 按一次 `Ctrl+C` 停止 `m1_odom_combiner`，并记录中断发生时间（以北京时间（UTC+8）记录到秒）；Unity 保持当前状态。
+   3. 等待至少 6 秒，保持终端 D 的 M17 继续运行。
+   4. 在终端 D 按一次 `Ctrl+C`，结束 M17 并读取日志。
+4. **验收**：
+   - `received > 0` 且 `forwarded > 0`；若全程未收到或未转发遥测帧，即使出现 `ESTOP`，本轮也不能判定为看门狗验收符合预期。
+   - `reset_detected = false`，且日志中没有 `sim_reset_estop` 事件。
+   - 已记录中断发生时间（北京时间（UTC+8）），并与本轮日志文件名对照；确认两艇在中断后、M17 退出前进入急停。
+   - 日志中有 `estop_seen`，两艇状态均为 `ESTOP`。
+   - `states_before_exit` 与 `states_after_exit` 中两艇均为 `ESTOP`。
+   - 若提前按其他方式退出，未在退出前记录到急停，则本轮不能判定为看门狗验收符合预期。
+5. **记录边界**：人工记录的时间只用于辅助判断；精确边界仍以看门狗单测为准。
+6. **恢复输入**：本轮结束后，经批准按 13.2 重新启动终端 C 的合成节点，并重复 13.3 的话题预检。
+
+**C 轮：Unity 仿真复位**
+
+1. **目的**：观察 Unity 重新开始仿真时，时间戳回退是否触发复位急停。
+2. **操作**：
+   1. 在终端 D 启动 M17，让 Unity 继续 Play 5 秒以上。
+   2. 手动退出 Unity Play，不保存场景。
+   3. 在事先已批准重新进入 Play 的前提下，尽快再次进入同一场景的 Play；不重启终端 C 与终端 D。
+   4. 等待约 2 秒，在终端 D 按一次 `Ctrl+C`，读取日志。
+3. **验收**：
+   - 日志 `reset_detected=true`，存在 `sim_reset_estop` 事件。
+   - 该事件中两艇均为 `ESTOP`，退出后两艇仍为 `ESTOP`。
+4. **未覆盖的情况**：若退出与重新进入 Play 的间隔超过看门狗时间，最早的 `estop_seen` 可能来自看门狗；此时分别记录两个事件。即使先触发看门狗急停，复位验收仍以 `reset_detected=true` 且存在 `sim_reset_estop` 事件（两艇均为 `ESTOP`）判定，不以 `estop_seen` 作为复位依据。若 Unity 或合成节点未输出大于 `0.5 s` 的回退，或未产生 `sim_reset_estop`，本轮记为【未验证】，不注入模拟数据冒充 Unity 复位，也不临时改用锁步复位服务。
+
+### 13.5 步骤 5：正常收尾与保护基线复核【方案建议】【未验证】
+{: #m17-checkpoint4-closeout}
+
+1. **终端 D**：若 M17 仍在运行，按一次 `Ctrl+C`，等待其结束。
+2. **Unity**：退出 Play；若提示保存场景，选择不保存。
+3. **终端 C**：按一次 `Ctrl+C` 停止本次启动的合成节点。
+4. **终端 B**：按一次 `Ctrl+C` 停止本次启动的适配器。
+5. **终端 A**：执行以下复核。
+
+```bash
+(
+  step() {
+    P="$HOME/usv-projects/usv-platform"
+    T="$P/sandbox/m17_live_odom_readonly"
+    procs=$(pgrep -af '[r]un_live_readonly.py|[m]1_odom_combiner|[m]1_thrust_pair_converter|[u]sv_sim_lockstep_node|[m]arus2_ros_adapter|[r]os2_server_launch.py')
+    pgrep_rc=$?
+    if [ "$pgrep_rc" -eq 1 ]; then
+      echo "未发现相关进程"
+    elif [ "$pgrep_rc" -eq 0 ]; then
+      printf '%s\n' "$procs"
+      echo "STOP: 仍有相关进程"
+      return 1
+    else
+      echo "STOP: pgrep 执行出错，退出码 $pgrep_rc"
+      return 1
+    fi
+    ports=$(ss -ltn 'sport = :30052 or sport = :47561') || return 1
+    printf '%s\n' "$ports"
+    [ "$(printf '%s\n' "$ports" | wc -l)" -le 1 ] || return 1
+    cd "$T" || return 1
+    [ "$(wc -l < BASELINE_SHA256SUMS)" -eq 46 ] || return 1
+    LC_ALL=C sha256sum -c --quiet BASELINE_SHA256SUMS || return 1
+    [ "$(git -C "$P" rev-parse HEAD)" = "ee8d67f379cc819a9e2fdde7fb2b6cc1b371994c" ] || return 1
+    [ "$(git -C "$P" ls-files | wc -l)" -eq 441 ] || return 1
+    git -C "$P" diff --exit-code || return 1
+    git -C "$P" diff --cached --exit-code || return 1
+    status=$(git -C "$P" status --short) || return 1
+    printf '%s\n' "$status"
+    [ -z "$status" ] || [ "$status" = "?? sandbox/m17_live_odom_readonly/" ] || return 1
+    echo "== Unity 独立仓库状态（与联调前记录对照）=="
+    git -C "$P/unity/usv-sim" status --short || return 1
+    echo "ok: 本次相关进程已结束，根仓与保护基线核对一致"
+  }
+  step || echo "STOP: 本步未完成，请保留输出并停止后续操作"
+)
+```
+
+- **预期**：相关进程已结束，`30052` 与 `47561` 未监听；`46/46` 基线一致；根仓提交不变且无追踪文件改动；Unity 仓库状态与联调前一致。
+- **验收记录**：保存各轮日志文件名、完整 SHA-256、北京时间（UTC+8）、终端退出码及 Unity Console 截图；全部验收项完成前，检查点 ④ 保持未完成。
+
+### 13.6 异常即停与回滚条件【方案建议】【未验证】
+{: #m17-checkpoint4-stop-rollback}
+
+| 触发条件 | 处理 |
+| --- | --- |
+| 推力话题、跨艇话题或非停止下行帧 | 立即停止并复核 |
+| 红色错误、无遥测或帧名不符 | 停止，保留日志 |
+| 急停未触发或进程无法退出 | 停止后续轮次 |
+| 保护文件、根仓或场景发生变化 | 停止，不自动恢复覆盖 |
+
+**表下详单**【方案建议】【未验证】
+
+1. **立即停止条件**：
+   - 任一命令打印 `STOP`，或运行器报错、非零退出。
+   - 域内出现推力话题、跨艇话题、白名单外发布者，或下行出现非本艇停止帧。
+   - Unity 出现红色错误、艇体异常运动，或连接了非回环地址。
+   - 无遥测、坐标系不符、无效样本持续增加，或正常数据期间非预期急停。
+   - 中断遥测后超过 6 秒仍未进入 `ESTOP`，或复位后仍转发新数据。
+   - 46 个保护文件、根仓 441 个追踪文件或 Unity 场景出现非预期变化。
+2. **停止顺序**：
+   - 先在终端 D 对 M17 按一次 `Ctrl+C`；若发现推力或非停止帧，同时立即手动退出 Unity Play。
+   - 其余按 13.5 的顺序停止本次启动的进程。
+   - 若进程约 10 秒后仍未退出，记录 PID 与输出并报告；不批量执行强制结束命令。
+3. **回滚条件与范围**：
+   - 出现上述任一异常，或无法在不启用推力链路的情况下取得 Unity 遥测时，停止检查点 ④，回到联调前的停止状态。
+   - 回滚仅指停止本次启动的服务、退出 Play 且不保存场景；本次方案不修改代码、场景、驱动或配置，因此不需要恢复文件。
+   - 保留隔离目录与全部日志，不删除、不覆盖，不执行 `git reset`、`git clean` 或 `git checkout --`。
+   - 若保护文件确有变化，记录变化清单，另拟恢复方案并经用户批准后再处理。
+4. **后续**：把异常发生时的北京时间（UTC+8）、步骤编号、完整输出和日志交给审阅；获得新的批准前，不重试、不继续下一轮。
+
 {: .metadata }
 **页面元数据**：文档整理日期 2026-12-27，北京时间（Asia/Shanghai，UTC+8）<br>
 · **状态**：离线部分已收口；实艇项全部【未验证】，不构成下水或非停止发帧授权。<br>
 · **离线收口**：阶段 A-J1 已于 2026-12-27 北京时间正式收口【用户确认】。<br>
 · **上游口径**：M15 联机验证结项，`full_135` 止步于 M5 强横流安全门禁，暂不重跑【用户确认】。
+<br>· **2027-01-02**：北京时间（Asia/Shanghai，UTC+8），增补 M17 实时只读遥测接入与域 47 端到端实测，以及检查点 ④ 操作清单【方案建议】；Unity Play 实时只读联调仍【未验证】。

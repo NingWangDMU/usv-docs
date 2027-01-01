@@ -54,6 +54,10 @@ permalink: /
 
 ### 下一步
 
+**当前状态引导（2027-01-02，北京时间（UTC+8））**：M17 实时只读遥测已完成隔离副本与域 47 模拟 `/usv/odom` 测试，保持 `stop_only`【本机实测】。详见 [M17 实时只读遥测接入]({% link docs/operations/m17-real-vessel-offline.md %}#m17-live-odom-readonly) 与 [检查点 ④ 操作清单]({% link docs/operations/m17-real-vessel-offline.md %}#m17-checkpoint4-unity-readonly)。检查点 ④ 前置条件（Unity 不启推力链路能否输出 `/usv/odom`）尚待验证。【未验证】
+
+下一段保留截至 2026-12-29 的阶段状态标题。
+
 **当前状态（截至 2026-12-29 北京时间，M16 结项与 M17 离线验证收口后）**：
 
 - M16「独立场景副本可视化升级」结项完成【本机实测】【用户确认】。详见 [M16 独立场景副本可视化升级记录]({% link docs/operations/m16-visual-upgrade.md %})。
@@ -66,6 +70,8 @@ permalink: /
 - 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J3 Ubuntu 真实 ROS 2 Jazzy rclpy 纯离线回环重跑为 106/106 ok【本机实测】。详见 [M17 离线验证汇总 · 真实 rclpy 回环]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj3-real-rclpy)。实艇仍【未验证】。
 - 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J4 仿真遥测到 A-J3 多艇 rclpy 纯离线联调，Step 1 单测 21/21 ok【盒上核对】，Step 2 真实 rclpy 联调 26/26 ok【本机实测】。详见 [M17 离线验证汇总 · 阶段 A-J4]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj4-sim-telemetry)。实艇仍【未验证】。
 - 2026-12-31 北京时间（Asia/Shanghai）：主工程 4 个本地 Git 基线已收口（根仓库 `main` 441 个文件 `440/440 ok`，Unity 独立仓库与 2 个子模块 `local/usv-baseline` 210 项 `223/223 ok`），4 个基线均已推送至独立私有仓库，远端提交号与本地一致【本机实测】【盒上核对】。详见 [全工程 Git 本地版本化记录]({% link docs/operations/git-versioning.md %})。
+- 2027-01-02 北京时间（Asia/Shanghai，UTC+8）：M17 实时只读遥测接入，双端单测均为 61/61 ok【本机实测】【盒上核对】；Ubuntu 域 47 模拟 `/usv/odom` 的真实 rclpy 端到端测试已完成，保持 `stop_only`【本机实测】。详见 [M17 实时只读遥测接入]({% link docs/operations/m17-real-vessel-offline.md %}#m17-live-odom-readonly)。
+- M17 下一步为 Unity Play 实时只读联调，详见 [检查点 ④ 操作清单]({% link docs/operations/m17-real-vessel-offline.md %}#m17-checkpoint4-unity-readonly)【方案建议】【未验证】。检查点 ④ 前置条件（Unity 不启推力链路能否输出 `/usv/odom`）尚待验证。
 
 **2026-12-25 口径（M15 结项后，历史记录）**：
 
@@ -205,3 +211,4 @@ permalink: /
 <br>· **2026-12-25**：Asia/Shanghai（UTC+8），同步「当前阶段 / 下一步」至 M15 结项后的主线进度；阶段 1 保持进行中（阶段性收尾、未整体关闭）。
 <br>· **2026-12-26**：北京时间（Asia/Shanghai，UTC+8），同步「当前阶段 / 下一步」至 M16 结项后的主线进度；阶段 1 保持进行中（阶段性收尾、未整体关闭）。
 <br>· **2026-12-30**：北京时间（Asia/Shanghai，UTC+8），微调首页、路线图与第一阶段结论页中阶段 1 的当前状态词为「阶段性收尾（遗留转出）」；历史记录与原有边界说明保持不变，阶段 1 仍不标成整体关闭。
+<br>· **2027-01-02**：北京时间（Asia/Shanghai，UTC+8），增补 M17 实时只读遥测接入与域 47 端到端实测，以及检查点 ④ 操作清单【方案建议】；Unity Play 实时只读联调仍【未验证】。
