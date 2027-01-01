@@ -2,7 +2,7 @@
 title: 阶段路线与进度
 parent: 项目与架构
 nav_order: 2
-last_modified_date: 2026-12-29
+last_modified_date: 2027-01-02
 ---
 
 # 阶段路线与进度
@@ -470,6 +470,14 @@ last_modified_date: 2026-12-29
 - 2026-12-30 北京时间（Asia/Shanghai）：M5 ILOS v2 强横流 Ubuntu 真实 Unity + ROS 2 联机实测（10/10 回合），到达 `1/5 → 5/5`，安全事件 `317 → 0`【本机实测】。详见 [M15 记录 · 6.5 联机实测]({% link docs/operations/m15-online-disturb.md %}#m15-m5-ilos-v2-online-ab)。实艇仍【未验证】。
 
 - 2026-12-30 北京时间（Asia/Shanghai）：M17 阶段 A-J3 Ubuntu 真实 ROS 2 Jazzy rclpy 纯离线回环重跑为 106/106 ok【本机实测】。详见 [M17 离线验证汇总 · 真实 rclpy 回环]({% link docs/operations/m17-real-vessel-offline.md %}#m17-aj3-real-rclpy)。实艇仍【未验证】。
+
+## M17 实时只读遥测接入（2027-01-02）
+
+- 2027-01-02 北京时间（Asia/Shanghai，UTC+8）：M17 实时只读遥测接入，双端单测均为 61/61 ok【本机实测】【盒上核对】；Ubuntu 域 47 模拟 `/usv/odom` 的真实 rclpy 端到端测试已完成，保持 `stop_only`【本机实测】。详见 [M17 实时只读遥测接入]({% link docs/operations/m17-real-vessel-offline.md %}#m17-live-odom-readonly)。
+- **保护基线**：双端 46/46 ok【本机实测】【盒上核对】。
+- **根仓核查**：Ubuntu 根仓追踪文件 0 改动【本机实测】。
+- **下一步**：Unity Play 实时只读联调，详见 [检查点 ④ 操作清单]({% link docs/operations/m17-real-vessel-offline.md %}#m17-checkpoint4-unity-readonly)【方案建议】【未验证】。检查点 ④ 前置条件（Unity 不启推力链路能否输出 `/usv/odom`）尚待验证。
+- **历史记录保持**：本节为追加记录，不改动此前记录。
 
 ## 记录器局部进度
 
@@ -951,3 +959,4 @@ last_modified_date: 2026-12-29
 · **状态**：已发布（2026-12-07，PR #15）；2026-12-08 增补已审阅并发布（PR #17）。不是动力学 / 完整曲线 / 许可证通过，也不回写 Prefab，也不表示记录器全部问题已关闭。
 <br>· **2026-12-25**：Asia/Shanghai（UTC+8），同步阶段表中阶段 2 / 3 的真实进度（截至 M15 结项），并标注两处过时说明的历史口径；阶段 0、阶段 1 保持原貌，阶段 1 仍为进行中。
 <br>· **2026-12-26**：北京时间（Asia/Shanghai，UTC+8），补记 M16 独立场景副本可视化升级结项，并同步阶段 2 进度；阶段 0、阶段 1 保持原貌，阶段 1 仍为进行中。
+<br>· **2027-01-02**：北京时间（Asia/Shanghai，UTC+8），增补 M17 实时只读遥测接入与域 47 端到端实测，以及检查点 ④ 操作清单【方案建议】；Unity Play 实时只读联调仍【未验证】。

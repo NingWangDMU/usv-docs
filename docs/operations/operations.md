@@ -95,6 +95,9 @@ permalink: /docs/operations
 <dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-aj4-sim-telemetry">M17 阶段 A-J4 仿真遥测到 A-J3 多艇 rclpy 纯离线联调</a></dt>
 <dd>2026-12-30 北京时间（Asia/Shanghai）：Step 1 盒上单测 21/21 ok【盒上核对】；Step 2 Ubuntu 真实 rclpy 纯离线联调 26/26 ok【本机实测】；实艇仍【未验证】。</dd>
 
+<dt><a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-live-odom-readonly">M17 实时只读遥测接入（隔离副本与域 47 端到端实测）</a></dt>
+<dd>2027-01-02 北京时间（Asia/Shanghai，UTC+8）：双端单测均为 61/61 ok【本机实测】【盒上核对】；Ubuntu 域 47 模拟 /usv/odom 的真实 rclpy 端到端测试已完成，严格 stop_only【本机实测】。另附<a href="{% link docs/operations/m17-real-vessel-offline.md %}#m17-checkpoint4-unity-readonly">检查点 ④ 操作清单</a>【方案建议】【未验证】。检查点 ④ 前置条件（Unity 不启推力链路能否输出 <code>/usv/odom</code>）尚待验证。</dd>
+
 <dt><a href="{% link docs/operations/git-versioning.md %}">全工程 Git 本地版本化记录</a></dt>
 <dd>2026-12-30 至 2026-12-31 北京时间（Asia/Shanghai）：主工程根仓库 main（441 个文件，440/440 ok）与 unity/usv-sim/ 及 2 个子模块 local/usv-baseline（210 项，223/223 ok）本地基线已收口【本机实测】；4 个基线均已推送至独立私有仓库，远端提交号与本地一致【本机实测】【盒上核对】。</dd>
 
@@ -104,3 +107,4 @@ permalink: /docs/operations
 **页面元数据**：文档整理日期 2026-12-07，Asia/Shanghai（UTC+8）<br>
 · **状态**：已发布（2026-12-07，PR #15）。<br>
 · **增补**：表观纵荡阻尼辨识入口；2026-12-07 再增补 Stage-1C A-Hold A3-R8-S6 三轮对照入口（验证摘要草稿；不是动力学 PASS，也不放宽门禁）。
+<br>· **2027-01-02**：北京时间（Asia/Shanghai，UTC+8），增补 M17 实时只读遥测接入与域 47 端到端实测，以及检查点 ④ 操作清单【方案建议】；Unity Play 实时只读联调仍【未验证】。
